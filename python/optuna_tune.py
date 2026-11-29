@@ -20,6 +20,9 @@ proposal stays fixed (M4: two shared weights, grouped by source neuron; M3: floo
   m2    sigma0 in levels, K, lambda multiplier, margin multiplier
   m3    calibration episodes                                     (grid: each value once)
   m4    random groupings tried, screening episodes, candidates confirmed; hw also "level 0 allowed"
+Trials per study: 10 x d (d = tuned hyper-parameters; Loeppky, Sacks & Welch 2009), sampled with TPE:
+  m1:cmaes 30, m1:slres 40, m2:cmawm 40, m4:wann 30, m4:hw 40; m3 runs its 5-value grid once.
+Tuning budget per run: 10,000 episodes for every task (5 % of the definitive 200,000).
 The result of M1/M2 is the best-validation checkpoint (as in the proposal), so the objective uses it.
 
 THREADS. Every run is one method process with its own C++ evaluation server using --threads T
@@ -41,7 +44,7 @@ STOP / RESUME (a peer needs the cluster):
 Usage (from finetuning/, WSL / Linux; needs `pip install --user optuna`):
   python3 python/optuna_tune.py --estimate                                   # durations, nothing runs
   python3 python/optuna_tune.py --studies all --tasks disc_mc,acrobot,car --parallel 8 --threads 8
-  python3 python/optuna_tune.py --studies m1:cmaes --tasks car --trials 20
+  python3 python/optuna_tune.py --studies m1:cmaes --tasks car
   python3 python/optuna_tune.py --best                                       # best parameters per study
   python3 python/optuna_tune.py --smoke --studies all --tasks disc_mc        # tiny pipeline check
 
@@ -75,7 +78,7 @@ STAGE_B = ["m2:cmawm", "m3:cmaes", "m4:hw"]
 
 # Small per-trial budgets ("small trials in terms of episodes"). Per run, per task.
 TRIAL = {
-    "budget":      {"car": 5_000, "disc_mc": 20_000, "acrobot": 20_000},   # M1/M2 tuning episodes
+    "budget":      {"car": 10_000, "disc_mc": 10_000, "acrobot": 10_000},  # M1/M2 tuning episodes (5 % of 200k)
     "val_eps":     {"car": 50, "disc_mc": 30, "acrobot": 30},              # M1/M2 checkpoint validation
     "val_every":   5,
     "obj_eps":     100,                       # objective episodes per candidate (M0 and the method)
@@ -86,8 +89,16 @@ TRIAL = {
 SMOKE = {"budget": {"car": 300, "disc_mc": 300, "acrobot": 300}, "val_eps": {"car": 3, "disc_mc": 3, "acrobot": 3},
          "val_every": 2, "obj_eps": 5, "screen_eps": {"car": 2, "disc_mc": 2, "acrobot": 2}, "m4_confirm": 3,
          "m3_val_eps": 3}
-DEFAULT_TRIALS = 30          # M1, M2 (continuous spaces); the M3 grid runs once per value
-DEFAULT_TRIALS_M4 = 12       # M4: small categorical space
+# Trials per study = 10 x d, d = number of tuned hyper-parameters: the n = 10d rule for the size of an
+# initial computer experiment fitted with a surrogate model (Loeppky, Sacks & Welch 2009, Technometrics
+# 51(4):366-376). TPE also models the objective as a function of the hyper-parameters. The M3 space has
+# 5 values, so its grid is run exhaustively instead (5 < 10 x 1).
+TRIALS_PER_HP = 10
+
+
+def n_hparams(method: str, variant: str) -> int:
+    return {"m1": 4 if variant.startswith("slres") else 3, "m2": 4, "m3": 1,
+            "m4": 4 if variant == "hw" else 3}[method]
 M4_SCREEN = {"car": [20, 50, 100], "disc_mc": [50, 100, 200], "acrobot": [50, 100, 200]}
 
 # Episodes/s per OpenMP thread, measured in the pilot on the user PC (16 threads, WSL, 2026-11-24).
@@ -270,8 +281,6 @@ def run_study(spec: Spec, nets: list[int], n_trials: int, a, ctl: Control, root:
                                 sampler=sampler, load_if_exists=True)
     if g:
         n_trials = int(np.prod([len(v) for v in g.values()]))
-    elif spec.method == "m4":
-        n_trials = a.m4_trials
 
     # --- recover from an interrupted driver (also after kill -9) ---
     trials = study.get_trials(deepcopy=False)
@@ -421,7 +430,7 @@ def estimate(specs, a, reg):
             nc = [float(r["n_conn"]) for r in csv.DictReader(open(csvp)) if rk is None or int(r["rank"]) == rk]
             n_conn = float(np.mean(nc)) if nc else n_conn
         g = grid(spec.method, spec.variant)
-        nt = int(np.prod([len(v) for v in g.values()])) if g else (a.m4_trials if spec.method == "m4" else n_trials)
+        nt = int(np.prod([len(v) for v in g.values()])) if g else n_trials
         runs = len(nets) * spec.reps
         eps = est_run_episodes(spec, n_conn)
         h_trial = runs * eps / (rate * a.parallel * a.threads) / 3600
@@ -446,8 +455,8 @@ def main():
     ap.add_argument("--studies", default="all", help="comma list of m1:cmaes, m1:slres, m4:wann, m2:cmawm, m3:cmaes, m4:hw; or all")
     ap.add_argument("--tasks", default="disc_mc,acrobot,car")
     ap.add_argument("--targets", default="odin,spinnaker2")
-    ap.add_argument("--trials", default=None, help=f"trials per continuous study (default {DEFAULT_TRIALS}); or per task car=20,disc_mc=30")
-    ap.add_argument("--m4-trials", type=int, default=DEFAULT_TRIALS_M4)
+    ap.add_argument("--trials", default=None,
+                    help="override the trials per study (default 10 x number of hyper-parameters); one value or per task car=20")
     ap.add_argument("--reps", type=int, default=10, help="repetitions per network in every trial")
     ap.add_argument("--net-seeds", default="all", help="'all' (registry seeds of the selected rank) or e.g. 0,1,2")
     ap.add_argument("--parallel", type=int, default=8, help="P: runs at the same time")
@@ -462,7 +471,6 @@ def main():
     if a.smoke:
         a.results = "results_optuna_smoke" if a.results == "results_optuna" else a.results
         a.reps = min(a.reps, 2)
-        a.m4_trials = 2
     root = FT_ROOT / a.results
     reg = load_network_registry()
     trials_map = parse_trials(a.trials)
@@ -478,13 +486,13 @@ def main():
             nets = [int(s) for s in a.net_seeds.split(",")]
         if a.smoke:
             nets = nets[:2]
-        n_trials = 2 if a.smoke else trials_map.get(task, trials_map.get("*", DEFAULT_TRIALS))
         for nm in (STAGE_A + STAGE_B):           # fixed order: M1 before the M3 that quantizes it
             if nm not in names:
                 continue
             method, variant = nm.split(":")
             stage_b = nm in STAGE_B
             for target in (a.targets.split(",") if stage_b else [None]):
+                n_trials = 2 if a.smoke else trials_map.get(task, trials_map.get("*", TRIALS_PER_HP * n_hparams(method, variant)))
                 specs.append((Spec(method, variant, task, target, cfg, a.reps, a.threads), nets, n_trials))
 
     if a.estimate:
