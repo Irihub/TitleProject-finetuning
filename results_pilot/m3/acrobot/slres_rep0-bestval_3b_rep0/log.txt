@@ -1,0 +1,25 @@
+[M3] task=acrobot source=/mnt/c/Users/User/Desktop/Trabajo_Titulo_Source-wann-cpp/finetuning/results_pilot/m1/acrobot/slres_rep0/weights_bestval.json n_conn=77 w0=2.5 bits=3 action=discrete threads=16
+calibration: 1838 steps from 20 episodes (source return -91.90); validation: 2284 steps from 30 episodes
+scale search: 34 deltas in [0.3271, 2.5] -> delta=0.607444 (w0/delta=4.116, max|w|/delta=9.877)
+RTN: key=(0.0, 364.0)  zero-level synapses=0  clipped at top=6  synapses with a floor/ceil choice=71
+round   1: synapse  24 level 2 -> 3  key=(0.0, 276.0)  (71 moves)
+round   2: synapse   6 level 5 -> 4  key=(0.0, 195.0)  (71 moves)
+round   3: synapse  61 level 2 -> 3  key=(0.0, 190.0)  (71 moves)
+round   4: synapse  12 level 6 -> 7  key=(0.0, 186.0)  (71 moves)
+
+M3 changed 4 of 77 levels vs RTN in 5 rounds (390 candidate replays, 4.4s)
+behaviour (action mismatch fraction | count L1 per step):
+  calibration source=0.000|0.00  RTN_max=0.003|0.23  RTN=0.000|0.08  M3=0.000|0.07  M0=0.017|0.77
+  validation  source=0.000|0.00  RTN_max=0.003|0.13  RTN=0.001|0.04  M3=0.000|0.04  M0=0.010|0.60
+held-out (500 episodes, original reward):
+  source  mean=   -78.50  sd=   20.74
+  RTN_max mean=   -81.34  sd=   28.80
+  RTN     mean=   -79.38  sd=   22.73
+  M3      mean=   -78.50  sd=   20.75
+  M0      mean=   -78.28  sd=   18.92
+  M3_vs_RTN       diff=   +0.88  95% CI [+0.13, +1.87]
+  RTN_vs_RTN_max  diff=   +1.95  95% CI [+0.69, +3.54]
+  RTN_vs_source   diff=   -0.88  95% CI [-1.86, -0.14]
+  M3_vs_source    diff=   +0.00  95% CI [-0.11, +0.14]
+  M3_vs_M0        diff=   -0.22  95% CI [-1.58, +1.05]
+results in /mnt/c/Users/User/Desktop/Trabajo_Titulo_Source-wann-cpp/finetuning/results_pilot/m3/acrobot/slres_rep0-bestval_3b_rep0

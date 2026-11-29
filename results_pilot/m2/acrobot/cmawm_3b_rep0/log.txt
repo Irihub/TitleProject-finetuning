@@ -1,0 +1,1125 @@
+[M2] task=acrobot engine=cmawm n_conn=77 w0=2.5 bits=3 delta=0.625 (level 4 = w0) start level=4 threads=16
+uniform levels on validation: 1:-80.1  2:-80.1  3:-77.4  4:-76.9  5:-77.9  6:-79.6  7:-84.8  -> best uniform level 4
+gen    0  center=   -83.90  pop mean=   -84.46 best=   -72.60  sigma=0.954  changed=19 zero=0   0.10s
+gen    1  center=   -92.60  pop mean=   -84.95 best=   -75.50  sigma=0.918  changed=28 zero=0   0.10s
+gen    2  center=   -79.00  pop mean=   -79.87 best=   -70.80  sigma=0.893  changed=40 zero=0   0.09s
+gen    3  center=   -76.50  pop mean=   -83.88 best=   -72.70  sigma=0.872  changed=35 zero=0   0.11s
+gen    4  center=   -71.40  pop mean=   -74.20 best=   -68.20  sigma=0.852  changed=41 zero=0   0.09s
+gen    5  center=   -72.20  pop mean=   -78.85 best=   -72.20  sigma=0.834  changed=47 zero=0   0.09s
+gen    6  center=   -79.20  pop mean=   -77.18 best=   -73.20  sigma=0.823  changed=46 zero=1   0.09s
+gen    7  center=   -82.60  pop mean=   -84.27 best=   -80.80  sigma=0.810  changed=42 zero=0   0.11s
+gen    8  center=   -88.20  pop mean=   -85.81 best=   -73.90  sigma=0.796  changed=49 zero=0   0.11s
+gen    9  center=   -76.10  pop mean=   -78.60 best=   -75.00  sigma=0.786  changed=45 zero=0   0.19s  val center=-77.78 m0=-76.93
+gen   10  center=   -80.50  pop mean=  -104.38 best=   -76.70  sigma=0.779  changed=52 zero=0   0.12s
+gen   11  center=   -74.10  pop mean=   -83.04 best=   -73.30  sigma=0.774  changed=51 zero=0   0.11s
+gen   12  center=   -75.20  pop mean=   -78.84 best=   -72.30  sigma=0.771  changed=53 zero=0   0.09s
+gen   13  center=   -74.40  pop mean=  -146.06 best=   -71.60  sigma=0.765  changed=52 zero=0   0.18s
+gen   14  center=   -89.40  pop mean=  -110.89 best=   -81.30  sigma=0.757  changed=52 zero=0   0.14s
+gen   15  center=   -78.20  pop mean=   -80.96 best=   -76.20  sigma=0.751  changed=52 zero=0   0.10s
+gen   16  center=   -77.40  pop mean=  -194.97 best=   -73.60  sigma=0.744  changed=53 zero=0   0.23s
+gen   17  center=   -79.60  pop mean=  -103.16 best=   -75.10  sigma=0.740  changed=56 zero=1   0.11s
+gen   18  center=   -80.70  pop mean=   -80.04 best=   -72.30  sigma=0.737  changed=58 zero=1   0.09s
+gen   19  center=   -75.70  pop mean=   -76.65 best=   -74.90  sigma=0.733  changed=60 zero=2   0.18s  val center=-80.85 m0=-76.93
+gen   20  center=   -72.80  pop mean=   -74.46 best=   -69.90  sigma=0.728  changed=63 zero=2   0.08s
+gen   21  center=   -74.50  pop mean=  -100.94 best=   -73.70  sigma=0.723  changed=59 zero=2   0.11s
+gen   22  center=   -84.60  pop mean=   -87.58 best=   -83.80  sigma=0.717  changed=57 zero=1   0.10s
+gen   23  center=   -74.70  pop mean=   -76.17 best=   -74.60  sigma=0.710  changed=57 zero=2   0.09s
+gen   24  center=   -79.60  pop mean=   -83.52 best=   -75.50  sigma=0.702  changed=54 zero=3   0.10s
+gen   25  center=   -75.50  pop mean=   -76.93 best=   -74.90  sigma=0.694  changed=59 zero=3   0.09s
+gen   26  center=   -79.40  pop mean=   -82.82 best=   -78.60  sigma=0.689  changed=59 zero=2   0.09s
+gen   27  center=   -98.00  pop mean=   -98.80 best=   -95.80  sigma=0.685  changed=61 zero=3   0.12s
+gen   28  center=   -75.10  pop mean=   -74.99 best=   -71.10  sigma=0.681  changed=58 zero=2   0.08s
+gen   29  center=   -82.30  pop mean=   -80.90 best=   -75.30  sigma=0.681  changed=62 zero=3   0.18s  val center=-77.31 m0=-76.93
+gen   30  center=   -75.50  pop mean=   -78.51 best=   -73.10  sigma=0.686  changed=63 zero=1   0.09s
+gen   31  center=   -86.00  pop mean=   -82.37 best=   -78.60  sigma=0.691  changed=65 zero=1   0.10s
+gen   32  center=   -78.10  pop mean=   -78.01 best=   -76.50  sigma=0.699  changed=66 zero=1   0.09s
+gen   33  center=   -70.70  pop mean=   -73.10 best=   -70.70  sigma=0.705  changed=62 zero=1   0.08s
+gen   34  center=   -73.50  pop mean=   -73.70 best=   -71.30  sigma=0.706  changed=66 zero=1   0.08s
+gen   35  center=   -72.80  pop mean=   -76.67 best=   -71.90  sigma=0.709  changed=62 zero=2   0.09s
+gen   36  center=   -80.40  pop mean=   -80.25 best=   -79.30  sigma=0.713  changed=63 zero=3   0.09s
+gen   37  center=   -77.80  pop mean=   -79.03 best=   -75.50  sigma=0.717  changed=62 zero=3   0.09s
+gen   38  center=   -69.20  pop mean=   -70.68 best=   -67.40  sigma=0.717  changed=63 zero=3   0.08s
+gen   39  center=   -84.70  pop mean=   -87.84 best=   -81.10  sigma=0.719  changed=65 zero=5   0.19s  val center=-81.29 m0=-76.93
+gen   40  center=   -84.40  pop mean=  -104.06 best=   -75.20  sigma=0.721  changed=64 zero=5   0.11s
+gen   41  center=   -77.80  pop mean=   -78.72 best=   -75.50  sigma=0.722  changed=63 zero=5   0.09s
+gen   42  center=   -86.30  pop mean=   -86.39 best=   -83.20  sigma=0.722  changed=65 zero=6   0.10s
+gen   43  center=   -81.40  pop mean=  -103.44 best=   -75.30  sigma=0.723  changed=63 zero=4   0.11s
+gen   44  center=   -86.20  pop mean=   -80.43 best=   -71.10  sigma=0.722  changed=62 zero=5   0.09s
+gen   45  center=   -84.40  pop mean=   -82.67 best=   -74.90  sigma=0.721  changed=68 zero=7   0.10s
+gen   46  center=   -73.10  pop mean=   -75.11 best=   -71.00  sigma=0.720  changed=66 zero=7   0.08s
+gen   47  center=   -74.40  pop mean=   -74.03 best=   -70.60  sigma=0.719  changed=70 zero=8   0.08s
+gen   48  center=   -80.10  pop mean=   -80.34 best=   -75.90  sigma=0.717  changed=69 zero=8   0.09s
+gen   49  center=   -73.50  pop mean=   -74.21 best=   -73.40  sigma=0.715  changed=68 zero=8   0.17s  val center=-77.27 m0=-76.93
+gen   50  center=   -73.60  pop mean=   -72.95 best=   -69.80  sigma=0.712  changed=64 zero=7   0.08s
+gen   51  center=   -80.10  pop mean=   -86.27 best=   -80.10  sigma=0.710  changed=68 zero=7   0.10s
+gen   52  center=   -77.90  pop mean=   -82.46 best=   -77.90  sigma=0.707  changed=66 zero=8   0.09s
+gen   53  center=   -74.80  pop mean=   -77.89 best=   -73.90  sigma=0.705  changed=69 zero=9   0.09s
+gen   54  center=   -74.40  pop mean=   -77.13 best=   -72.80  sigma=0.704  changed=68 zero=9   0.09s
+gen   55  center=   -89.90  pop mean=   -90.16 best=   -71.40  sigma=0.704  changed=72 zero=11   0.11s
+gen   56  center=   -85.30  pop mean=   -75.10 best=   -67.80  sigma=0.701  changed=64 zero=10   0.09s
+gen   57  center=   -71.10  pop mean=   -73.54 best=   -71.10  sigma=0.698  changed=68 zero=11   0.08s
+gen   58  center=   -80.20  pop mean=   -80.16 best=   -76.30  sigma=0.695  changed=65 zero=13   0.09s
+gen   59  center=   -95.00  pop mean=   -93.28 best=   -81.40  sigma=0.695  changed=66 zero=11   0.20s  val center=-79.21 m0=-76.93
+gen   60  center=   -76.90  pop mean=   -86.51 best=   -75.00  sigma=0.697  changed=63 zero=11   0.10s
+gen   61  center=   -93.10  pop mean=   -86.06 best=   -77.50  sigma=0.697  changed=61 zero=11   0.10s
+gen   62  center=   -74.40  pop mean=   -80.18 best=   -72.00  sigma=0.694  changed=64 zero=10   0.10s
+gen   63  center=   -76.50  pop mean=   -79.71 best=   -75.20  sigma=0.688  changed=62 zero=10   0.10s
+gen   64  center=   -75.80  pop mean=   -82.17 best=   -75.40  sigma=0.681  changed=66 zero=10   0.10s
+gen   65  center=   -75.70  pop mean=   -81.46 best=   -74.30  sigma=0.673  changed=64 zero=10   0.09s
+gen   66  center=   -83.40  pop mean=   -84.94 best=   -79.50  sigma=0.667  changed=65 zero=10   0.10s
+gen   67  center=   -78.00  pop mean=   -77.54 best=   -74.20  sigma=0.662  changed=65 zero=11   0.09s
+gen   68  center=   -83.50  pop mean=   -80.63 best=   -71.80  sigma=0.659  changed=62 zero=12   0.09s
+gen   69  center=   -73.00  pop mean=   -74.37 best=   -72.40  sigma=0.653  changed=62 zero=12   0.18s  val center=-83.11 m0=-76.93
+gen   70  center=   -78.10  pop mean=   -79.20 best=   -76.30  sigma=0.649  changed=65 zero=13   0.09s
+gen   71  center=  -116.90  pop mean=  -114.94 best=   -84.80  sigma=0.643  changed=67 zero=12   0.13s
+gen   72  center=   -82.10  pop mean=   -79.91 best=   -72.00  sigma=0.640  changed=66 zero=11   0.09s
+gen   73  center=   -79.10  pop mean=   -78.02 best=   -75.20  sigma=0.634  changed=66 zero=10   0.09s
+gen   74  center=   -81.40  pop mean=   -90.13 best=   -80.20  sigma=0.627  changed=63 zero=11   0.10s
+gen   75  center=   -77.10  pop mean=   -80.44 best=   -74.10  sigma=0.625  changed=61 zero=10   0.09s
+gen   76  center=   -87.40  pop mean=   -88.61 best=   -86.10  sigma=0.624  changed=61 zero=11   0.10s
+gen   77  center=   -77.10  pop mean=   -77.05 best=   -74.20  sigma=0.624  changed=61 zero=10   0.09s
+gen   78  center=   -72.90  pop mean=   -72.92 best=   -69.70  sigma=0.624  changed=63 zero=10   0.08s
+gen   79  center=   -76.10  pop mean=   -77.94 best=   -75.60  sigma=0.625  changed=63 zero=10   0.18s  val center=-78.63 m0=-76.93
+gen   80  center=   -78.50  pop mean=   -80.28 best=   -77.20  sigma=0.626  changed=63 zero=11   0.09s
+gen   81  center=   -77.40  pop mean=   -77.06 best=   -75.80  sigma=0.624  changed=61 zero=12   0.09s
+gen   82  center=   -80.80  pop mean=   -81.23 best=   -75.10  sigma=0.619  changed=62 zero=12   0.09s
+gen   83  center=   -75.50  pop mean=   -75.71 best=   -75.50  sigma=0.616  changed=65 zero=10   0.08s
+gen   84  center=   -70.00  pop mean=   -71.91 best=   -70.00  sigma=0.613  changed=64 zero=10   0.08s
+gen   85  center=   -89.10  pop mean=   -87.18 best=   -83.90  sigma=0.614  changed=65 zero=10   0.10s
+gen   86  center=   -73.10  pop mean=   -74.08 best=   -69.60  sigma=0.615  changed=65 zero=9   0.08s
+gen   87  center=   -80.90  pop mean=   -80.89 best=   -75.50  sigma=0.617  changed=68 zero=9   0.09s
+gen   88  center=   -76.20  pop mean=   -76.08 best=   -74.50  sigma=0.617  changed=61 zero=8   0.08s
+gen   89  center=   -76.30  pop mean=   -78.73 best=   -76.30  sigma=0.617  changed=65 zero=8   0.18s  val center=-77.79 m0=-76.93
+gen   90  center=   -96.20  pop mean=   -97.31 best=   -96.20  sigma=0.615  changed=67 zero=8   0.11s
+gen   91  center=   -72.80  pop mean=   -74.02 best=   -72.10  sigma=0.614  changed=66 zero=8   0.08s
+gen   92  center=   -93.60  pop mean=   -89.70 best=   -82.80  sigma=0.619  changed=69 zero=8   0.11s
+gen   93  center=   -71.60  pop mean=   -74.91 best=   -71.50  sigma=0.624  changed=67 zero=8   0.08s
+gen   94  center=   -74.40  pop mean=   -75.92 best=   -72.50  sigma=0.627  changed=68 zero=8   0.09s
+gen   95  center=   -73.40  pop mean=   -74.06 best=   -72.50  sigma=0.627  changed=67 zero=9   0.08s
+gen   96  center=   -74.00  pop mean=   -74.94 best=   -74.00  sigma=0.628  changed=69 zero=9   0.08s
+gen   97  center=   -82.90  pop mean=   -85.36 best=   -82.10  sigma=0.631  changed=69 zero=9   0.10s
+gen   98  center=   -78.50  pop mean=   -78.48 best=   -78.40  sigma=0.636  changed=71 zero=9   0.09s
+gen   99  center=   -77.00  pop mean=   -77.54 best=   -75.20  sigma=0.639  changed=65 zero=10   0.18s  val center=-80.84 m0=-76.93
+gen  100  center=   -87.10  pop mean=  -129.62 best=   -68.20  sigma=0.642  changed=67 zero=9   0.15s
+gen  101  center=   -85.80  pop mean=   -84.74 best=   -79.10  sigma=0.643  changed=65 zero=11   0.10s
+gen  102  center=   -73.20  pop mean=   -74.17 best=   -72.20  sigma=0.647  changed=65 zero=11   0.08s
+gen  103  center=   -78.10  pop mean=   -80.58 best=   -78.10  sigma=0.648  changed=66 zero=11   0.09s
+gen  104  center=   -92.70  pop mean=   -95.65 best=   -83.90  sigma=0.651  changed=67 zero=11   0.12s
+gen  105  center=   -86.40  pop mean=   -84.93 best=   -80.20  sigma=0.649  changed=62 zero=10   0.10s
+gen  106  center=   -89.20  pop mean=   -86.12 best=   -77.50  sigma=0.647  changed=64 zero=11   0.10s
+gen  107  center=   -73.60  pop mean=   -73.76 best=   -72.60  sigma=0.647  changed=67 zero=12   0.08s
+gen  108  center=   -69.80  pop mean=   -69.19 best=   -67.10  sigma=0.645  changed=68 zero=13   0.08s
+gen  109  center=   -71.60  pop mean=   -73.08 best=   -71.60  sigma=0.640  changed=70 zero=13   0.17s  val center=-76.84 m0=-76.93
+gen  110  center=   -68.10  pop mean=   -70.59 best=   -68.10  sigma=0.634  changed=67 zero=12   0.08s
+gen  111  center=   -74.40  pop mean=   -74.69 best=   -73.40  sigma=0.631  changed=66 zero=13   0.08s
+gen  112  center=   -72.40  pop mean=   -73.71 best=   -72.40  sigma=0.626  changed=68 zero=12   0.08s
+gen  113  center=   -79.40  pop mean=   -79.53 best=   -78.60  sigma=0.622  changed=66 zero=13   0.09s
+gen  114  center=   -73.80  pop mean=   -75.54 best=   -73.80  sigma=0.618  changed=63 zero=12   0.09s
+gen  115  center=   -75.60  pop mean=   -75.44 best=   -73.30  sigma=0.612  changed=63 zero=11   0.09s
+gen  116  center=   -87.10  pop mean=   -80.85 best=   -73.80  sigma=0.606  changed=66 zero=11   0.10s
+gen  117  center=   -71.60  pop mean=   -72.07 best=   -71.60  sigma=0.603  changed=65 zero=10   0.08s
+gen  118  center=   -78.00  pop mean=   -77.79 best=   -76.00  sigma=0.603  changed=68 zero=9   0.09s
+gen  119  center=   -72.70  pop mean=   -73.08 best=   -72.60  sigma=0.602  changed=70 zero=8   0.17s  val center=-77.31 m0=-76.93
+gen  120  center=   -68.80  pop mean=   -70.52 best=   -68.80  sigma=0.601  changed=70 zero=8   0.08s
+gen  121  center=   -71.30  pop mean=   -73.03 best=   -69.20  sigma=0.603  changed=68 zero=9   0.08s
+gen  122  center=   -87.40  pop mean=   -74.02 best=   -70.00  sigma=0.605  changed=65 zero=8   0.09s
+gen  123  center=   -70.50  pop mean=   -71.07 best=   -70.50  sigma=0.608  changed=67 zero=10   0.11s
+gen  124  center=   -72.70  pop mean=   -72.99 best=   -72.00  sigma=0.606  changed=66 zero=9   0.09s
+gen  125  center=   -72.20  pop mean=   -73.23 best=   -71.40  sigma=0.606  changed=67 zero=10   0.08s
+gen  126  center=  -102.30  pop mean=   -86.36 best=   -75.20  sigma=0.603  changed=63 zero=10   0.12s
+gen  127  center=   -84.20  pop mean=   -86.08 best=   -81.90  sigma=0.599  changed=62 zero=10   0.10s
+gen  128  center=   -70.70  pop mean=   -71.22 best=   -70.70  sigma=0.596  changed=64 zero=11   0.08s
+gen  129  center=   -78.30  pop mean=   -78.11 best=   -73.30  sigma=0.592  changed=63 zero=12   0.18s  val center=-76.76 m0=-76.93
+gen  130  center=   -74.30  pop mean=   -73.79 best=   -72.00  sigma=0.589  changed=65 zero=13   0.08s
+gen  131  center=   -77.00  pop mean=   -74.64 best=   -72.60  sigma=0.588  changed=64 zero=14   0.08s
+gen  132  center=   -91.50  pop mean=   -87.36 best=   -79.30  sigma=0.587  changed=62 zero=14   0.10s
+gen  133  center=   -73.30  pop mean=   -74.72 best=   -73.30  sigma=0.585  changed=65 zero=14   0.08s
+gen  134  center=   -72.80  pop mean=   -74.92 best=   -72.80  sigma=0.582  changed=64 zero=14   0.08s
+gen  135  center=   -79.20  pop mean=   -79.33 best=   -79.10  sigma=0.579  changed=65 zero=14   0.09s
+gen  136  center=   -77.90  pop mean=   -78.61 best=   -77.20  sigma=0.573  changed=65 zero=14   0.09s
+gen  137  center=   -92.50  pop mean=   -84.24 best=   -74.70  sigma=0.566  changed=63 zero=13   0.10s
+gen  138  center=   -75.90  pop mean=   -75.34 best=   -74.00  sigma=0.562  changed=62 zero=13   0.08s
+gen  139  center=   -73.90  pop mean=   -74.14 best=   -73.00  sigma=0.557  changed=63 zero=13   0.17s  val center=-78.09 m0=-76.93
+gen  140  center=   -69.30  pop mean=   -70.17 best=   -69.30  sigma=0.553  changed=66 zero=13   0.08s
+gen  141  center=   -73.20  pop mean=   -74.32 best=   -72.40  sigma=0.550  changed=61 zero=12   0.09s
+gen  142  center=   -75.40  pop mean=   -76.91 best=   -75.40  sigma=0.549  changed=62 zero=12   0.09s
+gen  143  center=   -84.70  pop mean=   -83.53 best=   -82.60  sigma=0.545  changed=58 zero=12   0.09s
+gen  144  center=   -85.30  pop mean=   -84.95 best=   -83.00  sigma=0.543  changed=59 zero=11   0.10s
+gen  145  center=   -75.40  pop mean=   -78.82 best=   -74.50  sigma=0.544  changed=61 zero=12   0.09s
+gen  146  center=   -82.80  pop mean=   -81.71 best=   -77.60  sigma=0.542  changed=63 zero=13   0.09s
+gen  147  center=   -75.90  pop mean=   -74.14 best=   -67.40  sigma=0.542  changed=64 zero=12   0.09s
+gen  148  center=   -69.10  pop mean=   -75.23 best=   -68.50  sigma=0.543  changed=63 zero=11   0.10s
+gen  149  center=   -81.10  pop mean=   -80.33 best=   -78.70  sigma=0.547  changed=65 zero=11   0.18s  val center=-82.34 m0=-76.93
+gen  150  center=   -78.60  pop mean=   -82.28 best=   -72.80  sigma=0.548  changed=65 zero=12   0.10s
+gen  151  center=   -71.10  pop mean=   -72.41 best=   -70.30  sigma=0.547  changed=65 zero=10   0.08s
+gen  152  center=   -73.20  pop mean=   -76.26 best=   -73.10  sigma=0.544  changed=64 zero=12   0.09s
+gen  153  center=   -73.90  pop mean=   -79.13 best=   -68.70  sigma=0.544  changed=64 zero=13   0.09s
+gen  154  center=   -83.80  pop mean=   -84.64 best=   -83.00  sigma=0.546  changed=65 zero=11   0.10s
+gen  155  center=   -99.00  pop mean=   -93.78 best=   -75.60  sigma=0.546  changed=66 zero=11   0.11s
+gen  156  center=   -77.70  pop mean=   -83.46 best=   -77.70  sigma=0.545  changed=66 zero=11   0.09s
+gen  157  center=   -73.90  pop mean=   -74.32 best=   -73.00  sigma=0.545  changed=65 zero=11   0.08s
+gen  158  center=   -75.50  pop mean=   -78.78 best=   -72.90  sigma=0.549  changed=67 zero=12   0.09s
+gen  159  center=   -77.70  pop mean=   -78.94 best=   -77.20  sigma=0.550  changed=63 zero=14   0.18s  val center=-77.94 m0=-76.93
+gen  160  center=   -76.20  pop mean=   -76.08 best=   -73.10  sigma=0.550  changed=63 zero=13   0.09s
+gen  161  center=   -70.20  pop mean=   -70.17 best=   -69.60  sigma=0.553  changed=65 zero=13   0.08s
+gen  162  center=   -76.80  pop mean=   -75.97 best=   -73.90  sigma=0.559  changed=64 zero=14   0.09s
+gen  163  center=   -75.40  pop mean=   -79.18 best=   -75.40  sigma=0.565  changed=64 zero=12   0.09s
+gen  164  center=   -73.10  pop mean=   -74.39 best=   -72.30  sigma=0.570  changed=67 zero=13   0.08s
+gen  165  center=   -79.50  pop mean=   -79.73 best=   -78.00  sigma=0.574  changed=68 zero=15   0.09s
+gen  166  center=   -75.50  pop mean=   -75.74 best=   -74.80  sigma=0.575  changed=64 zero=14   0.09s
+gen  167  center=   -81.20  pop mean=   -83.85 best=   -81.20  sigma=0.578  changed=64 zero=15   0.10s
+gen  168  center=   -72.70  pop mean=   -76.99 best=   -70.60  sigma=0.582  changed=68 zero=16   0.09s
+gen  169  center=   -76.80  pop mean=   -81.54 best=   -76.00  sigma=0.588  changed=68 zero=14   0.20s  val center=-79.85 m0=-76.93
+gen  170  center=   -79.60  pop mean=   -80.94 best=   -76.30  sigma=0.595  changed=66 zero=17   0.09s
+gen  171  center=   -68.80  pop mean=   -70.96 best=   -68.80  sigma=0.600  changed=67 zero=14   0.08s
+gen  172  center=   -68.90  pop mean=   -71.24 best=   -68.90  sigma=0.603  changed=70 zero=15   0.08s
+gen  173  center=   -70.40  pop mean=   -75.77 best=   -70.40  sigma=0.608  changed=70 zero=15   0.08s
+gen  174  center=   -75.10  pop mean=   -87.18 best=   -69.30  sigma=0.612  changed=68 zero=16   0.12s
+gen  175  center=   -94.60  pop mean=   -96.14 best=   -90.20  sigma=0.611  changed=67 zero=16   0.12s
+gen  176  center=   -83.40  pop mean=   -82.48 best=   -76.20  sigma=0.612  changed=66 zero=15   0.09s
+gen  177  center=   -76.00  pop mean=   -77.64 best=   -76.00  sigma=0.612  changed=66 zero=16   0.09s
+gen  178  center=   -72.20  pop mean=   -72.54 best=   -70.90  sigma=0.612  changed=66 zero=15   0.08s
+gen  179  center=   -71.50  pop mean=   -75.60 best=   -71.50  sigma=0.612  changed=67 zero=14   0.18s  val center=-78.06 m0=-76.93
+gen  180  center=   -73.10  pop mean=   -73.17 best=   -70.50  sigma=0.612  changed=65 zero=13   0.08s
+gen  181  center=   -75.80  pop mean=   -75.46 best=   -73.20  sigma=0.613  changed=65 zero=13   0.08s
+gen  182  center=   -75.50  pop mean=   -75.29 best=   -74.00  sigma=0.614  changed=64 zero=12   0.09s
+gen  183  center=   -83.10  pop mean=   -80.84 best=   -77.60  sigma=0.615  changed=63 zero=12   0.09s
+gen  184  center=   -71.00  pop mean=   -70.55 best=   -68.60  sigma=0.614  changed=67 zero=13   0.08s
+gen  185  center=   -81.90  pop mean=   -79.90 best=   -74.10  sigma=0.615  changed=65 zero=12   0.09s
+gen  186  center=   -76.60  pop mean=   -81.93 best=   -76.40  sigma=0.617  changed=67 zero=13   0.09s
+gen  187  center=   -70.80  pop mean=   -70.77 best=   -69.10  sigma=0.618  changed=65 zero=11   0.08s
+gen  188  center=   -73.30  pop mean=   -77.11 best=   -73.30  sigma=0.619  changed=64 zero=12   0.09s
+gen  189  center=   -71.30  pop mean=   -73.07 best=   -71.30  sigma=0.619  changed=68 zero=11   0.18s  val center=-78.27 m0=-76.93
+gen  190  center=   -73.40  pop mean=   -73.81 best=   -69.10  sigma=0.620  changed=67 zero=12   0.08s
+gen  191  center=   -79.80  pop mean=   -78.43 best=   -77.40  sigma=0.621  changed=64 zero=13   0.09s
+gen  192  center=   -76.90  pop mean=   -77.43 best=   -75.60  sigma=0.620  changed=68 zero=13   0.09s
+gen  193  center=   -71.40  pop mean=   -74.01 best=   -71.30  sigma=0.617  changed=65 zero=13   0.08s
+gen  194  center=   -95.40  pop mean=   -89.19 best=   -74.10  sigma=0.616  changed=66 zero=12   0.11s
+gen  195  center=   -72.10  pop mean=   -80.19 best=   -72.00  sigma=0.615  changed=63 zero=13   0.09s
+gen  196  center=   -82.50  pop mean=   -83.90 best=   -77.20  sigma=0.618  changed=68 zero=13   0.10s
+gen  197  center=   -69.60  pop mean=   -81.04 best=   -69.30  sigma=0.617  changed=65 zero=13   0.09s
+gen  198  center=   -79.30  pop mean=   -74.85 best=   -70.10  sigma=0.617  changed=65 zero=14   0.09s
+gen  199  center=   -76.10  pop mean=   -75.76 best=   -73.00  sigma=0.617  changed=67 zero=14   0.17s  val center=-78.39 m0=-76.93
+gen  200  center=   -76.40  pop mean=   -76.09 best=   -74.30  sigma=0.619  changed=66 zero=14   0.09s
+gen  201  center=   -68.60  pop mean=   -69.89 best=   -67.40  sigma=0.622  changed=63 zero=14   0.08s
+gen  202  center=   -80.00  pop mean=   -80.76 best=   -80.00  sigma=0.623  changed=63 zero=13   0.09s
+gen  203  center=   -73.50  pop mean=   -74.36 best=   -73.50  sigma=0.623  changed=58 zero=12   0.08s
+gen  204  center=   -74.00  pop mean=   -74.65 best=   -74.00  sigma=0.622  changed=64 zero=11   0.08s
+gen  205  center=   -90.50  pop mean=   -90.21 best=   -88.60  sigma=0.624  changed=64 zero=12   0.10s
+gen  206  center=   -74.40  pop mean=   -76.42 best=   -72.50  sigma=0.624  changed=65 zero=11   0.09s
+gen  207  center=   -72.40  pop mean=   -72.05 best=   -70.70  sigma=0.625  changed=63 zero=11   0.08s
+gen  208  center=   -75.50  pop mean=   -75.78 best=   -72.10  sigma=0.625  changed=60 zero=12   0.09s
+gen  209  center=   -72.60  pop mean=   -73.88 best=   -71.80  sigma=0.623  changed=63 zero=13   0.17s  val center=-77.67 m0=-76.93
+gen  210  center=   -77.40  pop mean=   -88.82 best=   -77.40  sigma=0.623  changed=63 zero=13   0.10s
+gen  211  center=   -73.10  pop mean=   -72.50 best=   -70.60  sigma=0.622  changed=62 zero=14   0.09s
+gen  212  center=   -68.30  pop mean=   -74.39 best=   -68.30  sigma=0.617  changed=65 zero=14   0.09s
+gen  213  center=   -78.60  pop mean=   -78.24 best=   -75.10  sigma=0.614  changed=63 zero=13   0.09s
+gen  214  center=   -75.90  pop mean=   -78.13 best=   -73.60  sigma=0.609  changed=65 zero=15   0.09s
+gen  215  center=   -80.50  pop mean=   -81.44 best=   -77.50  sigma=0.601  changed=66 zero=15   0.09s
+gen  216  center=   -82.30  pop mean=   -84.03 best=   -81.40  sigma=0.593  changed=66 zero=15   0.10s
+gen  217  center=   -84.20  pop mean=   -88.19 best=   -80.70  sigma=0.587  changed=68 zero=14   0.10s
+gen  218  center=   -71.80  pop mean=   -73.71 best=   -67.60  sigma=0.580  changed=68 zero=15   0.08s
+gen  219  center=   -71.10  pop mean=   -76.11 best=   -71.10  sigma=0.574  changed=69 zero=14   0.18s  val center=-77.94 m0=-76.93
+gen  220  center=   -76.30  pop mean=   -77.36 best=   -73.20  sigma=0.569  changed=64 zero=15   0.09s
+gen  221  center=   -73.60  pop mean=   -75.03 best=   -72.00  sigma=0.567  changed=67 zero=14   0.08s
+gen  222  center=   -73.90  pop mean=   -76.36 best=   -73.90  sigma=0.567  changed=68 zero=14   0.09s
+gen  223  center=   -74.80  pop mean=   -76.26 best=   -74.80  sigma=0.565  changed=65 zero=15   0.09s
+gen  224  center=   -72.90  pop mean=   -73.72 best=   -72.50  sigma=0.563  changed=64 zero=15   0.08s
+gen  225  center=  -120.30  pop mean=  -115.02 best=   -79.30  sigma=0.564  changed=67 zero=15   0.15s
+gen  226  center=   -82.40  pop mean=   -82.11 best=   -80.70  sigma=0.565  changed=67 zero=15   0.09s
+gen  227  center=   -67.90  pop mean=   -68.56 best=   -67.90  sigma=0.564  changed=67 zero=14   0.08s
+gen  228  center=   -73.30  pop mean=   -73.10 best=   -70.80  sigma=0.565  changed=67 zero=13   0.08s
+gen  229  center=   -71.40  pop mean=   -72.73 best=   -71.20  sigma=0.565  changed=66 zero=14   0.17s  val center=-76.77 m0=-76.93
+gen  230  center=   -73.90  pop mean=   -73.91 best=   -72.90  sigma=0.563  changed=65 zero=14   0.08s
+gen  231  center=   -82.30  pop mean=   -82.90 best=   -82.00  sigma=0.556  changed=64 zero=15   0.10s
+gen  232  center=   -69.10  pop mean=   -69.42 best=   -69.10  sigma=0.551  changed=63 zero=15   0.08s
+gen  233  center=   -83.00  pop mean=   -83.54 best=   -82.20  sigma=0.547  changed=62 zero=16   0.09s
+gen  234  center=   -74.20  pop mean=   -74.66 best=   -73.90  sigma=0.545  changed=63 zero=15   0.09s
+gen  235  center=   -77.80  pop mean=   -78.41 best=   -74.10  sigma=0.543  changed=67 zero=15   0.09s
+gen  236  center=   -75.00  pop mean=   -74.87 best=   -73.70  sigma=0.541  changed=63 zero=15   0.08s
+gen  237  center=   -79.50  pop mean=   -79.19 best=   -75.70  sigma=0.539  changed=61 zero=15   0.09s
+gen  238  center=   -76.10  pop mean=   -77.81 best=   -76.10  sigma=0.536  changed=59 zero=15   0.09s
+gen  239  center=   -76.40  pop mean=   -76.69 best=   -74.00  sigma=0.533  changed=63 zero=14   0.18s  val center=-77.25 m0=-76.93
+gen  240  center=   -99.10  pop mean=   -97.30 best=   -87.00  sigma=0.531  changed=61 zero=15   0.11s
+gen  241  center=   -70.50  pop mean=   -71.02 best=   -68.00  sigma=0.531  changed=62 zero=15   0.08s
+gen  242  center=   -73.70  pop mean=   -76.11 best=   -72.80  sigma=0.533  changed=63 zero=15   0.09s
+gen  243  center=   -72.10  pop mean=   -74.52 best=   -70.60  sigma=0.533  changed=64 zero=14   0.08s
+gen  244  center=   -73.90  pop mean=   -74.61 best=   -73.90  sigma=0.533  changed=65 zero=15   0.08s
+gen  245  center=   -78.20  pop mean=   -77.65 best=   -72.90  sigma=0.534  changed=64 zero=16   0.09s
+gen  246  center=   -82.30  pop mean=   -79.82 best=   -75.70  sigma=0.538  changed=64 zero=16   0.09s
+gen  247  center=   -76.00  pop mean=   -76.02 best=   -73.00  sigma=0.542  changed=67 zero=16   0.08s
+gen  248  center=   -75.10  pop mean=   -73.93 best=   -69.20  sigma=0.544  changed=67 zero=16   0.09s
+gen  249  center=   -74.90  pop mean=   -76.68 best=   -74.90  sigma=0.545  changed=65 zero=17   0.17s  val center=-77.29 m0=-76.93
+gen  250  center=   -83.60  pop mean=   -80.21 best=   -76.10  sigma=0.544  changed=65 zero=16   0.09s
+gen  251  center=   -87.90  pop mean=   -82.63 best=   -71.60  sigma=0.543  changed=66 zero=14   0.10s
+gen  252  center=   -76.40  pop mean=   -76.18 best=   -73.00  sigma=0.546  changed=66 zero=13   0.09s
+gen  253  center=   -81.40  pop mean=   -81.38 best=   -80.70  sigma=0.553  changed=65 zero=14   0.09s
+gen  254  center=   -83.70  pop mean=   -81.33 best=   -72.60  sigma=0.554  changed=65 zero=14   0.10s
+gen  255  center=   -72.80  pop mean=   -76.04 best=   -71.50  sigma=0.559  changed=62 zero=13   0.09s
+gen  256  center=   -75.60  pop mean=   -74.40 best=   -71.80  sigma=0.563  changed=65 zero=14   0.09s
+gen  257  center=   -84.20  pop mean=   -83.92 best=   -79.30  sigma=0.565  changed=67 zero=14   0.09s
+gen  258  center=   -77.80  pop mean=   -71.51 best=   -68.10  sigma=0.568  changed=68 zero=14   0.09s
+gen  259  center=   -77.30  pop mean=   -78.16 best=   -75.10  sigma=0.570  changed=68 zero=11   0.18s  val center=-77.13 m0=-76.93
+gen  260  center=   -78.60  pop mean=   -80.97 best=   -76.30  sigma=0.569  changed=69 zero=15   0.09s
+gen  261  center=   -91.90  pop mean=   -90.53 best=   -77.90  sigma=0.568  changed=67 zero=14   0.11s
+gen  262  center=   -87.60  pop mean=   -87.46 best=   -86.30  sigma=0.568  changed=67 zero=13   0.11s
+gen  263  center=   -78.60  pop mean=   -78.56 best=   -74.20  sigma=0.568  changed=67 zero=16   0.09s
+gen  264  center=   -87.50  pop mean=   -85.01 best=   -77.10  sigma=0.571  changed=68 zero=12   0.10s
+gen  265  center=   -73.20  pop mean=   -73.70 best=   -72.40  sigma=0.572  changed=68 zero=11   0.08s
+gen  266  center=   -77.40  pop mean=   -77.68 best=   -77.40  sigma=0.576  changed=67 zero=11   0.09s
+gen  267  center=   -81.60  pop mean=   -83.42 best=   -79.50  sigma=0.580  changed=69 zero=12   0.09s
+gen  268  center=   -86.70  pop mean=   -80.68 best=   -75.70  sigma=0.585  changed=69 zero=13   0.10s
+gen  269  center=   -77.80  pop mean=   -76.50 best=   -71.80  sigma=0.588  changed=68 zero=13   0.18s  val center=-81.40 m0=-76.93
+gen  270  center=   -68.20  pop mean=   -70.87 best=   -67.60  sigma=0.593  changed=65 zero=13   0.08s
+gen  271  center=   -86.50  pop mean=   -90.26 best=   -86.50  sigma=0.597  changed=66 zero=13   0.11s
+gen  272  center=   -89.80  pop mean=   -96.62 best=   -81.30  sigma=0.598  changed=69 zero=15   0.12s
+gen  273  center=   -81.20  pop mean=   -78.96 best=   -71.90  sigma=0.599  changed=70 zero=14   0.09s
+gen  274  center=   -71.60  pop mean=   -72.71 best=   -71.50  sigma=0.600  changed=68 zero=14   0.08s
+gen  275  center=   -79.30  pop mean=   -79.63 best=   -77.20  sigma=0.599  changed=67 zero=15   0.09s
+gen  276  center=   -73.60  pop mean=   -73.88 best=   -72.50  sigma=0.600  changed=67 zero=14   0.09s
+gen  277  center=   -74.40  pop mean=   -75.97 best=   -74.20  sigma=0.598  changed=68 zero=13   0.08s
+gen  278  center=   -78.60  pop mean=   -79.71 best=   -75.20  sigma=0.594  changed=72 zero=12   0.09s
+gen  279  center=   -75.00  pop mean=   -75.36 best=   -72.20  sigma=0.590  changed=67 zero=13   0.18s  val center=-77.06 m0=-76.93
+gen  280  center=   -77.80  pop mean=   -77.95 best=   -77.00  sigma=0.589  changed=68 zero=12   0.09s
+gen  281  center=   -87.60  pop mean=   -85.16 best=   -76.80  sigma=0.587  changed=69 zero=12   0.10s
+gen  282  center=   -83.20  pop mean=   -84.83 best=   -76.90  sigma=0.588  changed=74 zero=13   0.10s
+gen  283  center=   -71.90  pop mean=   -72.61 best=   -71.20  sigma=0.587  changed=72 zero=12   0.08s
+gen  284  center=   -83.30  pop mean=   -83.57 best=   -81.00  sigma=0.588  changed=71 zero=12   0.10s
+gen  285  center=  -116.10  pop mean=  -101.12 best=   -80.00  sigma=0.589  changed=75 zero=11   0.13s
+gen  286  center=   -74.70  pop mean=   -71.93 best=   -69.90  sigma=0.591  changed=71 zero=11   0.08s
+gen  287  center=   -84.80  pop mean=   -79.07 best=   -75.50  sigma=0.592  changed=71 zero=11   0.09s
+gen  288  center=   -74.10  pop mean=   -76.26 best=   -72.40  sigma=0.594  changed=70 zero=10   0.09s
+gen  289  center=   -75.50  pop mean=   -79.53 best=   -73.70  sigma=0.599  changed=69 zero=9   0.18s  val center=-78.27 m0=-76.93
+gen  290  center=   -83.40  pop mean=   -81.94 best=   -75.20  sigma=0.603  changed=72 zero=9   0.10s
+gen  291  center=   -85.00  pop mean=   -88.12 best=   -83.80  sigma=0.607  changed=70 zero=8   0.10s
+gen  292  center=   -77.40  pop mean=   -80.62 best=   -73.20  sigma=0.608  changed=71 zero=8   0.09s
+gen  293  center=   -72.20  pop mean=   -73.45 best=   -70.70  sigma=0.610  changed=72 zero=8   0.08s
+gen  294  center=   -86.70  pop mean=   -84.41 best=   -77.40  sigma=0.613  changed=68 zero=10   0.10s
+gen  295  center=   -80.10  pop mean=   -79.69 best=   -74.90  sigma=0.616  changed=70 zero=9   0.09s
+gen  296  center=   -81.10  pop mean=   -76.86 best=   -72.30  sigma=0.617  changed=68 zero=11   0.09s
+gen  297  center=   -71.90  pop mean=   -73.58 best=   -69.80  sigma=0.622  changed=66 zero=9   0.08s
+gen  298  center=   -77.80  pop mean=   -82.59 best=   -77.80  sigma=0.625  changed=66 zero=9   0.09s
+gen  299  center=   -81.60  pop mean=   -83.51 best=   -78.30  sigma=0.631  changed=68 zero=11   0.19s  val center=-77.48 m0=-76.93
+gen  300  center=   -90.30  pop mean=   -90.82 best=   -83.00  sigma=0.635  changed=67 zero=13   0.11s
+gen  301  center=   -69.60  pop mean=   -71.03 best=   -68.80  sigma=0.637  changed=67 zero=12   0.08s
+gen  302  center=   -76.20  pop mean=   -76.90 best=   -74.90  sigma=0.638  changed=67 zero=13   0.09s
+gen  303  center=   -70.70  pop mean=   -76.11 best=   -70.00  sigma=0.642  changed=66 zero=12   0.09s
+gen  304  center=   -88.40  pop mean=   -88.25 best=   -75.40  sigma=0.646  changed=70 zero=11   0.10s
+gen  305  center=   -75.10  pop mean=   -83.77 best=   -74.70  sigma=0.649  changed=72 zero=10   0.09s
+gen  306  center=   -88.10  pop mean=   -86.79 best=   -82.90  sigma=0.649  changed=72 zero=10   0.10s
+gen  307  center=   -88.30  pop mean=   -84.22 best=   -74.00  sigma=0.646  changed=71 zero=12   0.10s
+gen  308  center=   -76.20  pop mean=   -79.16 best=   -70.40  sigma=0.642  changed=70 zero=11   0.09s
+gen  309  center=   -69.40  pop mean=   -75.37 best=   -69.40  sigma=0.639  changed=69 zero=9   0.18s  val center=-78.71 m0=-76.93
+gen  310  center=   -91.60  pop mean=   -94.12 best=   -83.10  sigma=0.635  changed=70 zero=9   0.11s
+gen  311  center=   -79.60  pop mean=   -83.48 best=   -79.50  sigma=0.632  changed=68 zero=8   0.09s
+gen  312  center=   -82.20  pop mean=   -73.38 best=   -69.50  sigma=0.627  changed=67 zero=9   0.09s
+gen  313  center=   -94.60  pop mean=   -84.39 best=   -72.60  sigma=0.621  changed=68 zero=8   0.10s
+gen  314  center=   -78.30  pop mean=   -83.21 best=   -74.60  sigma=0.620  changed=66 zero=9   0.09s
+gen  315  center=   -77.20  pop mean=   -75.26 best=   -71.20  sigma=0.615  changed=67 zero=9   0.09s
+gen  316  center=   -73.90  pop mean=   -84.01 best=   -73.90  sigma=0.612  changed=68 zero=8   0.11s
+gen  317  center=   -76.40  pop mean=   -75.74 best=   -73.00  sigma=0.611  changed=68 zero=7   0.10s
+gen  318  center=   -74.90  pop mean=   -79.79 best=   -73.70  sigma=0.613  changed=69 zero=7   0.09s
+gen  319  center=   -71.00  pop mean=   -74.78 best=   -71.00  sigma=0.615  changed=70 zero=7   0.17s  val center=-78.27 m0=-76.93
+gen  320  center=   -77.60  pop mean=   -81.51 best=   -70.20  sigma=0.617  changed=69 zero=8   0.10s
+gen  321  center=   -70.30  pop mean=   -71.71 best=   -67.20  sigma=0.616  changed=68 zero=10   0.08s
+gen  322  center=   -79.90  pop mean=   -81.79 best=   -77.00  sigma=0.614  changed=68 zero=10   0.09s
+gen  323  center=   -88.30  pop mean=   -91.44 best=   -87.50  sigma=0.615  changed=66 zero=9   0.11s
+gen  324  center=   -74.50  pop mean=   -75.81 best=   -73.80  sigma=0.615  changed=67 zero=7   0.09s
+gen  325  center=   -81.60  pop mean=   -82.31 best=   -77.60  sigma=0.613  changed=70 zero=8   0.10s
+gen  326  center=   -76.60  pop mean=   -77.42 best=   -75.10  sigma=0.616  changed=69 zero=9   0.09s
+gen  327  center=   -94.10  pop mean=   -92.51 best=   -79.10  sigma=0.616  changed=70 zero=10   0.11s
+gen  328  center=   -86.60  pop mean=   -83.26 best=   -73.00  sigma=0.617  changed=69 zero=9   0.10s
+gen  329  center=   -74.90  pop mean=   -78.38 best=   -74.00  sigma=0.619  changed=68 zero=9   0.18s  val center=-78.52 m0=-76.93
+gen  330  center=   -77.10  pop mean=   -76.41 best=   -72.20  sigma=0.621  changed=68 zero=9   0.09s
+gen  331  center=   -84.30  pop mean=   -78.51 best=   -71.40  sigma=0.624  changed=68 zero=8   0.09s
+gen  332  center=   -84.20  pop mean=   -81.67 best=   -78.90  sigma=0.623  changed=67 zero=8   0.09s
+gen  333  center=   -86.60  pop mean=   -84.36 best=   -77.60  sigma=0.622  changed=67 zero=9   0.10s
+gen  334  center=   -73.50  pop mean=   -76.97 best=   -72.40  sigma=0.624  changed=67 zero=9   0.09s
+gen  335  center=   -72.40  pop mean=   -74.16 best=   -68.80  sigma=0.625  changed=67 zero=8   0.08s
+gen  336  center=   -88.30  pop mean=   -85.63 best=   -80.80  sigma=0.627  changed=69 zero=9   0.10s
+gen  337  center=   -86.90  pop mean=  -134.35 best=   -81.30  sigma=0.628  changed=70 zero=8   0.15s
+gen  338  center=   -79.30  pop mean=   -79.57 best=   -71.50  sigma=0.630  changed=71 zero=9   0.09s
+gen  339  center=   -92.40  pop mean=   -86.49 best=   -78.50  sigma=0.637  changed=71 zero=9   0.19s  val center=-78.95 m0=-76.93
+gen  340  center=   -76.90  pop mean=   -77.77 best=   -74.90  sigma=0.646  changed=72 zero=9   0.09s
+gen  341  center=   -87.90  pop mean=   -86.11 best=   -81.30  sigma=0.652  changed=73 zero=8   0.10s
+gen  342  center=   -78.40  pop mean=   -80.54 best=   -75.30  sigma=0.657  changed=72 zero=7   0.10s
+gen  343  center=   -85.50  pop mean=   -87.26 best=   -79.50  sigma=0.662  changed=72 zero=8   0.10s
+gen  344  center=   -83.70  pop mean=   -79.98 best=   -75.10  sigma=0.664  changed=70 zero=6   0.09s
+gen  345  center=   -76.30  pop mean=   -78.65 best=   -71.80  sigma=0.665  changed=68 zero=6   0.09s
+gen  346  center=   -72.90  pop mean=   -80.74 best=   -72.50  sigma=0.661  changed=70 zero=6   0.09s
+gen  347  center=   -83.00  pop mean=   -88.56 best=   -80.70  sigma=0.656  changed=68 zero=7   0.10s
+gen  348  center=   -86.60  pop mean=   -88.48 best=   -79.30  sigma=0.651  changed=68 zero=8   0.10s
+gen  349  center=   -81.20  pop mean=   -79.95 best=   -73.80  sigma=0.648  changed=68 zero=8   0.18s  val center=-79.21 m0=-76.93
+gen  350  center=   -85.60  pop mean=   -80.76 best=   -73.90  sigma=0.651  changed=70 zero=8   0.09s
+gen  351  center=   -74.60  pop mean=   -77.09 best=   -72.50  sigma=0.651  changed=67 zero=8   0.09s
+gen  352  center=   -73.80  pop mean=   -83.70 best=   -72.10  sigma=0.656  changed=68 zero=8   0.09s
+gen  353  center=   -87.10  pop mean=   -91.05 best=   -80.40  sigma=0.657  changed=66 zero=6   0.11s
+gen  354  center=   -80.50  pop mean=   -85.36 best=   -79.20  sigma=0.654  changed=65 zero=9   0.10s
+gen  355  center=   -77.40  pop mean=   -76.88 best=   -74.60  sigma=0.655  changed=67 zero=8   0.09s
+gen  356  center=   -72.90  pop mean=   -74.74 best=   -72.80  sigma=0.657  changed=70 zero=7   0.09s
+gen  357  center=   -69.50  pop mean=   -75.82 best=   -69.40  sigma=0.657  changed=70 zero=9   0.09s
+gen  358  center=   -85.70  pop mean=   -82.72 best=   -72.80  sigma=0.654  changed=69 zero=9   0.10s
+gen  359  center=   -77.30  pop mean=   -78.64 best=   -75.20  sigma=0.647  changed=71 zero=8   0.18s  val center=-79.45 m0=-76.93
+gen  360  center=   -77.70  pop mean=   -79.36 best=   -76.90  sigma=0.640  changed=66 zero=8   0.09s
+gen  361  center=   -75.20  pop mean=   -78.95 best=   -73.60  sigma=0.631  changed=66 zero=9   0.09s
+gen  362  center=   -75.50  pop mean=   -75.22 best=   -70.10  sigma=0.624  changed=66 zero=7   0.08s
+gen  363  center=   -77.00  pop mean=   -75.93 best=   -69.50  sigma=0.616  changed=65 zero=8   0.09s
+gen  364  center=   -74.80  pop mean=   -81.62 best=   -74.80  sigma=0.609  changed=67 zero=8   0.11s
+gen  365  center=   -79.00  pop mean=   -85.36 best=   -79.00  sigma=0.606  changed=67 zero=8   0.12s
+gen  366  center=   -97.50  pop mean=   -93.23 best=   -88.40  sigma=0.604  changed=68 zero=9   0.11s
+gen  367  center=   -77.20  pop mean=   -76.98 best=   -75.70  sigma=0.600  changed=68 zero=10   0.09s
+gen  368  center=   -80.90  pop mean=   -81.65 best=   -78.10  sigma=0.594  changed=70 zero=10   0.09s
+gen  369  center=   -70.40  pop mean=   -73.23 best=   -69.80  sigma=0.587  changed=67 zero=9   0.17s  val center=-79.21 m0=-76.93
+gen  370  center=   -73.40  pop mean=   -73.53 best=   -69.60  sigma=0.581  changed=72 zero=10   0.08s
+gen  371  center=   -83.40  pop mean=   -83.33 best=   -78.50  sigma=0.574  changed=70 zero=9   0.10s
+gen  372  center=   -73.50  pop mean=   -77.98 best=   -73.50  sigma=0.570  changed=70 zero=8   0.09s
+gen  373  center=   -80.90  pop mean=   -82.22 best=   -80.10  sigma=0.566  changed=70 zero=9   0.09s
+gen  374  center=   -77.30  pop mean=   -77.12 best=   -75.40  sigma=0.564  changed=68 zero=10   0.09s
+gen  375  center=   -74.40  pop mean=   -76.65 best=   -72.40  sigma=0.565  changed=68 zero=9   0.09s
+gen  376  center=   -77.80  pop mean=   -77.06 best=   -73.10  sigma=0.565  changed=72 zero=11   0.09s
+gen  377  center=   -76.30  pop mean=   -81.21 best=   -76.30  sigma=0.565  changed=68 zero=11   0.09s
+gen  378  center=   -69.40  pop mean=   -78.18 best=   -69.40  sigma=0.564  changed=71 zero=12   0.09s
+gen  379  center=   -74.70  pop mean=   -78.61 best=   -74.70  sigma=0.566  changed=68 zero=13   0.19s  val center=-79.80 m0=-76.93
+gen  380  center=   -78.30  pop mean=   -79.38 best=   -75.00  sigma=0.566  changed=67 zero=11   0.09s
+gen  381  center=   -73.60  pop mean=   -79.53 best=   -73.10  sigma=0.567  changed=66 zero=11   0.09s
+gen  382  center=   -79.50  pop mean=   -83.66 best=   -79.00  sigma=0.568  changed=66 zero=10   0.10s
+gen  383  center=   -77.10  pop mean=   -74.58 best=   -69.40  sigma=0.568  changed=70 zero=11   0.08s
+gen  384  center=   -78.70  pop mean=   -78.80 best=   -73.00  sigma=0.566  changed=69 zero=11   0.09s
+gen  385  center=   -78.60  pop mean=   -79.05 best=   -71.70  sigma=0.561  changed=71 zero=9   0.09s
+gen  386  center=   -73.00  pop mean=   -72.65 best=   -69.80  sigma=0.555  changed=68 zero=9   0.08s
+gen  387  center=   -70.10  pop mean=   -71.74 best=   -68.00  sigma=0.552  changed=71 zero=8   0.08s
+gen  388  center=   -77.00  pop mean=   -80.86 best=   -76.60  sigma=0.546  changed=71 zero=9   0.09s
+gen  389  center=   -75.20  pop mean=   -76.03 best=   -73.70  sigma=0.547  changed=66 zero=9   0.18s  val center=-80.69 m0=-76.93
+gen  390  center=   -71.40  pop mean=   -76.06 best=   -71.40  sigma=0.549  changed=66 zero=10   0.09s
+gen  391  center=   -88.90  pop mean=   -90.10 best=   -73.30  sigma=0.552  changed=65 zero=10   0.10s
+gen  392  center=   -73.50  pop mean=  -104.93 best=   -70.30  sigma=0.554  changed=66 zero=12   0.11s
+gen  393  center=   -73.80  pop mean=   -73.62 best=   -71.40  sigma=0.557  changed=65 zero=11   0.08s
+gen  394  center=   -84.40  pop mean=   -95.76 best=   -81.50  sigma=0.560  changed=67 zero=10   0.11s
+gen  395  center=   -84.90  pop mean=   -81.59 best=   -70.20  sigma=0.565  changed=68 zero=9   0.10s
+gen  396  center=   -86.10  pop mean=   -82.77 best=   -77.20  sigma=0.570  changed=68 zero=9   0.10s
+gen  397  center=   -79.20  pop mean=   -78.93 best=   -74.70  sigma=0.575  changed=68 zero=9   0.09s
+gen  398  center=   -83.90  pop mean=   -80.36 best=   -70.90  sigma=0.575  changed=71 zero=10   0.09s
+gen  399  center=   -79.30  pop mean=  -125.79 best=   -75.00  sigma=0.570  changed=65 zero=9   0.23s  val center=-77.89 m0=-76.93
+gen  400  center=   -70.60  pop mean=   -75.37 best=   -70.60  sigma=0.566  changed=67 zero=11   0.09s
+gen  401  center=   -67.70  pop mean=   -71.06 best=   -67.60  sigma=0.561  changed=69 zero=12   0.08s
+gen  402  center=   -75.90  pop mean=   -74.83 best=   -72.80  sigma=0.556  changed=68 zero=10   0.08s
+gen  403  center=   -71.70  pop mean=   -69.91 best=   -67.50  sigma=0.553  changed=63 zero=11   0.08s
+gen  404  center=   -73.50  pop mean=   -74.93 best=   -73.50  sigma=0.547  changed=63 zero=10   0.09s
+gen  405  center=   -76.10  pop mean=   -75.56 best=   -73.40  sigma=0.544  changed=67 zero=10   0.09s
+gen  406  center=  -110.10  pop mean=   -90.06 best=   -72.70  sigma=0.539  changed=68 zero=10   0.12s
+gen  407  center=  -100.90  pop mean=   -98.19 best=   -78.50  sigma=0.536  changed=70 zero=12   0.11s
+gen  408  center=   -86.80  pop mean=   -85.67 best=   -78.50  sigma=0.533  changed=70 zero=11   0.10s
+gen  409  center=   -73.00  pop mean=   -73.65 best=   -71.50  sigma=0.531  changed=69 zero=11   0.17s  val center=-78.85 m0=-76.93
+gen  410  center=   -75.70  pop mean=   -80.57 best=   -72.50  sigma=0.529  changed=69 zero=11   0.09s
+gen  411  center=   -71.10  pop mean=   -74.89 best=   -71.10  sigma=0.527  changed=67 zero=12   0.08s
+gen  412  center=   -72.50  pop mean=   -75.29 best=   -71.30  sigma=0.527  changed=67 zero=10   0.09s
+gen  413  center=   -77.90  pop mean=  -101.77 best=   -72.00  sigma=0.526  changed=66 zero=11   0.11s
+gen  414  center=  -122.90  pop mean=  -115.30 best=   -78.30  sigma=0.526  changed=68 zero=9   0.15s
+gen  415  center=   -72.10  pop mean=   -72.35 best=   -70.10  sigma=0.528  changed=70 zero=10   0.08s
+gen  416  center=   -82.00  pop mean=   -82.81 best=   -79.50  sigma=0.534  changed=68 zero=8   0.10s
+gen  417  center=   -78.40  pop mean=   -76.55 best=   -74.00  sigma=0.539  changed=69 zero=9   0.09s
+gen  418  center=   -81.00  pop mean=   -80.89 best=   -78.80  sigma=0.543  changed=70 zero=9   0.09s
+gen  419  center=   -76.00  pop mean=   -76.89 best=   -73.90  sigma=0.547  changed=67 zero=9   0.18s  val center=-79.34 m0=-76.93
+gen  420  center=   -72.00  pop mean=   -72.42 best=   -69.70  sigma=0.548  changed=66 zero=7   0.08s
+gen  421  center=   -77.40  pop mean=   -80.13 best=   -77.40  sigma=0.548  changed=67 zero=7   0.09s
+gen  422  center=   -83.00  pop mean=   -84.47 best=   -78.00  sigma=0.547  changed=69 zero=7   0.10s
+gen  423  center=   -68.50  pop mean=   -69.33 best=   -67.60  sigma=0.548  changed=71 zero=8   0.08s
+gen  424  center=   -77.00  pop mean=   -77.27 best=   -70.70  sigma=0.551  changed=69 zero=8   0.09s
+gen  425  center=   -73.70  pop mean=   -73.23 best=   -71.30  sigma=0.556  changed=69 zero=6   0.08s
+gen  426  center=   -82.60  pop mean=   -82.32 best=   -74.00  sigma=0.559  changed=72 zero=6   0.09s
+gen  427  center=   -72.60  pop mean=   -78.24 best=   -72.50  sigma=0.563  changed=72 zero=9   0.09s
+gen  428  center=   -71.00  pop mean=   -71.07 best=   -68.40  sigma=0.566  changed=70 zero=8   0.08s
+gen  429  center=   -90.60  pop mean=   -85.42 best=   -76.20  sigma=0.567  changed=70 zero=10   0.19s  val center=-79.78 m0=-76.93
+gen  430  center=   -78.60  pop mean=   -77.54 best=   -72.70  sigma=0.568  changed=70 zero=9   0.09s
+gen  431  center=   -93.50  pop mean=  -110.84 best=   -72.30  sigma=0.570  changed=71 zero=8   0.13s
+gen  432  center=   -71.50  pop mean=   -73.61 best=   -70.60  sigma=0.572  changed=71 zero=11   0.08s
+gen  433  center=   -68.30  pop mean=   -72.22 best=   -68.10  sigma=0.575  changed=68 zero=10   0.08s
+gen  434  center=   -82.90  pop mean=   -82.65 best=   -79.10  sigma=0.577  changed=73 zero=10   0.09s
+gen  435  center=   -74.20  pop mean=   -97.89 best=   -72.60  sigma=0.583  changed=71 zero=9   0.11s
+gen  436  center=   -72.00  pop mean=  -191.09 best=   -68.80  sigma=0.588  changed=69 zero=10   0.20s
+gen  437  center=   -74.00  pop mean=   -75.89 best=   -73.60  sigma=0.593  changed=66 zero=10   0.09s
+gen  438  center=   -83.30  pop mean=  -149.92 best=   -74.20  sigma=0.596  changed=67 zero=9   0.16s
+gen  439  center=   -72.30  pop mean=  -120.18 best=   -68.70  sigma=0.600  changed=65 zero=8   0.22s  val center=-79.32 m0=-76.93
+gen  440  center=   -70.60  pop mean=   -98.88 best=   -70.60  sigma=0.603  changed=66 zero=11   0.11s
+gen  441  center=   -89.90  pop mean=   -86.28 best=   -70.20  sigma=0.605  changed=65 zero=9   0.10s
+gen  442  center=   -75.20  pop mean=   -74.41 best=   -71.30  sigma=0.606  changed=69 zero=8   0.08s
+gen  443  center=   -76.20  pop mean=  -102.27 best=   -74.70  sigma=0.606  changed=67 zero=10   0.11s
+gen  444  center=   -74.80  pop mean=   -71.69 best=   -69.00  sigma=0.604  changed=69 zero=8   0.08s
+gen  445  center=   -74.00  pop mean=  -100.28 best=   -74.00  sigma=0.605  changed=68 zero=8   0.11s
+gen  446  center=   -72.20  pop mean=   -74.14 best=   -71.40  sigma=0.607  changed=69 zero=8   0.08s
+gen  447  center=   -76.50  pop mean=   -74.92 best=   -72.20  sigma=0.615  changed=71 zero=12   0.09s
+gen  448  center=   -83.80  pop mean=   -80.96 best=   -74.60  sigma=0.621  changed=70 zero=11   0.10s
+gen  449  center=   -75.70  pop mean=   -77.58 best=   -71.50  sigma=0.624  changed=72 zero=11   0.18s  val center=-80.11 m0=-76.93
+gen  450  center=   -80.60  pop mean=   -82.40 best=   -78.50  sigma=0.626  changed=71 zero=9   0.09s
+gen  451  center=   -80.20  pop mean=   -78.07 best=   -71.40  sigma=0.628  changed=68 zero=9   0.09s
+gen  452  center=   -77.30  pop mean=  -146.68 best=   -72.80  sigma=0.635  changed=69 zero=11   0.16s
+gen  453  center=   -75.70  pop mean=  -240.87 best=   -72.30  sigma=0.638  changed=69 zero=12   0.26s
+gen  454  center=   -79.40  pop mean=  -105.83 best=   -76.90  sigma=0.642  changed=70 zero=11   0.12s
+gen  455  center=   -92.20  pop mean=   -86.72 best=   -76.20  sigma=0.646  changed=70 zero=9   0.10s
+gen  456  center=   -80.00  pop mean=   -80.13 best=   -77.70  sigma=0.648  changed=72 zero=10   0.09s
+gen  457  center=   -74.10  pop mean=   -77.49 best=   -73.00  sigma=0.650  changed=74 zero=11   0.10s
+gen  458  center=   -77.40  pop mean=   -76.18 best=   -73.00  sigma=0.655  changed=70 zero=9   0.09s
+gen  459  center=   -76.70  pop mean=   -76.32 best=   -75.00  sigma=0.661  changed=72 zero=11   0.18s  val center=-79.71 m0=-76.93
+gen  460  center=   -74.80  pop mean=  -101.07 best=   -72.20  sigma=0.663  changed=71 zero=11   0.11s
+gen  461  center=   -86.00  pop mean=   -85.09 best=   -78.90  sigma=0.667  changed=70 zero=11   0.09s
+gen  462  center=   -74.30  pop mean=   -80.81 best=   -74.30  sigma=0.673  changed=70 zero=11   0.11s
+gen  463  center=   -84.40  pop mean=   -90.41 best=   -74.00  sigma=0.679  changed=70 zero=11   0.10s
+gen  464  center=   -92.50  pop mean=   -90.91 best=   -75.80  sigma=0.684  changed=68 zero=9   0.11s
+gen  465  center=   -81.30  pop mean=   -79.96 best=   -73.90  sigma=0.685  changed=71 zero=9   0.09s
+gen  466  center=   -88.20  pop mean=   -81.00 best=   -76.10  sigma=0.686  changed=72 zero=8   0.10s
+gen  467  center=   -91.10  pop mean=  -224.97 best=   -79.60  sigma=0.685  changed=72 zero=11   0.25s
+gen  468  center=   -98.00  pop mean=  -114.80 best=   -77.90  sigma=0.684  changed=70 zero=11   0.13s
+gen  469  center=   -89.40  pop mean=  -155.57 best=   -80.80  sigma=0.686  changed=70 zero=9   0.26s  val center=-79.71 m0=-76.93
+gen  470  center=   -73.70  pop mean=   -79.08 best=   -73.70  sigma=0.688  changed=69 zero=10   0.09s
+gen  471  center=   -70.90  pop mean=   -75.63 best=   -70.10  sigma=0.691  changed=69 zero=12   0.09s
+gen  472  center=   -69.40  pop mean=   -70.02 best=   -66.90  sigma=0.695  changed=67 zero=11   0.08s
+gen  473  center=   -71.60  pop mean=   -74.47 best=   -71.00  sigma=0.699  changed=66 zero=11   0.08s
+gen  474  center=   -80.00  pop mean=   -77.09 best=   -71.30  sigma=0.704  changed=65 zero=11   0.09s
+gen  475  center=   -70.60  pop mean=   -79.99 best=   -69.80  sigma=0.710  changed=63 zero=12   0.09s
+gen  476  center=   -77.80  pop mean=   -76.26 best=   -72.40  sigma=0.711  changed=63 zero=12   0.09s
+gen  477  center=   -71.20  pop mean=   -72.01 best=   -71.20  sigma=0.712  changed=61 zero=11   0.08s
+gen  478  center=   -75.20  pop mean=   -73.37 best=   -71.60  sigma=0.709  changed=63 zero=10   0.08s
+gen  479  center=   -83.10  pop mean=   -80.76 best=   -77.70  sigma=0.704  changed=62 zero=12   0.18s  val center=-78.29 m0=-76.93
+gen  480  center=   -70.40  pop mean=   -70.64 best=   -70.20  sigma=0.703  changed=63 zero=9   0.08s
+gen  481  center=   -78.90  pop mean=   -78.76 best=   -77.00  sigma=0.702  changed=62 zero=10   0.09s
+gen  482  center=   -77.00  pop mean=   -76.54 best=   -72.30  sigma=0.700  changed=62 zero=12   0.09s
+gen  483  center=   -74.10  pop mean=   -81.54 best=   -74.10  sigma=0.700  changed=68 zero=13   0.11s
+gen  484  center=   -74.80  pop mean=   -75.20 best=   -74.80  sigma=0.703  changed=67 zero=13   0.08s
+gen  485  center=   -81.10  pop mean=   -82.62 best=   -81.10  sigma=0.705  changed=67 zero=14   0.09s
+gen  486  center=   -77.70  pop mean=   -78.69 best=   -77.70  sigma=0.705  changed=64 zero=12   0.09s
+gen  487  center=   -72.00  pop mean=   -72.45 best=   -72.00  sigma=0.704  changed=64 zero=13   0.08s
+gen  488  center=   -77.80  pop mean=   -78.18 best=   -77.80  sigma=0.702  changed=64 zero=13   0.09s
+gen  489  center=   -74.00  pop mean=   -75.23 best=   -74.00  sigma=0.709  changed=66 zero=12   0.17s  val center=-78.25 m0=-76.93
+gen  490  center=   -72.80  pop mean=   -73.87 best=   -72.80  sigma=0.715  changed=63 zero=11   0.08s
+gen  491  center=   -82.60  pop mean=   -84.03 best=   -82.60  sigma=0.722  changed=63 zero=13   0.09s
+gen  492  center=   -76.80  pop mean=   -76.82 best=   -76.80  sigma=0.726  changed=65 zero=12   0.09s
+gen  493  center=   -85.00  pop mean=   -85.24 best=   -84.10  sigma=0.729  changed=62 zero=12   0.10s
+gen  494  center=   -69.30  pop mean=   -69.30 best=   -69.30  sigma=0.729  changed=61 zero=12   0.08s
+gen  495  center=   -81.90  pop mean=   -82.11 best=   -79.00  sigma=0.731  changed=64 zero=13   0.09s
+gen  496  center=   -75.90  pop mean=   -76.49 best=   -75.80  sigma=0.728  changed=66 zero=12   0.09s
+gen  497  center=   -95.50  pop mean=   -95.95 best=   -88.10  sigma=0.727  changed=64 zero=12   0.11s
+gen  498  center=   -72.40  pop mean=   -72.03 best=   -70.80  sigma=0.723  changed=64 zero=11   0.08s
+gen  499  center=   -84.70  pop mean=   -84.57 best=   -83.10  sigma=0.720  changed=66 zero=11   0.19s  val center=-78.37 m0=-76.93
+gen  500  center=   -75.60  pop mean=   -75.26 best=   -72.50  sigma=0.718  changed=68 zero=13   0.09s
+gen  501  center=   -83.90  pop mean=   -84.29 best=   -79.60  sigma=0.717  changed=66 zero=13   0.09s
+gen  502  center=   -76.50  pop mean=   -77.20 best=   -75.20  sigma=0.721  changed=70 zero=13   0.09s
+gen  503  center=   -82.20  pop mean=   -82.13 best=   -78.10  sigma=0.726  changed=68 zero=15   0.09s
+gen  504  center=   -89.10  pop mean=   -90.69 best=   -89.10  sigma=0.731  changed=67 zero=15   0.10s
+gen  505  center=   -80.70  pop mean=   -80.09 best=   -78.60  sigma=0.738  changed=71 zero=14   0.09s
+gen  506  center=   -80.90  pop mean=   -82.07 best=   -77.80  sigma=0.740  changed=71 zero=15   0.09s
+gen  507  center=   -81.60  pop mean=   -81.74 best=   -74.10  sigma=0.742  changed=66 zero=11   0.10s
+gen  508  center=   -72.80  pop mean=   -75.78 best=   -72.80  sigma=0.744  changed=69 zero=13   0.09s
+gen  509  center=   -83.00  pop mean=   -85.19 best=   -83.00  sigma=0.745  changed=69 zero=12   0.19s  val center=-79.31 m0=-76.93
+gen  510  center=   -76.40  pop mean=   -77.89 best=   -73.40  sigma=0.741  changed=67 zero=14   0.09s
+gen  511  center=   -73.70  pop mean=   -78.37 best=   -72.00  sigma=0.736  changed=71 zero=16   0.09s
+gen  512  center=   -80.20  pop mean=   -80.82 best=   -72.90  sigma=0.731  changed=69 zero=13   0.09s
+gen  513  center=   -71.70  pop mean=   -74.09 best=   -70.80  sigma=0.731  changed=70 zero=14   0.08s
+gen  514  center=   -73.30  pop mean=   -76.11 best=   -70.80  sigma=0.729  changed=71 zero=14   0.09s
+gen  515  center=   -75.80  pop mean=   -76.56 best=   -72.30  sigma=0.731  changed=67 zero=14   0.09s
+gen  516  center=   -75.60  pop mean=   -74.44 best=   -72.80  sigma=0.727  changed=69 zero=15   0.08s
+gen  517  center=   -73.90  pop mean=   -76.39 best=   -72.60  sigma=0.728  changed=67 zero=15   0.09s
+gen  518  center=   -71.20  pop mean=   -73.42 best=   -68.70  sigma=0.729  changed=71 zero=16   0.08s
+gen  519  center=   -74.60  pop mean=   -75.83 best=   -71.10  sigma=0.729  changed=67 zero=14   0.18s  val center=-78.36 m0=-76.93
+gen  520  center=   -74.00  pop mean=   -75.77 best=   -74.00  sigma=0.734  changed=70 zero=14   0.09s
+gen  521  center=   -72.00  pop mean=   -73.38 best=   -70.70  sigma=0.738  changed=71 zero=14   0.08s
+gen  522  center=   -72.60  pop mean=   -73.92 best=   -71.90  sigma=0.739  changed=71 zero=13   0.08s
+gen  523  center=   -69.50  pop mean=   -71.81 best=   -68.60  sigma=0.741  changed=68 zero=15   0.08s
+gen  524  center=   -68.90  pop mean=   -73.90 best=   -68.90  sigma=0.740  changed=65 zero=15   0.08s
+gen  525  center=   -70.00  pop mean=   -72.56 best=   -70.00  sigma=0.739  changed=66 zero=14   0.08s
+gen  526  center=   -71.90  pop mean=   -72.83 best=   -71.10  sigma=0.738  changed=64 zero=14   0.08s
+gen  527  center=   -82.70  pop mean=   -81.24 best=   -75.50  sigma=0.739  changed=66 zero=15   0.09s
+gen  528  center=   -89.90  pop mean=   -88.28 best=   -82.70  sigma=0.740  changed=65 zero=15   0.10s
+gen  529  center=   -80.80  pop mean=   -82.17 best=   -80.10  sigma=0.749  changed=71 zero=15   0.19s  val center=-80.24 m0=-76.93
+gen  530  center=   -82.10  pop mean=   -78.60 best=   -73.10  sigma=0.752  changed=70 zero=13   0.09s
+gen  531  center=   -72.50  pop mean=   -77.36 best=   -72.50  sigma=0.754  changed=69 zero=16   0.09s
+gen  532  center=   -72.30  pop mean=   -73.34 best=   -71.50  sigma=0.754  changed=65 zero=17   0.08s
+gen  533  center=   -80.70  pop mean=   -82.82 best=   -76.00  sigma=0.755  changed=66 zero=17   0.09s
+gen  534  center=   -73.10  pop mean=   -73.18 best=   -72.00  sigma=0.757  changed=69 zero=17   0.08s
+gen  535  center=   -77.30  pop mean=   -77.56 best=   -75.10  sigma=0.759  changed=65 zero=17   0.09s
+gen  536  center=   -76.70  pop mean=   -77.78 best=   -73.00  sigma=0.760  changed=67 zero=16   0.09s
+gen  537  center=   -79.90  pop mean=   -80.12 best=   -78.10  sigma=0.760  changed=68 zero=15   0.09s
+gen  538  center=   -87.70  pop mean=   -82.01 best=   -72.50  sigma=0.761  changed=68 zero=16   0.10s
+gen  539  center=   -78.70  pop mean=   -86.91 best=   -77.40  sigma=0.763  changed=68 zero=16   0.19s  val center=-78.58 m0=-76.93
+gen  540  center=   -82.50  pop mean=   -78.75 best=   -71.10  sigma=0.768  changed=70 zero=13   0.09s
+gen  541  center=   -76.90  pop mean=   -81.36 best=   -75.80  sigma=0.772  changed=70 zero=16   0.09s
+gen  542  center=   -81.10  pop mean=   -86.98 best=   -71.00  sigma=0.772  changed=70 zero=14   0.10s
+gen  543  center=   -70.10  pop mean=   -73.06 best=   -70.10  sigma=0.765  changed=70 zero=12   0.08s
+gen  544  center=   -84.80  pop mean=   -82.75 best=   -76.00  sigma=0.761  changed=71 zero=14   0.10s
+gen  545  center=   -84.80  pop mean=   -85.03 best=   -78.40  sigma=0.756  changed=74 zero=16   0.10s
+gen  546  center=   -90.50  pop mean=   -87.19 best=   -76.50  sigma=0.754  changed=73 zero=15   0.10s
+gen  547  center=   -73.00  pop mean=  -126.95 best=   -73.00  sigma=0.751  changed=72 zero=15   0.15s
+gen  548  center=   -75.90  pop mean=  -127.02 best=   -70.10  sigma=0.753  changed=70 zero=15   0.14s
+gen  549  center=   -76.50  pop mean=  -202.04 best=   -76.50  sigma=0.755  changed=69 zero=15   0.31s  val center=-81.75 m0=-76.93
+gen  550  center=   -77.40  pop mean=  -175.69 best=   -77.10  sigma=0.757  changed=71 zero=15   0.19s
+gen  551  center=   -86.10  pop mean=  -199.38 best=   -76.80  sigma=0.756  changed=71 zero=15   0.22s
+gen  552  center=   -80.70  pop mean=  -128.35 best=   -74.50  sigma=0.752  changed=73 zero=15   0.14s
+gen  553  center=   -79.10  pop mean=   -78.19 best=   -71.80  sigma=0.757  changed=70 zero=13   0.09s
+gen  554  center=   -73.50  pop mean=   -77.64 best=   -70.80  sigma=0.759  changed=70 zero=13   0.09s
+gen  555  center=   -90.60  pop mean=   -78.44 best=   -72.10  sigma=0.759  changed=70 zero=13   0.11s
+gen  556  center=   -78.20  pop mean=   -82.12 best=   -78.20  sigma=0.757  changed=69 zero=14   0.10s
+gen  557  center=   -83.80  pop mean=   -83.87 best=   -79.90  sigma=0.755  changed=73 zero=13   0.10s
+gen  558  center=   -71.80  pop mean=   -75.00 best=   -71.80  sigma=0.752  changed=70 zero=15   0.09s
+gen  559  center=   -75.80  pop mean=   -83.42 best=   -71.30  sigma=0.751  changed=69 zero=15   0.19s  val center=-79.33 m0=-76.93
+gen  560  center=   -80.80  pop mean=   -80.23 best=   -73.90  sigma=0.751  changed=69 zero=15   0.09s
+gen  561  center=   -72.60  pop mean=  -119.39 best=   -68.30  sigma=0.750  changed=70 zero=15   0.13s
+gen  562  center=   -77.90  pop mean=   -82.17 best=   -77.10  sigma=0.757  changed=71 zero=15   0.09s
+gen  563  center=   -77.90  pop mean=   -78.27 best=   -70.70  sigma=0.760  changed=70 zero=15   0.09s
+gen  564  center=   -85.60  pop mean=  -156.19 best=   -83.70  sigma=0.764  changed=69 zero=15   0.17s
+gen  565  center=   -74.90  pop mean=  -288.69 best=   -74.20  sigma=0.766  changed=68 zero=14   0.31s
+gen  566  center=   -77.40  pop mean=  -148.82 best=   -72.80  sigma=0.765  changed=69 zero=16   0.17s
+gen  567  center=   -76.30  pop mean=  -121.81 best=   -70.30  sigma=0.766  changed=70 zero=16   0.13s
+gen  568  center=   -73.80  pop mean=   -72.57 best=   -69.80  sigma=0.766  changed=70 zero=15   0.08s
+gen  569  center=   -76.90  pop mean=  -101.75 best=   -71.70  sigma=0.766  changed=68 zero=15   0.20s  val center=-80.19 m0=-76.93
+gen  570  center=   -82.50  pop mean=  -105.11 best=   -76.20  sigma=0.763  changed=68 zero=14   0.11s
+gen  571  center=   -78.60  pop mean=  -101.60 best=   -75.50  sigma=0.765  changed=68 zero=16   0.11s
+gen  572  center=   -73.00  pop mean=  -172.72 best=   -73.00  sigma=0.764  changed=68 zero=17   0.19s
+gen  573  center=   -75.20  pop mean=  -147.24 best=   -71.70  sigma=0.766  changed=69 zero=17   0.16s
+gen  574  center=   -91.00  pop mean=  -109.86 best=   -73.00  sigma=0.766  changed=67 zero=18   0.13s
+gen  575  center=   -73.60  pop mean=   -75.79 best=   -71.20  sigma=0.766  changed=69 zero=18   0.09s
+gen  576  center=   -81.20  pop mean=   -80.12 best=   -71.30  sigma=0.764  changed=72 zero=17   0.10s
+gen  577  center=   -76.90  pop mean=   -74.52 best=   -68.00  sigma=0.767  changed=72 zero=18   0.08s
+gen  578  center=   -76.70  pop mean=   -78.93 best=   -76.70  sigma=0.771  changed=70 zero=19   0.09s
+gen  579  center=   -91.10  pop mean=   -88.43 best=   -72.70  sigma=0.773  changed=71 zero=17   0.20s  val center=-78.93 m0=-76.93
+gen  580  center=   -76.60  pop mean=   -72.89 best=   -69.20  sigma=0.772  changed=69 zero=19   0.09s
+gen  581  center=   -79.90  pop mean=   -75.65 best=   -70.30  sigma=0.769  changed=69 zero=20   0.09s
+gen  582  center=   -84.20  pop mean=   -81.91 best=   -74.90  sigma=0.766  changed=69 zero=22   0.09s
+gen  583  center=   -88.30  pop mean=   -89.24 best=   -72.60  sigma=0.763  changed=71 zero=21   0.10s
+gen  584  center=   -76.90  pop mean=   -75.74 best=   -72.20  sigma=0.761  changed=74 zero=20   0.09s
+gen  585  center=   -80.30  pop mean=   -85.44 best=   -77.70  sigma=0.758  changed=71 zero=21   0.10s
+gen  586  center=   -79.60  pop mean=   -78.78 best=   -75.90  sigma=0.758  changed=71 zero=20   0.09s
+gen  587  center=   -79.70  pop mean=   -84.44 best=   -75.60  sigma=0.759  changed=74 zero=20   0.10s
+gen  588  center=   -75.40  pop mean=   -76.05 best=   -75.40  sigma=0.756  changed=73 zero=20   0.08s
+gen  589  center=   -92.30  pop mean=  -149.14 best=   -71.70  sigma=0.747  changed=72 zero=20   0.26s  val center=-79.38 m0=-76.93
+gen  590  center=   -76.10  pop mean=  -123.89 best=   -72.00  sigma=0.739  changed=72 zero=18   0.13s
+gen  591  center=   -77.60  pop mean=  -152.73 best=   -77.60  sigma=0.730  changed=72 zero=18   0.17s
+gen  592  center=   -73.00  pop mean=   -99.03 best=   -70.90  sigma=0.719  changed=70 zero=17   0.11s
+gen  593  center=   -71.50  pop mean=   -97.68 best=   -71.50  sigma=0.709  changed=72 zero=18   0.12s
+gen  594  center=   -76.40  pop mean=   -78.61 best=   -76.40  sigma=0.701  changed=73 zero=16   0.09s
+gen  595  center=   -72.70  pop mean=   -72.78 best=   -71.30  sigma=0.691  changed=72 zero=19   0.08s
+gen  596  center=   -82.60  pop mean=  -104.43 best=   -76.40  sigma=0.682  changed=69 zero=15   0.12s
+gen  597  center=   -74.60  pop mean=   -98.22 best=   -73.10  sigma=0.676  changed=68 zero=19   0.11s
+gen  598  center=   -74.00  pop mean=   -82.34 best=   -74.00  sigma=0.670  changed=67 zero=17   0.10s
+gen  599  center=   -74.70  pop mean=   -76.48 best=   -74.00  sigma=0.664  changed=70 zero=17   0.18s  val center=-80.12 m0=-76.93
+gen  600  center=   -77.50  pop mean=   -78.66 best=   -75.60  sigma=0.660  changed=70 zero=17   0.09s
+gen  601  center=   -86.90  pop mean=   -88.89 best=   -75.50  sigma=0.653  changed=70 zero=15   0.10s
+gen  602  center=   -75.40  pop mean=   -77.03 best=   -75.40  sigma=0.650  changed=72 zero=16   0.09s
+gen  603  center=   -97.10  pop mean=  -101.26 best=   -80.80  sigma=0.648  changed=72 zero=16   0.12s
+gen  604  center=   -86.60  pop mean=   -85.01 best=   -79.00  sigma=0.647  changed=72 zero=17   0.10s
+gen  605  center=   -70.00  pop mean=   -70.49 best=   -68.10  sigma=0.647  changed=71 zero=15   0.08s
+gen  606  center=   -74.80  pop mean=   -75.09 best=   -70.50  sigma=0.649  changed=74 zero=16   0.09s
+gen  607  center=   -82.90  pop mean=   -82.83 best=   -81.30  sigma=0.651  changed=74 zero=13   0.10s
+gen  608  center=   -86.70  pop mean=   -83.85 best=   -75.60  sigma=0.655  changed=74 zero=14   0.10s
+gen  609  center=   -93.90  pop mean=   -91.14 best=   -81.20  sigma=0.656  changed=73 zero=14   0.21s  val center=-78.23 m0=-76.93
+gen  610  center=   -73.20  pop mean=   -75.29 best=   -71.70  sigma=0.657  changed=72 zero=13   0.08s
+gen  611  center=   -72.80  pop mean=   -74.39 best=   -72.00  sigma=0.656  changed=73 zero=14   0.08s
+gen  612  center=   -75.20  pop mean=   -74.97 best=   -71.50  sigma=0.654  changed=73 zero=14   0.09s
+gen  613  center=   -81.70  pop mean=   -81.33 best=   -79.70  sigma=0.658  changed=72 zero=15   0.10s
+gen  614  center=   -81.10  pop mean=   -78.99 best=   -77.10  sigma=0.663  changed=70 zero=14   0.09s
+gen  615  center=   -79.00  pop mean=   -79.34 best=   -73.10  sigma=0.668  changed=72 zero=14   0.09s
+gen  616  center=   -86.00  pop mean=   -80.47 best=   -69.40  sigma=0.673  changed=72 zero=14   0.10s
+gen  617  center=   -71.80  pop mean=   -73.61 best=   -70.90  sigma=0.679  changed=71 zero=14   0.08s
+gen  618  center=   -76.40  pop mean=   -79.68 best=   -74.20  sigma=0.686  changed=73 zero=15   0.09s
+gen  619  center=   -78.10  pop mean=   -74.49 best=   -67.70  sigma=0.690  changed=69 zero=15   0.18s  val center=-78.26 m0=-76.93
+gen  620  center=   -76.50  pop mean=   -76.08 best=   -72.30  sigma=0.692  changed=71 zero=13   0.09s
+gen  621  center=   -73.30  pop mean=   -75.36 best=   -72.40  sigma=0.696  changed=68 zero=13   0.09s
+gen  622  center=   -73.90  pop mean=   -73.77 best=   -72.10  sigma=0.700  changed=68 zero=17   0.08s
+gen  623  center=   -84.80  pop mean=   -81.41 best=   -72.90  sigma=0.698  changed=67 zero=14   0.09s
+gen  624  center=   -76.00  pop mean=   -79.31 best=   -74.60  sigma=0.697  changed=71 zero=16   0.09s
+gen  625  center=   -85.80  pop mean=   -85.57 best=   -78.90  sigma=0.697  changed=72 zero=15   0.10s
+gen  626  center=   -86.80  pop mean=   -86.77 best=   -76.20  sigma=0.698  changed=72 zero=16   0.10s
+gen  627  center=   -78.00  pop mean=   -77.48 best=   -72.40  sigma=0.696  changed=72 zero=17   0.09s
+gen  628  center=   -76.50  pop mean=   -77.27 best=   -73.40  sigma=0.693  changed=69 zero=17   0.09s
+gen  629  center=   -91.90  pop mean=   -93.68 best=   -84.30  sigma=0.692  changed=67 zero=15   0.20s  val center=-77.64 m0=-76.93
+gen  630  center=   -80.70  pop mean=   -81.22 best=   -75.90  sigma=0.695  changed=71 zero=16   0.09s
+gen  631  center=   -71.40  pop mean=   -76.30 best=   -71.40  sigma=0.699  changed=67 zero=16   0.09s
+gen  632  center=   -74.30  pop mean=   -74.83 best=   -73.60  sigma=0.708  changed=67 zero=16   0.09s
+gen  633  center=   -82.20  pop mean=   -86.21 best=   -75.10  sigma=0.716  changed=63 zero=16   0.10s
+gen  634  center=   -80.10  pop mean=   -80.63 best=   -74.90  sigma=0.721  changed=67 zero=16   0.09s
+gen  635  center=   -76.50  pop mean=   -76.32 best=   -71.30  sigma=0.729  changed=66 zero=16   0.09s
+gen  636  center=   -82.40  pop mean=   -88.76 best=   -81.00  sigma=0.734  changed=68 zero=16   0.10s
+gen  637  center=   -79.80  pop mean=   -80.45 best=   -78.80  sigma=0.738  changed=67 zero=15   0.09s
+gen  638  center=   -73.20  pop mean=   -72.71 best=   -67.50  sigma=0.740  changed=69 zero=15   0.08s
+gen  639  center=   -69.50  pop mean=   -70.84 best=   -67.60  sigma=0.739  changed=69 zero=16   0.17s  val center=-78.92 m0=-76.93
+gen  640  center=   -88.70  pop mean=   -87.24 best=   -82.80  sigma=0.739  changed=70 zero=16   0.10s
+gen  641  center=   -75.20  pop mean=   -75.21 best=   -71.00  sigma=0.736  changed=68 zero=16   0.09s
+gen  642  center=   -80.30  pop mean=   -79.42 best=   -72.00  sigma=0.737  changed=69 zero=18   0.09s
+gen  643  center=   -80.00  pop mean=   -80.03 best=   -76.30  sigma=0.735  changed=68 zero=17   0.09s
+gen  644  center=   -78.30  pop mean=   -79.43 best=   -74.70  sigma=0.738  changed=68 zero=15   0.09s
+gen  645  center=   -71.60  pop mean=   -73.26 best=   -71.60  sigma=0.738  changed=70 zero=17   0.08s
+gen  646  center=   -92.10  pop mean=   -87.53 best=   -72.80  sigma=0.738  changed=70 zero=17   0.10s
+gen  647  center=   -80.00  pop mean=   -77.13 best=   -73.10  sigma=0.736  changed=72 zero=16   0.09s
+gen  648  center=   -74.30  pop mean=   -77.79 best=   -74.30  sigma=0.735  changed=71 zero=16   0.09s
+gen  649  center=   -73.60  pop mean=   -73.84 best=   -72.00  sigma=0.733  changed=70 zero=16   0.17s  val center=-78.50 m0=-76.93
+gen  650  center=   -77.30  pop mean=   -77.29 best=   -76.60  sigma=0.729  changed=68 zero=16   0.09s
+gen  651  center=   -96.60  pop mean=   -96.87 best=   -93.20  sigma=0.725  changed=69 zero=14   0.11s
+gen  652  center=   -79.10  pop mean=   -83.54 best=   -78.30  sigma=0.722  changed=71 zero=15   0.09s
+gen  653  center=   -74.00  pop mean=   -74.64 best=   -71.90  sigma=0.719  changed=71 zero=14   0.08s
+gen  654  center=   -76.60  pop mean=   -80.47 best=   -75.40  sigma=0.717  changed=69 zero=15   0.09s
+gen  655  center=   -74.40  pop mean=   -74.59 best=   -74.20  sigma=0.717  changed=69 zero=16   0.08s
+gen  656  center=   -75.10  pop mean=   -80.16 best=   -75.10  sigma=0.715  changed=68 zero=16   0.10s
+gen  657  center=   -92.40  pop mean=   -87.30 best=   -75.10  sigma=0.715  changed=70 zero=16   0.11s
+gen  658  center=   -80.40  pop mean=   -79.63 best=   -74.80  sigma=0.713  changed=68 zero=16   0.09s
+gen  659  center=   -75.70  pop mean=   -81.27 best=   -75.60  sigma=0.710  changed=67 zero=14   0.18s  val center=-78.11 m0=-76.93
+gen  660  center=   -80.80  pop mean=   -83.16 best=   -75.00  sigma=0.706  changed=70 zero=13   0.10s
+gen  661  center=   -75.40  pop mean=   -77.11 best=   -75.10  sigma=0.705  changed=70 zero=13   0.09s
+gen  662  center=   -76.20  pop mean=   -76.40 best=   -75.30  sigma=0.704  changed=69 zero=14   0.09s
+gen  663  center=   -85.30  pop mean=   -83.72 best=   -80.60  sigma=0.705  changed=71 zero=12   0.09s
+gen  664  center=   -75.40  pop mean=   -75.78 best=   -75.40  sigma=0.704  changed=68 zero=13   0.09s
+gen  665  center=   -72.90  pop mean=   -73.26 best=   -72.10  sigma=0.702  changed=70 zero=15   0.08s
+gen  666  center=   -72.70  pop mean=   -74.39 best=   -70.20  sigma=0.700  changed=71 zero=16   0.08s
+gen  667  center=   -87.50  pop mean=   -89.14 best=   -81.80  sigma=0.703  changed=68 zero=18   0.11s
+gen  668  center=   -78.20  pop mean=   -78.94 best=   -78.20  sigma=0.704  changed=68 zero=19   0.09s
+gen  669  center=   -81.50  pop mean=   -85.97 best=   -77.30  sigma=0.703  changed=69 zero=19   0.19s  val center=-78.34 m0=-76.93
+gen  670  center=   -74.00  pop mean=   -74.18 best=   -74.00  sigma=0.702  changed=67 zero=22   0.09s
+gen  671  center=   -79.60  pop mean=   -81.40 best=   -78.50  sigma=0.703  changed=67 zero=20   0.09s
+gen  672  center=   -73.50  pop mean=   -72.50 best=   -70.50  sigma=0.704  changed=67 zero=20   0.08s
+gen  673  center=   -79.10  pop mean=   -78.28 best=   -76.60  sigma=0.709  changed=67 zero=20   0.09s
+gen  674  center=   -82.50  pop mean=   -80.98 best=   -76.00  sigma=0.713  changed=68 zero=20   0.09s
+gen  675  center=   -75.20  pop mean=   -75.31 best=   -73.10  sigma=0.718  changed=67 zero=19   0.09s
+gen  676  center=   -70.50  pop mean=   -72.63 best=   -69.70  sigma=0.721  changed=69 zero=19   0.08s
+gen  677  center=   -76.00  pop mean=   -74.53 best=   -70.30  sigma=0.719  changed=70 zero=18   0.08s
+gen  678  center=   -71.60  pop mean=   -74.49 best=   -70.90  sigma=0.723  changed=67 zero=18   0.08s
+gen  679  center=   -83.20  pop mean=   -85.69 best=   -83.20  sigma=0.726  changed=66 zero=17   0.19s  val center=-78.42 m0=-76.93
+gen  680  center=   -78.70  pop mean=   -79.51 best=   -78.50  sigma=0.727  changed=68 zero=18   0.09s
+gen  681  center=   -75.50  pop mean=   -76.91 best=   -75.50  sigma=0.727  changed=65 zero=17   0.09s
+gen  682  center=   -70.10  pop mean=   -74.70 best=   -70.00  sigma=0.730  changed=70 zero=16   0.10s
+gen  683  center=   -82.10  pop mean=   -81.45 best=   -77.80  sigma=0.739  changed=68 zero=16   0.09s
+gen  684  center=   -82.80  pop mean=   -85.94 best=   -76.90  sigma=0.749  changed=70 zero=17   0.10s
+gen  685  center=   -73.40  pop mean=   -75.07 best=   -72.70  sigma=0.761  changed=68 zero=17   0.09s
+gen  686  center=   -73.50  pop mean=   -75.78 best=   -72.20  sigma=0.771  changed=71 zero=18   0.09s
+gen  687  center=   -92.80  pop mean=   -91.81 best=   -81.30  sigma=0.778  changed=70 zero=17   0.11s
+gen  688  center=   -69.60  pop mean=   -72.12 best=   -69.60  sigma=0.786  changed=68 zero=16   0.08s
+gen  689  center=   -85.70  pop mean=  -111.19 best=   -74.30  sigma=0.792  changed=67 zero=16   0.21s  val center=-81.66 m0=-76.93
+gen  690  center=   -80.60  pop mean=  -101.17 best=   -73.80  sigma=0.799  changed=70 zero=16   0.12s
+gen  691  center=   -74.00  pop mean=  -167.79 best=   -69.50  sigma=0.802  changed=69 zero=15   0.17s
+gen  692  center=   -76.20  pop mean=   -78.11 best=   -72.80  sigma=0.801  changed=69 zero=15   0.09s
+gen  693  center=   -75.50  pop mean=   -75.13 best=   -71.70  sigma=0.800  changed=68 zero=17   0.09s
+gen  694  center=   -76.90  pop mean=   -74.66 best=   -70.20  sigma=0.802  changed=69 zero=15   0.08s
+gen  695  center=   -77.10  pop mean=  -100.78 best=   -72.80  sigma=0.804  changed=67 zero=17   0.11s
+gen  696  center=   -73.80  pop mean=  -169.73 best=   -73.80  sigma=0.805  changed=67 zero=15   0.19s
+gen  697  center=   -90.40  pop mean=  -271.25 best=   -86.20  sigma=0.808  changed=66 zero=15   0.29s
+gen  698  center=   -72.60  pop mean=  -109.12 best=   -72.50  sigma=0.812  changed=67 zero=16   0.13s
+gen  699  center=   -85.50  pop mean=  -109.08 best=   -76.50  sigma=0.815  changed=70 zero=17   0.21s  val center=-80.12 m0=-76.93
+gen  700  center=   -84.20  pop mean=  -114.13 best=   -83.40  sigma=0.814  changed=72 zero=17   0.13s
+gen  701  center=   -93.00  pop mean=   -89.93 best=   -77.90  sigma=0.814  changed=69 zero=15   0.11s
+gen  702  center=   -94.10  pop mean=  -131.96 best=   -79.20  sigma=0.813  changed=66 zero=16   0.15s
+gen  703  center=   -78.90  pop mean=   -82.27 best=   -78.90  sigma=0.812  changed=65 zero=14   0.09s
+gen  704  center=   -74.20  pop mean=   -75.69 best=   -74.10  sigma=0.811  changed=66 zero=17   0.08s
+gen  705  center=   -79.60  pop mean=   -82.07 best=   -77.10  sigma=0.813  changed=66 zero=16   0.09s
+gen  706  center=   -82.40  pop mean=   -79.94 best=   -69.40  sigma=0.812  changed=66 zero=15   0.09s
+gen  707  center=  -122.70  pop mean=  -104.32 best=   -73.50  sigma=0.808  changed=68 zero=15   0.12s
+gen  708  center=   -74.80  pop mean=   -80.31 best=   -74.80  sigma=0.803  changed=67 zero=14   0.09s
+gen  709  center=   -76.40  pop mean=  -104.45 best=   -76.30  sigma=0.798  changed=67 zero=14   0.21s  val center=-78.95 m0=-76.93
+gen  710  center=   -77.30  pop mean=  -100.46 best=   -72.90  sigma=0.794  changed=67 zero=15   0.11s
+gen  711  center=   -79.00  pop mean=  -107.85 best=   -73.90  sigma=0.793  changed=66 zero=14   0.12s
+gen  712  center=   -82.70  pop mean=   -83.32 best=   -78.10  sigma=0.793  changed=68 zero=15   0.09s
+gen  713  center=   -82.90  pop mean=   -88.71 best=   -75.60  sigma=0.793  changed=68 zero=15   0.10s
+gen  714  center=   -77.10  pop mean=  -101.73 best=   -71.00  sigma=0.795  changed=69 zero=14   0.11s
+gen  715  center=   -77.30  pop mean=  -100.74 best=   -74.00  sigma=0.798  changed=71 zero=15   0.11s
+gen  716  center=   -87.40  pop mean=  -207.97 best=   -80.60  sigma=0.798  changed=71 zero=18   0.22s
+gen  717  center=   -85.30  pop mean=  -180.78 best=   -85.00  sigma=0.795  changed=68 zero=16   0.19s
+gen  718  center=   -76.10  pop mean=  -105.11 best=   -76.10  sigma=0.795  changed=71 zero=16   0.12s
+gen  719  center=   -72.10  pop mean=  -124.13 best=   -72.10  sigma=0.794  changed=71 zero=16   0.22s  val center=-82.34 m0=-76.93
+gen  720  center=   -82.40  pop mean=  -152.97 best=   -75.50  sigma=0.788  changed=68 zero=16   0.16s
+gen  721  center=   -77.30  pop mean=  -127.01 best=   -73.10  sigma=0.781  changed=72 zero=15   0.15s
+gen  722  center=   -97.10  pop mean=   -81.66 best=   -71.80  sigma=0.779  changed=71 zero=15   0.11s
+gen  723  center=   -77.80  pop mean=   -78.19 best=   -70.90  sigma=0.778  changed=67 zero=17   0.09s
+gen  724  center=   -78.30  pop mean=   -80.47 best=   -76.60  sigma=0.779  changed=70 zero=18   0.09s
+gen  725  center=   -78.50  pop mean=  -100.47 best=   -70.60  sigma=0.780  changed=68 zero=18   0.11s
+gen  726  center=   -75.00  pop mean=  -119.47 best=   -68.30  sigma=0.786  changed=72 zero=17   0.14s
+gen  727  center=   -84.30  pop mean=  -129.31 best=   -79.40  sigma=0.791  changed=68 zero=18   0.15s
+gen  728  center=   -77.10  pop mean=   -77.05 best=   -75.70  sigma=0.795  changed=69 zero=19   0.09s
+gen  729  center=   -73.10  pop mean=   -71.72 best=   -69.00  sigma=0.798  changed=73 zero=17   0.17s  val center=-79.53 m0=-76.93
+gen  730  center=   -78.10  pop mean=  -171.23 best=   -75.60  sigma=0.797  changed=72 zero=17   0.18s
+gen  731  center=   -69.90  pop mean=  -120.96 best=   -69.20  sigma=0.797  changed=73 zero=16   0.13s
+gen  732  center=   -78.80  pop mean=  -170.58 best=   -70.50  sigma=0.799  changed=73 zero=16   0.19s
+gen  733  center=   -90.00  pop mean=  -131.43 best=   -75.60  sigma=0.801  changed=69 zero=16   0.15s
+gen  734  center=   -75.70  pop mean=  -122.13 best=   -71.50  sigma=0.803  changed=70 zero=17   0.13s
+gen  735  center=   -79.70  pop mean=  -101.42 best=   -70.40  sigma=0.808  changed=71 zero=15   0.11s
+gen  736  center=  -104.90  pop mean=   -89.63 best=   -81.30  sigma=0.814  changed=70 zero=13   0.12s
+gen  737  center=   -73.50  pop mean=   -74.41 best=   -71.60  sigma=0.818  changed=70 zero=14   0.09s
+gen  738  center=   -83.80  pop mean=   -88.07 best=   -83.70  sigma=0.818  changed=71 zero=14   0.10s
+gen  739  center=   -77.20  pop mean=   -80.59 best=   -76.00  sigma=0.823  changed=72 zero=14   0.18s  val center=-78.52 m0=-76.93
+gen  740  center=   -71.70  pop mean=   -71.82 best=   -71.30  sigma=0.826  changed=71 zero=15   0.08s
+gen  741  center=   -76.20  pop mean=   -74.31 best=   -71.10  sigma=0.824  changed=72 zero=15   0.09s
+gen  742  center=   -76.20  pop mean=   -77.26 best=   -73.70  sigma=0.823  changed=73 zero=15   0.09s
+gen  743  center=   -91.30  pop mean=   -95.29 best=   -85.10  sigma=0.825  changed=72 zero=16   0.11s
+gen  744  center=   -83.60  pop mean=   -84.62 best=   -81.80  sigma=0.826  changed=71 zero=14   0.10s
+gen  745  center=   -75.40  pop mean=   -74.33 best=   -71.40  sigma=0.829  changed=71 zero=15   0.09s
+gen  746  center=   -84.10  pop mean=   -85.82 best=   -84.10  sigma=0.832  changed=70 zero=17   0.10s
+gen  747  center=   -79.40  pop mean=   -79.15 best=   -76.50  sigma=0.829  changed=73 zero=16   0.09s
+gen  748  center=   -68.10  pop mean=   -73.37 best=   -68.00  sigma=0.825  changed=73 zero=17   0.09s
+gen  749  center=   -82.70  pop mean=   -80.80 best=   -75.20  sigma=0.823  changed=71 zero=16   0.18s  val center=-79.98 m0=-76.93
+gen  750  center=   -84.50  pop mean=   -84.60 best=   -82.60  sigma=0.824  changed=70 zero=16   0.10s
+gen  751  center=   -74.60  pop mean=   -74.27 best=   -71.70  sigma=0.830  changed=72 zero=17   0.08s
+gen  752  center=  -101.40  pop mean=  -102.91 best=   -96.40  sigma=0.836  changed=74 zero=16   0.12s
+gen  753  center=   -79.90  pop mean=   -78.24 best=   -71.10  sigma=0.840  changed=74 zero=14   0.09s
+gen  754  center=   -76.30  pop mean=   -77.37 best=   -73.70  sigma=0.848  changed=73 zero=14   0.09s
+gen  755  center=   -89.00  pop mean=   -89.42 best=   -83.90  sigma=0.858  changed=73 zero=14   0.10s
+gen  756  center=   -80.50  pop mean=   -91.20 best=   -79.50  sigma=0.872  changed=71 zero=15   0.10s
+gen  757  center=   -81.40  pop mean=   -79.84 best=   -75.90  sigma=0.884  changed=70 zero=15   0.09s
+gen  758  center=   -69.30  pop mean=   -94.90 best=   -68.60  sigma=0.892  changed=74 zero=16   0.10s
+gen  759  center=   -81.20  pop mean=   -81.88 best=   -75.20  sigma=0.902  changed=73 zero=17   0.19s  val center=-81.02 m0=-76.93
+gen  760  center=   -82.70  pop mean=   -83.29 best=   -74.60  sigma=0.914  changed=73 zero=14   0.09s
+gen  761  center=   -87.10  pop mean=  -100.87 best=   -79.40  sigma=0.928  changed=74 zero=14   0.12s
+gen  762  center=   -81.80  pop mean=   -88.59 best=   -74.20  sigma=0.944  changed=77 zero=15   0.10s
+gen  763  center=   -79.10  pop mean=   -81.99 best=   -75.20  sigma=0.951  changed=73 zero=15   0.09s
+gen  764  center=   -75.50  pop mean=   -76.32 best=   -73.40  sigma=0.960  changed=74 zero=16   0.09s
+gen  765  center=   -72.10  pop mean=   -74.41 best=   -71.10  sigma=0.964  changed=74 zero=17   0.08s
+gen  766  center=   -71.70  pop mean=   -74.37 best=   -71.60  sigma=0.964  changed=74 zero=17   0.09s
+gen  767  center=   -77.60  pop mean=   -78.88 best=   -73.90  sigma=0.966  changed=71 zero=17   0.09s
+gen  768  center=   -70.60  pop mean=   -73.50 best=   -70.60  sigma=0.968  changed=71 zero=14   0.08s
+gen  769  center=   -77.60  pop mean=   -79.02 best=   -77.30  sigma=0.969  changed=70 zero=14   0.18s  val center=-78.24 m0=-76.93
+gen  770  center=   -74.50  pop mean=   -76.71 best=   -69.90  sigma=0.976  changed=70 zero=14   0.09s
+gen  771  center=   -74.00  pop mean=   -75.20 best=   -72.70  sigma=0.987  changed=70 zero=15   0.08s
+gen  772  center=   -71.40  pop mean=   -74.00 best=   -70.50  sigma=0.997  changed=71 zero=16   0.08s
+gen  773  center=   -71.40  pop mean=   -72.24 best=   -70.40  sigma=0.997  changed=72 zero=16   0.08s
+gen  774  center=   -76.50  pop mean=   -75.22 best=   -73.10  sigma=0.999  changed=72 zero=13   0.09s
+gen  775  center=   -79.30  pop mean=   -78.57 best=   -74.60  sigma=0.997  changed=72 zero=14   0.09s
+gen  776  center=   -71.20  pop mean=   -73.07 best=   -69.30  sigma=0.995  changed=67 zero=14   0.08s
+gen  777  center=   -76.60  pop mean=   -77.38 best=   -74.00  sigma=0.992  changed=68 zero=15   0.09s
+gen  778  center=   -72.00  pop mean=   -74.12 best=   -71.20  sigma=0.991  changed=68 zero=15   0.08s
+gen  779  center=   -77.60  pop mean=   -77.33 best=   -75.90  sigma=0.986  changed=66 zero=15   0.17s  val center=-77.14 m0=-76.93
+gen  780  center=   -76.90  pop mean=   -78.22 best=   -73.80  sigma=0.979  changed=64 zero=15   0.09s
+gen  781  center=   -78.50  pop mean=   -78.42 best=   -75.30  sigma=0.977  changed=64 zero=15   0.09s
+gen  782  center=   -97.50  pop mean=   -84.37 best=   -74.10  sigma=0.974  changed=66 zero=14   0.12s
+gen  783  center=   -84.40  pop mean=  -106.06 best=   -78.90  sigma=0.979  changed=68 zero=16   0.12s
+gen  784  center=   -82.20  pop mean=  -106.48 best=   -78.20  sigma=0.979  changed=68 zero=16   0.12s
+gen  785  center=   -73.50  pop mean=  -148.67 best=   -73.50  sigma=0.979  changed=67 zero=15   0.16s
+gen  786  center=  -102.90  pop mean=  -136.83 best=   -73.80  sigma=0.983  changed=65 zero=14   0.15s
+gen  787  center=   -80.70  pop mean=   -86.86 best=   -74.50  sigma=0.990  changed=67 zero=14   0.10s
+gen  788  center=   -92.10  pop mean=   -84.01 best=   -77.00  sigma=0.995  changed=69 zero=14   0.10s
+gen  789  center=   -71.00  pop mean=   -74.67 best=   -68.60  sigma=0.998  changed=71 zero=14   0.17s  val center=-78.88 m0=-76.93
+gen  790  center=   -70.50  pop mean=   -74.36 best=   -69.70  sigma=1.004  changed=69 zero=13   0.08s
+gen  791  center=   -75.20  pop mean=   -76.14 best=   -74.70  sigma=1.006  changed=70 zero=13   0.09s
+gen  792  center=   -74.40  pop mean=   -76.32 best=   -71.70  sigma=1.008  changed=70 zero=12   0.09s
+gen  793  center=   -74.40  pop mean=   -78.42 best=   -73.70  sigma=1.006  changed=72 zero=15   0.09s
+gen  794  center=   -77.30  pop mean=   -80.42 best=   -74.90  sigma=1.004  changed=73 zero=16   0.09s
+gen  795  center=   -71.30  pop mean=   -73.82 best=   -70.60  sigma=1.001  changed=71 zero=17   0.09s
+gen  796  center=   -75.50  pop mean=   -80.19 best=   -75.50  sigma=0.997  changed=67 zero=17   0.09s
+gen  797  center=   -75.20  pop mean=   -77.76 best=   -75.10  sigma=0.995  changed=67 zero=14   0.09s
+gen  798  center=   -73.80  pop mean=   -72.69 best=   -70.70  sigma=0.993  changed=67 zero=14   0.08s
+gen  799  center=   -82.70  pop mean=   -81.38 best=   -74.50  sigma=0.993  changed=67 zero=15   0.19s  val center=-79.16 m0=-76.93
+gen  800  center=   -82.00  pop mean=   -85.39 best=   -79.50  sigma=0.993  changed=72 zero=15   0.10s
+gen  801  center=   -74.30  pop mean=   -75.01 best=   -72.90  sigma=1.000  changed=69 zero=16   0.09s
+gen  802  center=   -78.90  pop mean=   -80.71 best=   -77.40  sigma=1.006  changed=69 zero=16   0.09s
+gen  803  center=   -71.10  pop mean=   -75.26 best=   -67.70  sigma=1.011  changed=70 zero=15   0.09s
+gen  804  center=   -72.60  pop mean=   -73.70 best=   -71.90  sigma=1.016  changed=66 zero=17   0.08s
+gen  805  center=   -74.20  pop mean=   -79.21 best=   -73.30  sigma=1.019  changed=69 zero=16   0.09s
+gen  806  center=   -96.20  pop mean=   -90.42 best=   -77.10  sigma=1.016  changed=72 zero=16   0.11s
+gen  807  center=   -71.30  pop mean=   -72.01 best=   -68.30  sigma=1.007  changed=73 zero=16   0.08s
+gen  808  center=   -75.40  pop mean=   -78.96 best=   -73.40  sigma=1.002  changed=73 zero=16   0.10s
+gen  809  center=   -73.00  pop mean=   -74.16 best=   -73.00  sigma=1.002  changed=69 zero=18   0.20s  val center=-78.16 m0=-76.93
+gen  810  center=   -84.00  pop mean=   -79.71 best=   -74.40  sigma=1.006  changed=71 zero=16   0.10s
+gen  811  center=   -70.70  pop mean=   -71.79 best=   -69.90  sigma=1.010  changed=72 zero=17   0.08s
+gen  812  center=   -88.60  pop mean=   -85.18 best=   -78.00  sigma=1.016  changed=70 zero=18   0.10s
+gen  813  center=   -71.70  pop mean=   -78.49 best=   -71.70  sigma=1.017  changed=72 zero=16   0.09s
+gen  814  center=   -79.50  pop mean=   -80.31 best=   -77.40  sigma=1.019  changed=73 zero=17   0.09s
+gen  815  center=   -75.60  pop mean=   -78.90 best=   -75.60  sigma=1.022  changed=75 zero=17   0.10s
+gen  816  center=   -71.30  pop mean=   -72.07 best=   -70.90  sigma=1.026  changed=72 zero=17   0.08s
+gen  817  center=   -76.80  pop mean=   -75.57 best=   -69.70  sigma=1.031  changed=72 zero=19   0.09s
+gen  818  center=   -85.10  pop mean=   -89.56 best=   -79.20  sigma=1.029  changed=70 zero=17   0.10s
+gen  819  center=   -71.90  pop mean=   -72.76 best=   -68.90  sigma=1.032  changed=71 zero=15   0.17s  val center=-80.06 m0=-76.93
+gen  820  center=   -71.30  pop mean=   -73.50 best=   -71.10  sigma=1.038  changed=70 zero=18   0.08s
+gen  821  center=   -75.70  pop mean=   -75.24 best=   -72.80  sigma=1.044  changed=73 zero=19   0.09s
+gen  822  center=   -80.90  pop mean=   -81.16 best=   -78.60  sigma=1.049  changed=70 zero=18   0.09s
+gen  823  center=   -72.00  pop mean=   -74.41 best=   -71.90  sigma=1.056  changed=72 zero=18   0.08s
+gen  824  center=   -87.30  pop mean=   -86.87 best=   -76.60  sigma=1.059  changed=75 zero=17   0.10s
+gen  825  center=   -79.30  pop mean=   -79.69 best=   -77.90  sigma=1.060  changed=75 zero=18   0.09s
+gen  826  center=   -74.90  pop mean=   -74.86 best=   -72.00  sigma=1.058  changed=75 zero=16   0.08s
+gen  827  center=   -82.90  pop mean=   -81.62 best=   -77.90  sigma=1.049  changed=73 zero=17   0.10s
+gen  828  center=   -81.50  pop mean=   -79.70 best=   -76.20  sigma=1.045  changed=70 zero=15   0.09s
+gen  829  center=   -71.60  pop mean=   -77.96 best=   -71.60  sigma=1.037  changed=70 zero=16   0.18s  val center=-78.00 m0=-76.93
+gen  830  center=   -70.40  pop mean=   -70.47 best=   -69.20  sigma=1.024  changed=73 zero=17   0.08s
+gen  831  center=   -73.20  pop mean=   -75.55 best=   -73.20  sigma=1.011  changed=70 zero=18   0.09s
+gen  832  center=   -86.00  pop mean=   -88.17 best=   -84.20  sigma=1.003  changed=67 zero=18   0.10s
+gen  833  center=   -71.70  pop mean=   -75.66 best=   -70.90  sigma=0.998  changed=69 zero=18   0.09s
+gen  834  center=   -75.60  pop mean=   -75.79 best=   -74.80  sigma=0.991  changed=69 zero=15   0.09s
+gen  835  center=   -73.00  pop mean=   -72.94 best=   -71.90  sigma=0.988  changed=68 zero=16   0.08s
+gen  836  center=   -72.60  pop mean=   -73.00 best=   -70.40  sigma=0.982  changed=69 zero=17   0.08s
+gen  837  center=   -77.50  pop mean=   -76.89 best=   -74.70  sigma=0.979  changed=68 zero=17   0.09s
+gen  838  center=   -74.40  pop mean=   -74.90 best=   -73.50  sigma=0.975  changed=70 zero=18   0.09s
+gen  839  center=   -77.50  pop mean=   -78.68 best=   -76.70  sigma=0.974  changed=72 zero=17   0.18s  val center=-77.28 m0=-76.93
+gen  840  center=  -121.40  pop mean=  -105.77 best=   -80.00  sigma=0.975  changed=73 zero=17   0.14s
+gen  841  center=   -73.40  pop mean=   -74.19 best=   -73.10  sigma=0.978  changed=74 zero=17   0.09s
+gen  842  center=   -73.10  pop mean=   -73.20 best=   -70.80  sigma=0.978  changed=70 zero=17   0.08s
+gen  843  center=   -69.50  pop mean=   -69.98 best=   -68.80  sigma=0.977  changed=68 zero=17   0.08s
+gen  844  center=   -71.30  pop mean=   -70.31 best=   -68.70  sigma=0.971  changed=69 zero=17   0.08s
+gen  845  center=   -69.00  pop mean=   -71.13 best=   -68.90  sigma=0.974  changed=72 zero=17   0.09s
+gen  846  center=   -80.30  pop mean=   -79.91 best=   -76.20  sigma=0.977  changed=73 zero=17   0.09s
+gen  847  center=   -76.30  pop mean=   -75.26 best=   -72.10  sigma=0.982  changed=74 zero=17   0.09s
+gen  848  center=   -73.30  pop mean=   -73.14 best=   -67.90  sigma=0.988  changed=76 zero=17   0.08s
+gen  849  center=   -78.70  pop mean=   -78.01 best=   -75.60  sigma=0.994  changed=75 zero=19   0.18s  val center=-79.16 m0=-76.93
+gen  850  center=   -83.00  pop mean=   -86.64 best=   -80.90  sigma=0.996  changed=73 zero=17   0.10s
+gen  851  center=   -92.90  pop mean=   -88.00 best=   -78.10  sigma=0.997  changed=71 zero=17   0.11s
+gen  852  center=   -78.30  pop mean=   -79.53 best=   -76.80  sigma=0.998  changed=70 zero=16   0.09s
+gen  853  center=   -81.00  pop mean=   -82.68 best=   -76.20  sigma=0.996  changed=71 zero=16   0.09s
+gen  854  center=   -73.70  pop mean=   -83.21 best=   -73.70  sigma=0.995  changed=70 zero=16   0.11s
+gen  855  center=   -83.10  pop mean=   -83.56 best=   -82.40  sigma=0.995  changed=67 zero=17   0.10s
+gen  856  center=   -77.60  pop mean=   -78.06 best=   -75.50  sigma=0.997  changed=68 zero=19   0.09s
+gen  857  center=   -74.30  pop mean=   -76.46 best=   -71.70  sigma=1.002  changed=70 zero=18   0.09s
+gen  858  center=   -73.40  pop mean=   -77.64 best=   -72.30  sigma=1.005  changed=69 zero=18   0.09s
+gen  859  center=   -77.60  pop mean=   -77.84 best=   -75.10  sigma=1.007  changed=71 zero=17   0.18s  val center=-79.17 m0=-76.93
+gen  860  center=   -75.30  pop mean=   -75.14 best=   -72.80  sigma=1.010  changed=71 zero=17   0.08s
+gen  861  center=   -75.30  pop mean=   -81.42 best=   -74.50  sigma=1.010  changed=70 zero=17   0.09s
+gen  862  center=   -83.80  pop mean=   -80.87 best=   -75.10  sigma=0.999  changed=72 zero=16   0.09s
+gen  863  center=   -71.80  pop mean=   -72.80 best=   -71.10  sigma=0.995  changed=72 zero=16   0.08s
+gen  864  center=   -75.50  pop mean=   -76.14 best=   -73.10  sigma=0.988  changed=73 zero=14   0.09s
+gen  865  center=   -74.30  pop mean=   -73.89 best=   -73.00  sigma=0.984  changed=70 zero=13   0.08s
+gen  866  center=   -75.80  pop mean=   -76.33 best=   -75.00  sigma=0.981  changed=72 zero=14   0.09s
+gen  867  center=   -72.30  pop mean=   -73.44 best=   -70.60  sigma=0.975  changed=71 zero=15   0.08s
+gen  868  center=   -71.30  pop mean=   -73.52 best=   -71.30  sigma=0.971  changed=70 zero=16   0.08s
+gen  869  center=   -79.50  pop mean=   -78.49 best=   -75.30  sigma=0.966  changed=70 zero=16   0.18s  val center=-78.94 m0=-76.93
+gen  870  center=   -75.00  pop mean=   -77.67 best=   -75.00  sigma=0.966  changed=69 zero=15   0.09s
+gen  871  center=   -79.70  pop mean=   -81.38 best=   -79.70  sigma=0.967  changed=68 zero=15   0.09s
+gen  872  center=   -76.20  pop mean=   -78.72 best=   -75.60  sigma=0.969  changed=69 zero=16   0.09s
+gen  873  center=   -76.10  pop mean=   -80.48 best=   -75.40  sigma=0.965  changed=66 zero=15   0.09s
+gen  874  center=   -71.50  pop mean=   -72.04 best=   -69.90  sigma=0.959  changed=69 zero=16   0.08s
+gen  875  center=   -73.40  pop mean=   -73.21 best=   -68.80  sigma=0.961  changed=73 zero=16   0.08s
+gen  876  center=   -91.20  pop mean=   -84.74 best=   -71.50  sigma=0.963  changed=72 zero=16   0.10s
+gen  877  center=   -88.70  pop mean=   -91.09 best=   -80.30  sigma=0.966  changed=69 zero=16   0.11s
+gen  878  center=   -84.30  pop mean=   -81.34 best=   -77.30  sigma=0.970  changed=71 zero=17   0.09s
+gen  879  center=   -70.90  pop mean=   -71.21 best=   -70.20  sigma=0.967  changed=70 zero=17   0.17s  val center=-79.05 m0=-76.93
+gen  880  center=   -72.20  pop mean=   -77.36 best=   -71.30  sigma=0.969  changed=72 zero=18   0.09s
+gen  881  center=   -85.50  pop mean=   -84.27 best=   -76.60  sigma=0.970  changed=72 zero=17   0.10s
+gen  882  center=   -74.60  pop mean=   -75.39 best=   -72.30  sigma=0.964  changed=69 zero=18   0.09s
+gen  883  center=   -74.30  pop mean=   -74.62 best=   -73.40  sigma=0.960  changed=70 zero=18   0.08s
+gen  884  center=   -76.00  pop mean=   -78.14 best=   -76.00  sigma=0.955  changed=72 zero=18   0.09s
+gen  885  center=   -77.40  pop mean=   -77.82 best=   -77.40  sigma=0.951  changed=69 zero=18   0.09s
+gen  886  center=   -75.40  pop mean=   -75.91 best=   -74.40  sigma=0.947  changed=72 zero=18   0.09s
+gen  887  center=   -75.30  pop mean=   -76.37 best=   -74.50  sigma=0.938  changed=69 zero=19   0.09s
+gen  888  center=   -73.10  pop mean=   -73.29 best=   -71.60  sigma=0.932  changed=67 zero=19   0.08s
+gen  889  center=   -69.70  pop mean=   -71.12 best=   -69.50  sigma=0.932  changed=62 zero=19   0.17s  val center=-78.09 m0=-76.93
+gen  890  center=   -80.40  pop mean=   -81.19 best=   -78.30  sigma=0.931  changed=69 zero=17   0.09s
+gen  891  center=   -69.20  pop mean=   -72.93 best=   -69.20  sigma=0.933  changed=68 zero=18   0.08s
+gen  892  center=   -81.40  pop mean=   -78.64 best=   -72.00  sigma=0.932  changed=70 zero=19   0.09s
+gen  893  center=   -71.50  pop mean=   -74.24 best=   -69.90  sigma=0.929  changed=70 zero=19   0.08s
+gen  894  center=   -71.80  pop mean=   -72.63 best=   -71.80  sigma=0.926  changed=71 zero=18   0.08s
+gen  895  center=   -73.80  pop mean=   -74.21 best=   -73.10  sigma=0.921  changed=72 zero=18   0.08s
+gen  896  center=   -79.10  pop mean=   -82.33 best=   -77.50  sigma=0.915  changed=75 zero=17   0.09s
+gen  897  center=  -102.60  pop mean=   -89.18 best=   -76.20  sigma=0.905  changed=72 zero=17   0.11s
+gen  898  center=   -78.10  pop mean=   -79.56 best=   -75.70  sigma=0.895  changed=74 zero=17   0.09s
+gen  899  center=   -82.10  pop mean=   -77.51 best=   -74.10  sigma=0.887  changed=71 zero=19   0.18s  val center=-78.77 m0=-76.93
+gen  900  center=   -71.50  pop mean=   -71.50 best=   -70.10  sigma=0.879  changed=73 zero=19   0.08s
+gen  901  center=   -80.30  pop mean=   -74.55 best=   -70.10  sigma=0.872  changed=70 zero=18   0.09s
+gen  902  center=   -74.00  pop mean=   -75.57 best=   -74.00  sigma=0.864  changed=72 zero=18   0.09s
+gen  903  center=   -71.90  pop mean=   -78.08 best=   -71.90  sigma=0.855  changed=73 zero=17   0.09s
+gen  904  center=   -71.70  pop mean=   -71.28 best=   -68.80  sigma=0.849  changed=72 zero=17   0.08s
+gen  905  center=   -81.30  pop mean=   -86.98 best=   -78.70  sigma=0.844  changed=73 zero=17   0.10s
+gen  906  center=   -78.30  pop mean=   -80.62 best=   -76.90  sigma=0.840  changed=75 zero=17   0.10s
+gen  907  center=   -80.00  pop mean=  -109.24 best=   -74.20  sigma=0.838  changed=73 zero=18   0.15s
+gen  908  center=   -79.20  pop mean=   -79.85 best=   -74.20  sigma=0.832  changed=75 zero=17   0.09s
+gen  909  center=   -86.30  pop mean=   -88.92 best=   -79.50  sigma=0.827  changed=76 zero=17   0.20s  val center=-80.06 m0=-76.93
+gen  910  center=   -71.90  pop mean=   -72.97 best=   -66.10  sigma=0.816  changed=75 zero=16   0.08s
+gen  911  center=   -81.30  pop mean=   -83.67 best=   -78.90  sigma=0.810  changed=72 zero=16   0.09s
+gen  912  center=   -73.40  pop mean=   -88.85 best=   -73.40  sigma=0.803  changed=72 zero=17   0.10s
+gen  913  center=   -80.00  pop mean=   -78.30 best=   -75.60  sigma=0.800  changed=70 zero=20   0.09s
+gen  914  center=   -81.10  pop mean=   -81.92 best=   -80.00  sigma=0.798  changed=68 zero=16   0.09s
+gen  915  center=   -70.70  pop mean=   -71.26 best=   -69.80  sigma=0.797  changed=69 zero=16   0.08s
+gen  916  center=   -92.50  pop mean=   -91.78 best=   -79.60  sigma=0.799  changed=70 zero=16   0.11s
+gen  917  center=   -70.70  pop mean=   -74.17 best=   -70.00  sigma=0.800  changed=71 zero=16   0.09s
+gen  918  center=   -71.70  pop mean=   -71.71 best=   -70.30  sigma=0.804  changed=71 zero=18   0.08s
+gen  919  center=   -78.70  pop mean=   -78.99 best=   -78.50  sigma=0.810  changed=71 zero=19   0.18s  val center=-78.15 m0=-76.93
+gen  920  center=   -79.10  pop mean=   -80.68 best=   -77.20  sigma=0.815  changed=71 zero=18   0.09s
+gen  921  center=   -91.10  pop mean=   -92.32 best=   -90.40  sigma=0.819  changed=72 zero=17   0.11s
+gen  922  center=   -71.00  pop mean=   -76.07 best=   -67.50  sigma=0.822  changed=71 zero=18   0.09s
+gen  923  center=   -69.60  pop mean=   -69.86 best=   -68.70  sigma=0.827  changed=72 zero=17   0.08s
+gen  924  center=   -77.90  pop mean=   -77.53 best=   -73.10  sigma=0.830  changed=72 zero=17   0.09s
+gen  925  center=   -73.40  pop mean=   -72.64 best=   -69.90  sigma=0.834  changed=72 zero=17   0.09s
+gen  926  center=   -83.40  pop mean=   -85.63 best=   -83.10  sigma=0.836  changed=68 zero=18   0.10s
+gen  927  center=   -76.50  pop mean=   -80.22 best=   -73.80  sigma=0.834  changed=68 zero=17   0.09s
+gen  928  center=   -70.50  pop mean=   -71.48 best=   -70.50  sigma=0.829  changed=70 zero=19   0.08s
+gen  929  center=   -84.80  pop mean=   -85.13 best=   -81.10  sigma=0.829  changed=68 zero=19   0.19s  val center=-77.44 m0=-76.93
+gen  930  center=   -87.80  pop mean=   -89.87 best=   -81.30  sigma=0.833  changed=74 zero=17   0.11s
+gen  931  center=   -72.30  pop mean=   -71.77 best=   -70.20  sigma=0.835  changed=68 zero=18   0.08s
+gen  932  center=   -75.10  pop mean=   -74.77 best=   -72.30  sigma=0.838  changed=71 zero=18   0.09s
+gen  933  center=   -69.10  pop mean=   -72.76 best=   -68.30  sigma=0.838  changed=74 zero=20   0.08s
+gen  934  center=   -84.20  pop mean=   -80.61 best=   -78.50  sigma=0.841  changed=70 zero=20   0.09s
+gen  935  center=   -72.10  pop mean=   -71.81 best=   -71.30  sigma=0.843  changed=70 zero=20   0.08s
+gen  936  center=   -69.70  pop mean=   -72.08 best=   -69.60  sigma=0.849  changed=68 zero=19   0.08s
+gen  937  center=   -70.50  pop mean=   -71.32 best=   -69.70  sigma=0.856  changed=69 zero=20   0.08s
+gen  938  center=   -75.20  pop mean=   -77.81 best=   -74.50  sigma=0.867  changed=67 zero=20   0.09s
+gen  939  center=   -72.50  pop mean=   -74.23 best=   -72.50  sigma=0.881  changed=69 zero=21   0.17s  val center=-77.71 m0=-76.93
+gen  940  center=   -89.40  pop mean=   -90.29 best=   -89.40  sigma=0.892  changed=70 zero=20   0.11s
+gen  941  center=   -75.70  pop mean=   -76.23 best=   -74.60  sigma=0.900  changed=70 zero=17   0.09s
+gen  942  center=   -77.60  pop mean=   -78.17 best=   -76.40  sigma=0.905  changed=72 zero=19   0.09s
+gen  943  center=   -74.30  pop mean=   -75.11 best=   -72.50  sigma=0.914  changed=71 zero=20   0.08s
+gen  944  center=   -86.00  pop mean=   -85.27 best=   -80.20  sigma=0.918  changed=71 zero=20   0.10s
+gen  945  center=  -126.60  pop mean=  -114.16 best=   -81.10  sigma=0.919  changed=71 zero=19   0.15s
+gen  946  center=   -86.70  pop mean=   -86.76 best=   -75.90  sigma=0.926  changed=72 zero=15   0.10s
+gen  947  center=   -83.50  pop mean=   -91.05 best=   -77.20  sigma=0.931  changed=70 zero=17   0.12s
+gen  948  center=   -77.70  pop mean=   -79.48 best=   -72.90  sigma=0.931  changed=71 zero=17   0.09s
+gen  949  center=   -72.50  pop mean=   -72.91 best=   -70.40  sigma=0.929  changed=72 zero=16   0.18s  val center=-77.36 m0=-76.93
+gen  950  center=   -85.30  pop mean=   -82.73 best=   -72.80  sigma=0.927  changed=70 zero=17   0.11s
+gen  951  center=   -76.10  pop mean=   -77.39 best=   -71.70  sigma=0.930  changed=70 zero=19   0.09s
+gen  952  center=   -75.90  pop mean=  -101.63 best=   -73.90  sigma=0.937  changed=69 zero=19   0.11s
+gen  953  center=   -72.20  pop mean=  -146.69 best=   -71.50  sigma=0.938  changed=73 zero=20   0.16s
+gen  954  center=   -76.60  pop mean=   -77.79 best=   -71.40  sigma=0.945  changed=71 zero=18   0.09s
+gen  955  center=   -72.50  pop mean=   -74.78 best=   -70.70  sigma=0.949  changed=73 zero=18   0.09s
+gen  956  center=   -71.70  pop mean=   -75.03 best=   -70.00  sigma=0.954  changed=73 zero=17   0.08s
+gen  957  center=   -72.00  pop mean=   -79.03 best=   -70.40  sigma=0.952  changed=70 zero=18   0.09s
+gen  958  center=   -77.20  pop mean=   -79.28 best=   -75.00  sigma=0.947  changed=68 zero=17   0.09s
+gen  959  center=   -92.10  pop mean=   -93.69 best=   -76.70  sigma=0.945  changed=70 zero=17   0.20s  val center=-81.16 m0=-76.93
+gen  960  center=   -71.60  pop mean=   -75.74 best=   -71.60  sigma=0.944  changed=74 zero=18   0.09s
+gen  961  center=   -77.40  pop mean=   -79.05 best=   -77.20  sigma=0.938  changed=71 zero=18   0.09s
+gen  962  center=   -78.80  pop mean=   -79.13 best=   -77.00  sigma=0.935  changed=71 zero=17   0.09s
+gen  963  center=   -80.00  pop mean=  -197.63 best=   -74.10  sigma=0.930  changed=71 zero=17   0.21s
+gen  964  center=   -75.30  pop mean=   -83.44 best=   -74.10  sigma=0.930  changed=65 zero=16   0.10s
+gen  965  center=   -73.80  pop mean=   -83.60 best=   -73.80  sigma=0.934  changed=67 zero=17   0.09s
+gen  966  center=   -72.70  pop mean=   -99.61 best=   -72.70  sigma=0.933  changed=69 zero=16   0.11s
+gen  967  center=   -75.60  pop mean=   -80.07 best=   -75.30  sigma=0.930  changed=65 zero=18   0.10s
+gen  968  center=   -82.00  pop mean=   -81.99 best=   -78.00  sigma=0.931  changed=68 zero=16   0.09s
+gen  969  center=   -72.90  pop mean=  -128.14 best=   -72.10  sigma=0.933  changed=72 zero=16   0.24s  val center=-80.18 m0=-76.93
+gen  970  center=   -74.80  pop mean=  -102.32 best=   -73.60  sigma=0.935  changed=68 zero=16   0.11s
+gen  971  center=  -115.40  pop mean=   -92.97 best=   -69.60  sigma=0.943  changed=66 zero=16   0.12s
+gen  972  center=   -78.00  pop mean=  -221.74 best=   -73.90  sigma=0.947  changed=63 zero=17   0.23s
+gen  973  center=   -76.60  pop mean=  -124.56 best=   -72.20  sigma=0.951  changed=67 zero=15   0.14s
+gen  974  center=   -92.50  pop mean=  -126.61 best=   -72.80  sigma=0.956  changed=69 zero=16   0.15s
+gen  975  center=   -74.60  pop mean=  -150.89 best=   -73.30  sigma=0.955  changed=71 zero=13   0.16s
+gen  976  center=   -73.80  pop mean=  -124.56 best=   -73.80  sigma=0.955  changed=71 zero=14   0.14s
+gen  977  center=   -80.60  pop mean=  -129.50 best=   -73.80  sigma=0.947  changed=72 zero=13   0.15s
+gen  978  center=  -107.00  pop mean=   -99.71 best=   -74.00  sigma=0.942  changed=69 zero=12   0.13s
+gen  979  center=   -85.00  pop mean=  -104.88 best=   -74.30  sigma=0.933  changed=68 zero=13   0.21s  val center=-78.76 m0=-76.93
+gen  980  center=   -68.00  pop mean=   -95.19 best=   -67.30  sigma=0.923  changed=70 zero=14   0.10s
+gen  981  center=   -82.80  pop mean=   -84.51 best=   -77.50  sigma=0.914  changed=72 zero=13   0.10s
+gen  982  center=   -79.60  pop mean=   -80.49 best=   -77.70  sigma=0.907  changed=73 zero=14   0.09s
+gen  983  center=   -71.90  pop mean=   -73.93 best=   -71.90  sigma=0.903  changed=71 zero=14   0.08s
+gen  984  center=   -71.00  pop mean=   -72.41 best=   -70.20  sigma=0.902  changed=72 zero=14   0.08s
+gen  985  center=   -79.40  pop mean=  -105.25 best=   -74.20  sigma=0.896  changed=72 zero=14   0.12s
+gen  986  center=   -87.00  pop mean=   -85.94 best=   -75.90  sigma=0.892  changed=72 zero=12   0.10s
+gen  987  center=   -73.90  pop mean=   -74.96 best=   -72.90  sigma=0.889  changed=71 zero=13   0.08s
+gen  988  center=  -117.40  pop mean=  -114.51 best=   -85.00  sigma=0.888  changed=69 zero=11   0.14s
+gen  989  center=   -74.30  pop mean=   -77.69 best=   -73.00  sigma=0.890  changed=68 zero=12   0.18s  val center=-77.48 m0=-76.93
+gen  990  center=   -75.30  pop mean=   -76.38 best=   -70.50  sigma=0.890  changed=65 zero=11   0.09s
+gen  991  center=   -74.80  pop mean=   -75.52 best=   -72.30  sigma=0.886  changed=69 zero=12   0.08s
+gen  992  center=   -82.30  pop mean=   -80.08 best=   -75.30  sigma=0.877  changed=69 zero=14   0.09s
+gen  993  center=   -73.50  pop mean=   -76.14 best=   -73.40  sigma=0.871  changed=67 zero=13   0.08s
+gen  994  center=   -81.20  pop mean=   -87.37 best=   -76.80  sigma=0.869  changed=64 zero=13   0.10s
+gen  995  center=   -81.30  pop mean=   -84.99 best=   -77.20  sigma=0.868  changed=65 zero=11   0.10s
+gen  996  center=   -79.00  pop mean=   -84.63 best=   -74.10  sigma=0.866  changed=62 zero=12   0.10s
+gen  997  center=   -75.80  pop mean=   -74.83 best=   -71.60  sigma=0.868  changed=64 zero=12   0.08s
+gen  998  center=   -90.20  pop mean=   -86.48 best=   -79.40  sigma=0.870  changed=69 zero=12   0.10s
+gen  999  center=   -82.50  pop mean=   -82.88 best=   -79.40  sigma=0.868  changed=70 zero=14   0.19s  val center=-87.07 m0=-76.93
+gen 1000  center=   -79.70  pop mean=   -80.20 best=   -75.70  sigma=0.863  changed=70 zero=12   0.09s
+gen 1001  center=   -81.10  pop mean=  -128.01 best=   -76.70  sigma=0.858  changed=70 zero=13   0.14s
+gen 1002  center=   -82.90  pop mean=   -86.16 best=   -77.00  sigma=0.860  changed=69 zero=13   0.11s
+gen 1003  center=   -78.10  pop mean=   -79.30 best=   -73.20  sigma=0.861  changed=69 zero=14   0.09s
+gen 1004  center=   -83.30  pop mean=   -80.45 best=   -71.00  sigma=0.861  changed=69 zero=15   0.10s
+gen 1005  center=   -78.00  pop mean=   -79.23 best=   -76.60  sigma=0.861  changed=70 zero=16   0.09s
+gen 1006  center=   -73.50  pop mean=  -101.97 best=   -72.20  sigma=0.861  changed=69 zero=17   0.11s
+gen 1007  center=   -70.70  pop mean=   -73.69 best=   -70.50  sigma=0.861  changed=68 zero=16   0.08s
+gen 1008  center=   -84.80  pop mean=   -81.16 best=   -74.80  sigma=0.860  changed=69 zero=15   0.09s
+gen 1009  center=   -68.20  pop mean=   -68.55 best=   -67.50  sigma=0.855  changed=69 zero=17   0.17s  val center=-77.88 m0=-76.93
+gen 1010  center=   -76.50  pop mean=   -77.04 best=   -76.40  sigma=0.846  changed=68 zero=16   0.09s
+gen 1011  center=   -71.20  pop mean=   -74.78 best=   -69.80  sigma=0.836  changed=68 zero=16   0.08s
+gen 1012  center=   -75.30  pop mean=   -74.33 best=   -72.40  sigma=0.826  changed=72 zero=14   0.08s
+gen 1013  center=   -73.30  pop mean=   -74.48 best=   -72.50  sigma=0.821  changed=70 zero=14   0.08s
+gen 1014  center=   -74.60  pop mean=   -75.01 best=   -73.20  sigma=0.819  changed=71 zero=14   0.09s
+gen 1015  center=   -72.50  pop mean=   -74.31 best=   -71.20  sigma=0.817  changed=68 zero=16   0.08s
+gen 1016  center=   -83.60  pop mean=  -151.47 best=   -76.70  sigma=0.817  changed=69 zero=13   0.16s
+gen 1017  center=   -73.80  pop mean=  -144.91 best=   -70.10  sigma=0.817  changed=72 zero=12   0.16s
+gen 1018  center=   -79.20  pop mean=  -124.05 best=   -74.40  sigma=0.813  changed=72 zero=14   0.14s
+gen 1019  center=   -84.60  pop mean=  -107.04 best=   -82.10  sigma=0.811  changed=71 zero=16   0.21s  val center=-77.62 m0=-76.93
+gen 1020  center=   -75.70  pop mean=   -79.28 best=   -75.70  sigma=0.808  changed=72 zero=17   0.12s
+gen 1021  center=   -91.70  pop mean=  -101.92 best=   -87.70  sigma=0.806  changed=72 zero=16   0.13s
+gen 1022  center=   -87.70  pop mean=   -91.51 best=   -85.10  sigma=0.803  changed=72 zero=16   0.11s
+gen 1023  center=   -80.40  pop mean=   -79.96 best=   -75.00  sigma=0.799  changed=73 zero=16   0.10s
+gen 1024  center=   -79.50  pop mean=   -83.34 best=   -77.70  sigma=0.793  changed=69 zero=15   0.10s
+gen 1025  center=   -72.70  pop mean=   -74.79 best=   -70.10  sigma=0.790  changed=69 zero=17   0.09s
+gen 1026  center=   -71.50  pop mean=   -72.43 best=   -71.20  sigma=0.786  changed=70 zero=16   0.08s
+gen 1027  center=   -93.20  pop mean=  -124.86 best=   -89.00  sigma=0.780  changed=71 zero=16   0.14s
+gen 1028  center=   -74.10  pop mean=   -98.46 best=   -71.40  sigma=0.776  changed=70 zero=16   0.11s
+gen 1029  center=   -88.20  pop mean=   -82.08 best=   -73.30  sigma=0.771  changed=70 zero=15   0.19s  val center=-77.70 m0=-76.93
+gen 1030  center=   -92.10  pop mean=   -88.88 best=   -86.30  sigma=0.768  changed=69 zero=13   0.11s
+gen 1031  center=   -69.80  pop mean=  -122.72 best=   -69.10  sigma=0.768  changed=69 zero=13   0.14s
+gen 1032  center=   -68.30  pop mean=  -118.65 best=   -68.30  sigma=0.766  changed=69 zero=11   0.13s
+gen 1033  center=   -73.80  pop mean=  -144.80 best=   -70.60  sigma=0.757  changed=66 zero=12   0.15s
+gen 1034  center=   -72.50  pop mean=   -96.86 best=   -71.70  sigma=0.750  changed=67 zero=14   0.11s
+gen 1035  center=   -81.60  pop mean=  -106.48 best=   -81.40  sigma=0.742  changed=70 zero=14   0.12s
+gen 1036  center=   -80.60  pop mean=   -82.20 best=   -78.50  sigma=0.737  changed=71 zero=17   0.09s
+gen 1037  center=   -80.80  pop mean=   -80.66 best=   -79.70  sigma=0.735  changed=68 zero=15   0.09s
+gen 1038  center=   -84.20  pop mean=   -82.97 best=   -78.00  sigma=0.734  changed=68 zero=15   0.10s
+gen 1039  center=   -81.60  pop mean=   -83.56 best=   -76.70  sigma=0.731  changed=67 zero=15   0.18s  val center=-77.92 m0=-76.93
+gen 1040  center=   -72.20  pop mean=   -73.03 best=   -70.60  sigma=0.728  changed=68 zero=15   0.08s
+gen 1041  center=   -76.80  pop mean=   -75.14 best=   -72.10  sigma=0.723  changed=68 zero=16   0.08s
+gen 1042  center=   -77.60  pop mean=  -101.94 best=   -77.60  sigma=0.720  changed=69 zero=17   0.11s
+gen 1043  center=   -75.10  pop mean=   -77.88 best=   -75.10  sigma=0.720  changed=68 zero=15   0.09s
+gen 1044  center=   -90.20  pop mean=   -79.02 best=   -73.90  sigma=0.717  changed=69 zero=17   0.09s
+gen 1045  center=   -81.00  pop mean=  -199.23 best=   -81.00  sigma=0.714  changed=67 zero=14   0.22s
+gen 1046  center=   -79.80  pop mean=  -101.92 best=   -75.20  sigma=0.715  changed=69 zero=16   0.11s
+gen 1047  center=   -70.60  pop mean=   -94.77 best=   -69.50  sigma=0.713  changed=69 zero=15   0.10s
+gen 1048  center=   -73.50  pop mean=   -76.34 best=   -73.50  sigma=0.710  changed=68 zero=15   0.09s
+gen 1049  center=   -72.40  pop mean=   -71.89 best=   -70.00  sigma=0.704  changed=69 zero=18   0.17s  val center=-77.96 m0=-76.93
+gen 1050  center=   -73.40  pop mean=   -75.89 best=   -73.40  sigma=0.699  changed=69 zero=16   0.09s
+gen 1051  center=   -79.00  pop mean=   -78.07 best=   -76.00  sigma=0.698  changed=66 zero=16   0.09s
+gen 1052  center=   -80.50  pop mean=   -85.37 best=   -77.40  sigma=0.695  changed=65 zero=15   0.10s
+gen 1053  center=   -92.00  pop mean=   -91.24 best=   -84.60  sigma=0.694  changed=68 zero=16   0.11s
+gen 1054  center=   -74.80  pop mean=   -74.61 best=   -70.90  sigma=0.690  changed=68 zero=16   0.09s
+gen 1055  center=   -69.30  pop mean=   -69.77 best=   -69.20  sigma=0.681  changed=66 zero=16   0.08s
+gen 1056  center=   -75.20  pop mean=   -74.41 best=   -72.20  sigma=0.676  changed=67 zero=17   0.08s
+gen 1057  center=   -73.60  pop mean=   -74.67 best=   -73.60  sigma=0.673  changed=69 zero=15   0.09s
+gen 1058  center=   -80.30  pop mean=  -103.88 best=   -78.90  sigma=0.668  changed=65 zero=15   0.11s
+gen 1059  center=   -87.70  pop mean=  -109.29 best=   -73.40  sigma=0.663  changed=65 zero=15   0.21s  val center=-77.46 m0=-76.93
+gen 1060  center=   -76.90  pop mean=   -76.93 best=   -70.90  sigma=0.659  changed=66 zero=14   0.09s
+gen 1061  center=   -71.40  pop mean=   -76.33 best=   -71.40  sigma=0.653  changed=67 zero=15   0.09s
+gen 1062  center=   -71.40  pop mean=  -119.86 best=   -69.00  sigma=0.644  changed=68 zero=15   0.13s
+gen 1063  center=   -73.50  pop mean=   -99.92 best=   -72.80  sigma=0.640  changed=68 zero=14   0.11s
+gen 1064  center=   -75.40  pop mean=   -75.53 best=   -74.30  sigma=0.637  changed=67 zero=13   0.09s
+gen 1065  center=   -79.00  pop mean=   -79.73 best=   -76.40  sigma=0.633  changed=69 zero=11   0.09s
+gen 1066  center=   -70.00  pop mean=   -72.49 best=   -70.00  sigma=0.628  changed=68 zero=12   0.08s
+gen 1067  center=   -77.10  pop mean=  -100.77 best=   -76.30  sigma=0.622  changed=68 zero=12   0.11s
+gen 1068  center=   -82.80  pop mean=   -83.72 best=   -80.40  sigma=0.618  changed=69 zero=13   0.10s
+gen 1069  center=   -72.60  pop mean=   -82.62 best=   -71.90  sigma=0.617  changed=67 zero=12   0.18s  val center=-77.76 m0=-76.93
+gen 1070  center=   -73.30  pop mean=   -74.40 best=   -72.70  sigma=0.615  changed=68 zero=12   0.08s
+gen 1071  center=   -91.40  pop mean=   -91.28 best=   -88.50  sigma=0.616  changed=66 zero=11   0.11s
+gen 1072  center=   -76.30  pop mean=   -77.69 best=   -72.70  sigma=0.616  changed=66 zero=12   0.09s
+gen 1073  center=   -79.50  pop mean=   -79.23 best=   -77.90  sigma=0.617  changed=67 zero=12   0.09s
+gen 1074  center=   -81.30  pop mean=   -81.51 best=   -79.80  sigma=0.617  changed=70 zero=11   0.10s
+gen 1075  center=   -76.30  pop mean=   -74.46 best=   -69.90  sigma=0.618  changed=69 zero=11   0.09s
+gen 1076  center=   -72.10  pop mean=   -78.37 best=   -70.70  sigma=0.621  changed=69 zero=12   0.09s
+gen 1077  center=   -77.10  pop mean=   -76.75 best=   -75.50  sigma=0.623  changed=69 zero=13   0.09s
+gen 1078  center=   -75.90  pop mean=   -75.36 best=   -73.30  sigma=0.627  changed=66 zero=12   0.09s
+gen 1079  center=   -77.20  pop mean=   -76.66 best=   -74.60  sigma=0.632  changed=69 zero=14   0.18s  val center=-78.56 m0=-76.93
+gen 1080  center=   -75.60  pop mean=   -99.27 best=   -71.90  sigma=0.635  changed=68 zero=13   0.11s
+gen 1081  center=   -71.10  pop mean=   -99.83 best=   -71.10  sigma=0.638  changed=67 zero=15   0.12s
+gen 1082  center=   -72.00  pop mean=   -98.51 best=   -71.10  sigma=0.645  changed=63 zero=15   0.11s
+gen 1083  center=   -72.70  pop mean=   -77.46 best=   -72.70  sigma=0.649  changed=65 zero=15   0.09s
+gen 1084  center=   -78.20  pop mean=  -103.88 best=   -77.30  sigma=0.653  changed=63 zero=15   0.12s
+gen 1085  center=   -82.30  pop mean=  -152.13 best=   -82.20  sigma=0.659  changed=66 zero=14   0.17s
+gen 1086  center=   -84.50  pop mean=  -131.47 best=   -76.90  sigma=0.661  changed=66 zero=12   0.14s
+gen 1087  center=   -83.80  pop mean=  -106.54 best=   -77.20  sigma=0.660  changed=66 zero=12   0.12s
+gen 1088  center=   -79.90  pop mean=  -127.93 best=   -78.50  sigma=0.657  changed=63 zero=12   0.14s
+gen 1089  center=   -72.90  pop mean=   -98.43 best=   -72.90  sigma=0.658  changed=66 zero=12   0.20s  val center=-77.92 m0=-76.93
+gen 1090  center=   -82.60  pop mean=   -82.97 best=   -80.60  sigma=0.658  changed=67 zero=13   0.09s
+gen 1091  center=   -80.80  pop mean=   -81.59 best=   -77.80  sigma=0.656  changed=66 zero=11   0.09s
+gen 1092  center=   -79.90  pop mean=   -79.42 best=   -77.30  sigma=0.654  changed=66 zero=11   0.09s
+gen 1093  center=   -85.30  pop mean=  -108.78 best=   -85.20  sigma=0.651  changed=67 zero=11   0.12s
+gen 1094  center=   -75.30  pop mean=   -75.65 best=   -75.30  sigma=0.655  changed=68 zero=13   0.09s
+gen 1095  center=   -80.70  pop mean=   -87.15 best=   -77.40  sigma=0.659  changed=66 zero=13   0.10s
+gen 1096  center=   -80.40  pop mean=   -81.57 best=   -79.00  sigma=0.661  changed=65 zero=12   0.09s
+gen 1097  center=   -78.90  pop mean=   -79.71 best=   -78.00  sigma=0.664  changed=70 zero=12   0.09s
+gen 1098  center=   -78.40  pop mean=   -78.37 best=   -77.70  sigma=0.665  changed=64 zero=10   0.09s
+gen 1099  center=   -74.10  pop mean=   -75.93 best=   -74.10  sigma=0.663  changed=66 zero=13   0.18s  val center=-79.25 m0=-76.93
+gen 1100  center=   -75.90  pop mean=   -76.57 best=   -73.40  sigma=0.661  changed=66 zero=14   0.09s
+gen 1101  center=   -82.90  pop mean=   -82.87 best=   -76.40  sigma=0.660  changed=68 zero=14   0.10s
+gen 1102  center=   -72.40  pop mean=   -73.61 best=   -69.10  sigma=0.657  changed=68 zero=15   0.08s
+gen 1103  center=   -88.70  pop mean=   -85.06 best=   -77.40  sigma=0.658  changed=68 zero=14   0.10s
+gen 1104  center=   -71.40  pop mean=   -71.33 best=   -70.90  sigma=0.657  changed=69 zero=15   0.08s
+gen 1105  center=   -94.20  pop mean=   -85.79 best=   -74.60  sigma=0.655  changed=72 zero=14   0.10s
+gen 1106  center=   -72.10  pop mean=   -76.49 best=   -72.10  sigma=0.659  changed=71 zero=16   0.09s
+gen 1107  center=   -75.80  pop mean=   -76.97 best=   -73.00  sigma=0.659  changed=69 zero=13   0.09s
+gen 1108  center=   -86.40  pop mean=   -83.24 best=   -74.60  sigma=0.658  changed=70 zero=13   0.10s
+gen 1109  center=   -69.50  pop mean=   -72.93 best=   -69.40  sigma=0.657  changed=69 zero=14   0.17s  val center=-79.05 m0=-76.93
+gen 1110  center=   -98.00  pop mean=   -89.60 best=   -74.00  sigma=0.658  changed=67 zero=16   0.12s
+gen 1111  center=   -78.10  pop mean=   -78.62 best=   -75.70  sigma=0.658  changed=66 zero=16   0.09s
+
+=== held-out (500 episodes, original reward) ===
+  M0           mean=   -78.28  sd=   18.92
+  best_uniform mean=   -78.28  sd=   18.92
+  M2_final     mean=   -79.35  sd=   20.47
+  M2_bestval   mean=   -78.37  sd=   19.93
+  M2_final_vs_M0              diff=   -1.07  95% CI [-2.52, +0.36]
+  M2_bestval_vs_M0            diff=   -0.08  95% CI [-1.34, +1.07]
+  M2_bestval_vs_best_uniform  diff=   -0.08  95% CI [-1.34, +1.07]
+
+throughput: 1995.1 episodes/s on 16 threads; 200160 tuning episodes in 120.2s; results in /mnt/c/Users/User/Desktop/Trabajo_Titulo_Source-wann-cpp/finetuning/results_pilot/m2/acrobot/cmawm_3b_rep0

@@ -1,0 +1,72 @@
+{
+ "task": "acrobot",
+ "run_key": "acrobot_small_rate_argmax_discrete",
+ "selected_rank": 0,
+ "eps_per_network": 200,
+ "base_seed": 1400000000,
+ "reward": "original",
+ "date": "2026-11-29",
+ "ranks": {
+  "0": {
+   "n_seeds": 11,
+   "mean_over_seeds": -80.09772727272728,
+   "se_over_seeds": 0.7500382910335498,
+   "min": -83.785,
+   "max": -75.12,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "1": {
+   "n_seeds": 11,
+   "mean_over_seeds": -85.53727272727272,
+   "se_over_seeds": 1.2588949634205473,
+   "min": -90.665,
+   "max": -78.045,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "2": {
+   "n_seeds": 11,
+   "mean_over_seeds": -107.92272727272729,
+   "se_over_seeds": 11.926836210138509,
+   "min": -195.835,
+   "max": -77.59,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ },
+ "episodes_per_s_per_thread": 130.0757417015119
+}

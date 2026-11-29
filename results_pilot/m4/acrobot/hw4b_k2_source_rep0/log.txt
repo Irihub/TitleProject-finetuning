@@ -1,0 +1,20 @@
+[M4] task=acrobot grid=hw U=[0.3125, 0.625, 0.9375, 1.25, 1.5625, 1.875, 2.1875, 2.5, 2.8125, 3.125, 3.4375, 3.75, 4.0625, 4.375, 4.6875] k=2 grouping=source samples=3 candidates=645 group sizes=[[27, 50], [44, 33], [36, 41]] threads=16
+screening: 645 x 200 episodes in 60.5s; best diag=-77.83  best non-diag=-76.55
+  confirm  diag  u=[3.125, 3.125]  screen=   -77.83  confirm=   -79.14
+  confirm  diag  u=[2.5, 2.5]  screen=   -77.95  confirm=   -79.32
+  confirm  g0    u=[3.4375, 2.1875]  screen=   -76.55  confirm=   -79.14
+  confirm  g2    u=[2.5, 1.875]  screen=   -76.64  confirm=   -79.92
+  confirm  g2    u=[3.125, 1.875]  screen=   -76.69  confirm=   -79.50
+  confirm  g0    u=[3.125, 1.875]  screen=   -76.70  confirm=   -79.51
+  confirm  g2    u=[2.8125, 1.875]  screen=   -76.70  confirm=   -79.91
+  confirm  M0       u=[2.5]  confirm=   -79.32
+
+M4 selected: diagonal (no grouping gain) u=[3.125, 3.125] levels=[10, 10]
+held-out (500 episodes, original reward):
+  M0        mean=   -78.28  sd=   18.92
+  M4        mean=   -78.60  sd=   19.97
+  best_diag mean=   -78.60  sd=   19.97
+  M4_vs_M0         diff=   -0.31  95% CI [-1.48, +0.67]
+  M4_vs_best_diag  diff=   +0.00  95% CI [+0.00, +0.00]
+  best_diag_vs_M0  diff=   -0.31  95% CI [-1.48, +0.67]
+episodes: screen 129000, confirm 2400, hold 1500; 62.7s total; results in /mnt/c/Users/User/Desktop/Trabajo_Titulo_Source-wann-cpp/finetuning/results_pilot/m4/acrobot/hw4b_k2_source_rep0

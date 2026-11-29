@@ -1,0 +1,553 @@
+#!/usr/bin/env python3
+"""Optuna hyper-parameter search for the fine-tuning methods. It can be stopped at any time and resumed.
+
+One STUDY = one method variant on one task (and one hardware target for M2/M3/M4-hw).
+One TRIAL = one hyper-parameter set, run on EVERY network (all WANN seeds of the selected rank,
+configs/networks.json) x --reps repetitions (default 10), with small tuning budgets.
+Trial objective = mean over those runs of mean(method - M0) on the trial's evaluation episodes
+(OPT_EVAL seeds, ftlib/seeds.py). Trials never touch the definitive tuning or hold-out seeds.
+
+Studies (--studies, comma-separated; 'all' = every one, in this order):
+  m1:cmaes  m1:slres  m4:wann                     stage A (full precision)
+  m2:cmawm  m3:cmaes  m4:hw                       stage B, once per --targets (odin, spinnaker2)
+  m3:<engine> quantizes, for every (network, rep), the M1 result of the BEST trial of study m1:<engine>,
+  so it must come after it.
+Tasks run in --tasks order; within a task, the studies run in the order above.
+
+Search spaces (space() below). Only knobs of each method; what DEFINES the method in the
+proposal stays fixed (M4: two shared weights, grouped by source neuron; M3: floor/ceil rounding):
+  m1    sigma0 (log-uniform), K = episodes per candidate, lambda multiplier; slres also q*
+  m2    sigma0 in levels, K, lambda multiplier, margin multiplier
+  m3    calibration episodes                                     (grid: each value once)
+  m4    random groupings tried, screening episodes, candidates confirmed; hw also "level 0 allowed"
+The result of M1/M2 is the best-validation checkpoint (as in the proposal), so the objective uses it.
+
+THREADS. Every run is one method process with its own C++ evaluation server using --threads T
+OpenMP threads; --parallel P runs at the same time. Total = P x T hardware threads (default
+8 x 8 = 64), plus P mostly idle Python processes and this driver. Nothing else starts threads
+(BLAS is pinned to 1). --estimate prints the expected duration of each study for that P x T.
+
+STOP / RESUME (a peer needs the cluster):
+  * immediately:      Ctrl+C, or  kill $(cat results_optuna/driver.pid),  or  touch results_optuna/STOP_NOW
+                      All running runs are killed at once (whole process groups, servers included).
+                      The interrupted trial is marked FAIL and re-queued with the same parameters.
+  * after the trial:  touch results_optuna/STOP
+  * resume:           run the same command again. Finished runs are cached per parameter set, so
+                      an interrupted trial only re-does the runs that had not finished. Studies
+                      that already have their trials are skipped. Even after `kill -9`, the next
+                      start marks the orphaned trial FAIL and re-queues it.
+  STOP / STOP_NOW are deleted when a new driver starts.
+
+Usage (from finetuning/, WSL / Linux; needs `pip install --user optuna`):
+  python3 python/optuna_tune.py --estimate                                   # durations, nothing runs
+  python3 python/optuna_tune.py --studies all --tasks disc_mc,acrobot,car --parallel 8 --threads 8
+  python3 python/optuna_tune.py --studies m1:cmaes --tasks car --trials 20
+  python3 python/optuna_tune.py --best                                       # best parameters per study
+  python3 python/optuna_tune.py --smoke --studies all --tasks disc_mc        # tiny pipeline check
+
+Outputs: results_optuna/<study>/{journal.log, trials.csv, best.json, runs/<param-hash>/net<SS>_rep<r>/}
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import os
+import signal
+import subprocess
+import sys
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+FT_ROOT = HERE.parent
+sys.path.insert(0, str(HERE))
+from ftlib.evaluator import load_network_registry  # noqa: E402
+
+TARGETS = {"odin": {"bits": 3, "l0": 4}, "spinnaker2": {"bits": 4, "l0": 8}}
+STAGE_A = ["m1:cmaes", "m1:slres", "m4:wann"]
+STAGE_B = ["m2:cmawm", "m3:cmaes", "m4:hw"]
+
+# Small per-trial budgets ("small trials in terms of episodes"). Per run, per task.
+TRIAL = {
+    "budget":      {"car": 5_000, "disc_mc": 20_000, "acrobot": 20_000},   # M1/M2 tuning episodes
+    "val_eps":     {"car": 50, "disc_mc": 30, "acrobot": 30},              # M1/M2 checkpoint validation
+    "val_every":   5,
+    "obj_eps":     100,                       # objective episodes per candidate (M0 and the method)
+    "screen_eps":  {"car": 20, "disc_mc": 50, "acrobot": 50},              # M4
+    "m4_confirm":  100,
+    "m3_val_eps":  30,
+}
+SMOKE = {"budget": {"car": 300, "disc_mc": 300, "acrobot": 300}, "val_eps": {"car": 3, "disc_mc": 3, "acrobot": 3},
+         "val_every": 2, "obj_eps": 5, "screen_eps": {"car": 2, "disc_mc": 2, "acrobot": 2}, "m4_confirm": 3,
+         "m3_val_eps": 3}
+DEFAULT_TRIALS = 30          # M1, M2 (continuous spaces); the M3 grid runs once per value
+DEFAULT_TRIALS_M4 = 12       # M4: small categorical space
+M4_SCREEN = {"car": [20, 50, 100], "disc_mc": [50, 100, 200], "acrobot": [50, 100, 200]}
+
+# Episodes/s per OpenMP thread, measured in the pilot on the user PC (16 threads, WSL, 2026-11-24).
+# select_networks.py measures them on the selected networks; those values are used when present.
+RATE = {"car": 10.5, "disc_mc": 260.0, "acrobot": 125.0}
+
+
+# ----------------------------------------------------------------------------- search spaces
+def space(trial, method: str, variant: str, task: str, target: str | None) -> dict:
+    if method == "m1":
+        p = {"sigma0": trial.suggest_float("sigma0", 0.02, 1.0, log=True),
+             "eps": trial.suggest_categorical("eps", [5, 10, 20]),
+             "popsize_mult": trial.suggest_categorical("popsize_mult", [1, 2])}
+        if variant.startswith("slres"):
+            p["slres_qstar"] = trial.suggest_float("slres_qstar", 0.05, 0.5)
+        return p
+    if method == "m2":
+        s = TARGETS[target]["l0"] / 4.0          # SpiNNaker 2 levels are half as wide as ODIN's
+        return {"sigma0": trial.suggest_float("sigma0", 0.1 * s, 2.0 * s, log=True),
+                "eps": trial.suggest_categorical("eps", [5, 10, 20]),
+                "popsize_mult": trial.suggest_categorical("popsize_mult", [1, 2]),
+                "margin_mult": trial.suggest_float("margin_mult", 0.1, 10.0, log=True)}
+    if method == "m3":
+        return {"calib_eps": trial.suggest_categorical("calib_eps", M3_CALIB)}
+    if method == "m4":
+        p = {"samples": trial.suggest_categorical("samples", [1, 3, 5]),
+             "screen_eps": trial.suggest_categorical("screen_eps", M4_SCREEN[task]),
+             "top": trial.suggest_categorical("top", [3, 5, 10])}
+        if variant == "hw":
+            p["include_zero"] = trial.suggest_categorical("include_zero", [False, True])
+        return p
+    raise ValueError(method)
+
+
+M3_CALIB = [5, 10, 20, 40, 80]
+
+
+def grid(method: str, variant: str):
+    return {"calib_eps": M3_CALIB} if method == "m3" else None
+
+
+def to_cli(params: dict) -> list[str]:
+    out = []
+    for k, v in sorted(params.items()):
+        flag = "--" + k.replace("_", "-")
+        if isinstance(v, bool):
+            out += [flag] if v else []
+        else:
+            out += [flag, str(v)]
+    return out
+
+
+# ----------------------------------------------------------------------------- study spec
+class Spec:
+    def __init__(self, method, variant, task, target, cfg, reps, threads):
+        self.method, self.variant, self.task, self.target = method, variant, task, target
+        self.cfg, self.reps, self.threads = cfg, reps, threads
+        self.name = f"{method}_{variant}_{task}" + (f"_{target}" if target else "")
+
+    def fixed_args(self, threads: bool = True) -> list[str]:
+        c, t = self.cfg, self.task
+        common = ["--task", t, "--seed-set", "optuna", "--hold-eps", str(c["obj_eps"])]
+        if threads:                                 # results do not depend on the thread count
+            common += ["--threads", str(self.threads)]
+        if self.method == "m1":
+            return common + ["--engine", self.variant, "--budget", str(c["budget"][t]), "--gens", "10000",
+                             "--val-eps", str(c["val_eps"][t]), "--val-every", str(c["val_every"])]
+        hw = TARGETS[self.target] if self.target else None
+        if self.method == "m2":
+            return common + ["--engine", self.variant, "--bits", str(hw["bits"]), "--l0", str(hw["l0"]),
+                             "--budget", str(c["budget"][t]), "--gens", "100000",
+                             "--val-eps", str(c["val_eps"][t]), "--val-every", str(c["val_every"])]
+        if self.method == "m3":
+            return common + ["--bits", str(hw["bits"]), "--val-eps", str(c["m3_val_eps"]), "--moves", "adaround"]
+        g = ["--grid", self.variant] + (["--bits", str(hw["bits"]), "--l0", str(hw["l0"])] if self.variant == "hw" else [])
+        return common + g + ["--k", "2", "--grouping", "source", "--confirm-eps", str(c["m4_confirm"])]
+
+    def script(self) -> str:
+        return {"m1": "m1_tune.py", "m2": "m2_tune.py", "m3": "m3_quantize.py", "m4": "m4_grid.py"}[self.method]
+
+    def rows(self) -> tuple[str, str]:
+        """(method row, M0 row) of holdout_returns.npz."""
+        return {"m1": ("M1_bestval", "M0_shared"), "m2": ("M2_bestval", "M0"),
+                "m3": ("M3", "M0"), "m4": ("M4", "M0")}[self.method]
+
+
+def param_hash(spec: Spec, params: dict) -> str:
+    key = json.dumps({"p": {k: params[k] for k in sorted(params)}, "f": spec.fixed_args(threads=False)}, sort_keys=True)
+    return hashlib.sha1(key.encode()).hexdigest()[:12]
+
+
+# ----------------------------------------------------------------------------- process control
+class Control:
+    """Children of all running runs, and the stop flags."""
+
+    def __init__(self, root: Path):
+        self.root = root
+        self.stop_now = threading.Event()
+        self.broken = False
+        self.procs: set = set()
+        self.lock = threading.Lock()
+
+    def kill_all(self):
+        with self.lock:
+            for p in list(self.procs):
+                if p.poll() is None:
+                    try:
+                        os.killpg(p.pid, signal.SIGKILL)
+                    except (ProcessLookupError, PermissionError):
+                        pass
+
+    def request_stop_now(self, why: str):
+        if not self.stop_now.is_set():
+            print(f"\n*** stop now ({why}): killing all running runs ***", flush=True)
+            self.stop_now.set()
+        self.kill_all()
+
+    def soft_stop(self) -> bool:
+        return (self.root / "STOP").exists()
+
+    def watch(self):
+        while not self.stop_now.is_set():
+            if (self.root / "STOP_NOW").exists():
+                self.request_stop_now("STOP_NOW file")
+            time.sleep(2)
+
+
+class Interrupted(Exception):
+    pass
+
+
+def run_one(ctl: Control, cmd: list[str], out: Path) -> int:
+    out.mkdir(parents=True, exist_ok=True)
+    if ctl.stop_now.is_set():
+        return -1
+    with open(out / "log.txt", "w") as log:
+        p = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, cwd=FT_ROOT, start_new_session=True)
+        with ctl.lock:
+            ctl.procs.add(p)
+        if ctl.stop_now.is_set():
+            ctl.kill_all()
+        try:
+            rc = p.wait()
+        finally:
+            with ctl.lock:
+                ctl.procs.discard(p)
+    return rc
+
+
+def run_diff(out: Path, rows: tuple[str, str]) -> float:
+    z = np.load(out / "holdout_returns.npz")
+    return float(np.mean(z[rows[0]] - z[rows[1]]))
+
+
+# ----------------------------------------------------------------------------- one study
+def make_storage(optuna, path: Path):
+    try:
+        from optuna.storages.journal import JournalFileBackend
+        backend = JournalFileBackend(str(path))
+    except ImportError:                               # optuna < 4
+        backend = optuna.storages.JournalFileStorage(str(path))
+    return optuna.storages.JournalStorage(backend)
+
+
+def run_study(spec: Spec, nets: list[int], n_trials: int, a, ctl: Control, root: Path):
+    import optuna
+    from optuna.trial import TrialState
+
+    sdir = root / spec.name
+    sdir.mkdir(parents=True, exist_ok=True)
+    storage = make_storage(optuna, sdir / "journal.log")
+    g = grid(spec.method, spec.variant)
+    # Seed the sampler with the number of trials already stored: a resumed driver must not replay
+    # the same random start-up suggestions (that would repeat already finished trials).
+    n_prev = len(optuna.create_study(study_name=spec.name, storage=storage, direction="maximize",
+                                     load_if_exists=True).trials)
+    sampler = (optuna.samplers.GridSampler(g, seed=n_prev) if g else
+               optuna.samplers.TPESampler(seed=n_prev, multivariate=True, n_startup_trials=max(5, n_trials // 3)))
+    study = optuna.create_study(study_name=spec.name, storage=storage, direction="maximize",
+                                sampler=sampler, load_if_exists=True)
+    if g:
+        n_trials = int(np.prod([len(v) for v in g.values()]))
+    elif spec.method == "m4":
+        n_trials = a.m4_trials
+
+    # --- recover from an interrupted driver (also after kill -9) ---
+    trials = study.get_trials(deepcopy=False)
+    for t in trials:
+        if t.state == TrialState.RUNNING:
+            storage.set_trial_user_attr(t._trial_id, "interrupted", True)
+            storage.set_trial_state_values(t._trial_id, TrialState.FAIL)
+    trials = study.get_trials(deepcopy=False)
+    alive = {param_hash(spec, t.params) for t in trials if t.state in (TrialState.COMPLETE, TrialState.WAITING)}
+    for t in trials:
+        if t.state == TrialState.FAIL and t.user_attrs.get("interrupted") and t.params:
+            h = param_hash(spec, t.params)
+            if h not in alive:
+                study.enqueue_trial(t.params, skip_if_exists=False)
+                alive.add(h)
+                print(f"  re-queued interrupted trial {t.number}: {t.params}")
+
+    def n_complete():
+        return sum(t.state == TrialState.COMPLETE for t in study.get_trials(deepcopy=False))
+
+    if n_complete() >= n_trials:
+        print(f"[{spec.name}] already has {n_complete()}/{n_trials} trials, skipping")
+        return study
+
+    src_runs = None
+    if spec.method == "m3":
+        m1 = root / f"m1_{spec.variant}_{spec.task}" / "best.json"
+        if not m1.exists():
+            raise SystemExit(f"{spec.name} needs the M1 study first ({m1} missing)")
+        src_runs = Path(json.loads(m1.read_text())["runs_dir"])
+
+    rows = spec.rows()
+    walls = []
+    fails = [0]
+
+    def objective(trial):
+        params = space(trial, spec.method, spec.variant, spec.task, spec.target)
+        h = param_hash(spec, params)
+        rdir = sdir / "runs" / h
+        trial.set_user_attr("runs_dir", str(rdir))
+        jobs = []
+        for ns in nets:
+            for rep in range(spec.reps):
+                out = rdir / f"net{ns:02d}_rep{rep}"
+                cmd = [sys.executable, str(HERE / spec.script())] + spec.fixed_args() + to_cli(params) + \
+                      ["--net-seed", str(ns), "--rep", str(rep), "--out", str(out)]
+                if spec.method == "m3":
+                    cmd += ["--source", str(src_runs / f"net{ns:02d}_rep{rep}" / "weights_bestval.json")]
+                jobs.append((out, cmd))
+        todo = [(o, c) for o, c in jobs if not (o / "summary.json").exists()]
+        t0 = time.time()
+        print(f"[{spec.name}] trial {trial.number}: {params}  ({len(jobs)} runs, {len(jobs) - len(todo)} cached)",
+              flush=True)
+        with ThreadPoolExecutor(max_workers=a.parallel) as ex:
+            rcs = list(ex.map(lambda j: run_one(ctl, j[1], j[0]), todo))
+        if ctl.stop_now.is_set():
+            trial.set_user_attr("interrupted", True)
+            raise Interrupted()
+        bad = [str(o) for (o, _), rc in zip(todo, rcs) if rc != 0]
+        if bad:
+            raise RuntimeError(f"{len(bad)} runs failed, e.g. {bad[0]}/log.txt")
+        diffs = {(ns, rep): run_diff(rdir / f"net{ns:02d}_rep{rep}", rows) for ns in nets for rep in range(spec.reps)}
+        per_net = {f"net{ns:02d}": float(np.mean([diffs[(ns, r)] for r in range(spec.reps)])) for ns in nets}
+        value = float(np.mean(list(diffs.values())))
+        se = float(np.std(list(per_net.values()), ddof=1) / math.sqrt(len(nets))) if len(nets) > 1 else float("nan")
+        trial.set_user_attr("per_net_mean_diff", per_net)
+        trial.set_user_attr("se_over_nets", se)
+        wall = time.time() - t0
+        trial.set_user_attr("wall_s", wall)
+        if todo:
+            walls.append(wall)
+        left = max(0, n_trials - n_complete() - 1)
+        eta = f", ETA of this study ~{np.mean(walls) * left / 3600:.1f} h" if walls else ""
+        print(f"[{spec.name}] trial {trial.number} -> {value:+.3f} (SE over nets {se:.3f}) in {wall / 60:.1f} min{eta}",
+              flush=True)
+        return value
+
+    def after_trial(study, ft):
+        if ft.state == TrialState.FAIL and not ft.user_attrs.get("interrupted"):
+            fails[0] += 1
+            if fails[0] >= 3:
+                print(f"[{spec.name}] 3 failed trials: stopping (see the runs' log.txt)", flush=True)
+                ctl.broken = True
+                study.stop()
+                return
+        elif ft.state == TrialState.COMPLETE:
+            fails[0] = 0
+        try:
+            study.trials_dataframe().to_csv(sdir / "trials.csv", index=False)
+            b = study.best_trial
+            (sdir / "best.json").write_text(json.dumps(
+                {"study": spec.name, "value": b.value, "params": b.params, "trial": b.number,
+                 "runs_dir": b.user_attrs.get("runs_dir"), "cli": to_cli(b.params),
+                 "fixed_args": spec.fixed_args(), "n_nets": len(nets), "reps": spec.reps,
+                 "per_net_mean_diff": b.user_attrs.get("per_net_mean_diff")}, indent=1))
+        except ValueError:
+            pass
+        if n_complete() >= n_trials:
+            study.stop()
+        if ctl.soft_stop():
+            print("STOP file found: stopping after this trial", flush=True)
+            study.stop()
+
+    print(f"\n=== study {spec.name}: {n_trials} trials x {len(nets)} networks x {spec.reps} reps "
+          f"= {len(nets) * spec.reps} runs per trial, {a.parallel} x {a.threads} threads", flush=True)
+    study.optimize(objective, callbacks=[after_trial], catch=(RuntimeError,))
+    return study
+
+
+# ----------------------------------------------------------------------------- estimate
+def est_run_episodes(spec: Spec, n_conn: float) -> float:
+    c, t = spec.cfg, spec.task
+    lam = 4 + math.floor(3 * math.log(n_conn))
+    obj = c["obj_eps"]
+    if spec.method in ("m1", "m2"):
+        b = c["budget"][t]
+        gens = b / ((lam + 1) * 10)
+        val = 2 * c["val_eps"][t] * gens / c["val_every"]
+        extra = 0
+        if spec.method == "m2":
+            extra = (2 ** TARGETS[spec.target]["bits"] - 1) * c["val_eps"][t]   # best uniform level
+        return b + val + extra + (3 if spec.method == "m1" else 4) * obj
+    if spec.method == "m3":
+        return 5 * obj + 2 * (20 + c["m3_val_eps"]) + 2000    # + behaviour replays (~ 2k episode-equivalents)
+    # m4 (k = 2): mean over the search space of candidates x screening episodes
+    nU = 6 if spec.variant == "wann" else (2 ** TARGETS[spec.target]["bits"] - 1)
+    us = [nU] if spec.variant == "wann" else [nU, nU + 1]
+    cands = np.mean([u + s * (u * u - u) for u in us for s in (1, 3, 5)])
+    return cands * np.mean(M4_SCREEN[t]) + (6 + 3) * c["m4_confirm"] + 3 * obj
+
+
+def estimate(specs, a, reg):
+    print(f"Estimated machine time with {a.parallel} x {a.threads} = {a.parallel * a.threads} threads "
+          f"(rates: the lower of the pilot tuning rate and the configs/selection/ rate, user PC; mullo may differ)\n")
+    print(f"{'study':34s} {'trials':>6s} {'runs/trial':>10s} {'episodes/run':>12s} {'h/trial':>8s} {'hours':>7s}")
+    tot, by_task = 0.0, {}
+    for spec, nets, n_trials in specs:
+        sel = FT_ROOT / "configs" / "selection" / f"{spec.task}.json"
+        rate, n_conn = RATE[spec.task], 50.0
+        if sel.exists():
+            d = json.loads(sel.read_text())
+            rate = min(rate, d.get("episodes_per_s_per_thread", rate))   # conservative: tuning batches are smaller
+        csvp = FT_ROOT / "configs" / "selection" / f"{spec.task}.csv"
+        if csvp.exists():
+            import csv
+            rk = reg[spec.task].get("rank")
+            nc = [float(r["n_conn"]) for r in csv.DictReader(open(csvp)) if rk is None or int(r["rank"]) == rk]
+            n_conn = float(np.mean(nc)) if nc else n_conn
+        g = grid(spec.method, spec.variant)
+        nt = int(np.prod([len(v) for v in g.values()])) if g else (a.m4_trials if spec.method == "m4" else n_trials)
+        runs = len(nets) * spec.reps
+        eps = est_run_episodes(spec, n_conn)
+        h_trial = runs * eps / (rate * a.parallel * a.threads) / 3600
+        print(f"{spec.name:34s} {nt:6d} {runs:10d} {eps:12,.0f} {h_trial:8.2f} {h_trial * nt:7.1f}")
+        tot += h_trial * nt
+        by_task[spec.task] = by_task.get(spec.task, 0) + h_trial * nt
+    print(f"\nTotal ≈ {tot:.0f} h ({tot / 24:.1f} days) on {a.parallel * a.threads} threads; per task: "
+          + ", ".join(f"{k} {v:.0f} h" for k, v in by_task.items()))
+
+
+# ----------------------------------------------------------------------------- main
+def parse_trials(s: str | None) -> dict:
+    if not s:
+        return {}
+    if "=" not in s:
+        return {"*": int(s)}
+    return {k: int(v) for k, v in (kv.split("=") for kv in s.split(","))}
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--studies", default="all", help="comma list of m1:cmaes, m1:slres, m4:wann, m2:cmawm, m3:cmaes, m4:hw; or all")
+    ap.add_argument("--tasks", default="disc_mc,acrobot,car")
+    ap.add_argument("--targets", default="odin,spinnaker2")
+    ap.add_argument("--trials", default=None, help=f"trials per continuous study (default {DEFAULT_TRIALS}); or per task car=20,disc_mc=30")
+    ap.add_argument("--m4-trials", type=int, default=DEFAULT_TRIALS_M4)
+    ap.add_argument("--reps", type=int, default=10, help="repetitions per network in every trial")
+    ap.add_argument("--net-seeds", default="all", help="'all' (registry seeds of the selected rank) or e.g. 0,1,2")
+    ap.add_argument("--parallel", type=int, default=8, help="P: runs at the same time")
+    ap.add_argument("--threads", type=int, default=8, help="T: OpenMP threads per run")
+    ap.add_argument("--results", default="results_optuna")
+    ap.add_argument("--estimate", action="store_true", help="print the expected duration of every study and exit")
+    ap.add_argument("--best", action="store_true", help="print the best parameters of every study and exit")
+    ap.add_argument("--smoke", action="store_true", help="tiny budgets, 2 trials, 2 reps, results_optuna_smoke/")
+    a = ap.parse_args()
+
+    cfg = SMOKE if a.smoke else TRIAL
+    if a.smoke:
+        a.results = "results_optuna_smoke" if a.results == "results_optuna" else a.results
+        a.reps = min(a.reps, 2)
+        a.m4_trials = 2
+    root = FT_ROOT / a.results
+    reg = load_network_registry()
+    trials_map = parse_trials(a.trials)
+    names = (STAGE_A + STAGE_B) if a.studies == "all" else a.studies.split(",")
+
+    specs = []
+    for task in a.tasks.split(","):
+        if a.net_seeds == "all":
+            if "seeds" not in reg[task]:
+                sys.exit(f"configs/networks.json has no 'seeds' for {task}: run python/tools/select_networks.py --write")
+            nets = [int(s) for s in reg[task]["seeds"]]
+        else:
+            nets = [int(s) for s in a.net_seeds.split(",")]
+        if a.smoke:
+            nets = nets[:2]
+        n_trials = 2 if a.smoke else trials_map.get(task, trials_map.get("*", DEFAULT_TRIALS))
+        for nm in (STAGE_A + STAGE_B):           # fixed order: M1 before the M3 that quantizes it
+            if nm not in names:
+                continue
+            method, variant = nm.split(":")
+            stage_b = nm in STAGE_B
+            for target in (a.targets.split(",") if stage_b else [None]):
+                specs.append((Spec(method, variant, task, target, cfg, a.reps, a.threads), nets, n_trials))
+
+    if a.estimate:
+        estimate(specs, a, reg)
+        return
+    if a.best:
+        for spec, _, _ in specs:
+            b = root / spec.name / "best.json"
+            if b.exists():
+                d = json.loads(b.read_text())
+                print(f"{spec.name:34s} {d['value']:+9.3f}  {' '.join(d['cli'])}")
+            else:
+                print(f"{spec.name:34s} (no completed trial)")
+        return
+
+    try:
+        import optuna
+    except ImportError:
+        sys.exit("optuna is not installed: python3 -m pip install --user optuna")
+    optuna.logging.set_verbosity(optuna.logging.WARNING)
+
+    root.mkdir(parents=True, exist_ok=True)
+    pidf = root / "driver.pid"
+    if pidf.exists():
+        try:
+            old = int(pidf.read_text())
+            os.kill(old, 0)
+            sys.exit(f"another driver (pid {old}) is running on {root}; stop it first")
+        except (ProcessLookupError, ValueError):
+            pass
+    pidf.write_text(str(os.getpid()))
+    for f in ("STOP", "STOP_NOW"):
+        (root / f).unlink(missing_ok=True)
+
+    ctl = Control(root)
+    for sig in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
+        if sig == signal.SIGHUP and signal.getsignal(sig) == signal.SIG_IGN:
+            continue                     # started with nohup: a logout must NOT stop the campaign
+        signal.signal(sig, lambda s, _f: ctl.request_stop_now(signal.Signals(s).name))
+    threading.Thread(target=ctl.watch, daemon=True).start()
+
+    print(f"{len(specs)} studies; {a.parallel} runs in parallel x {a.threads} threads = "
+          f"{a.parallel * a.threads} hardware threads. Stop now: kill {os.getpid()}  |  after this trial: "
+          f"touch {root / 'STOP'}", flush=True)
+    try:
+        for spec, nets, n_trials in specs:
+            if ctl.soft_stop() or ctl.stop_now.is_set():
+                break
+            try:
+                run_study(spec, nets, n_trials, a, ctl, root)
+            except Interrupted:
+                break
+            if ctl.broken:
+                break
+    finally:
+        stopped = ctl.stop_now.is_set() or ctl.soft_stop()
+        ctl.stop_now.set()
+        ctl.kill_all()
+        pidf.unlink(missing_ok=True)
+    if ctl.broken:
+        sys.exit("stopped: a study had 3 failed trials")
+    print("stopped; run the same command to resume" if stopped else "done", flush=True)
+
+
+if __name__ == "__main__":
+    main()

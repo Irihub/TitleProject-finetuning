@@ -1,0 +1,20 @@
+[M4] task=car grid=wann U=[0.5, 1.0, 2.0, 3.0, 5.0, 8.0] k=2 grouping=source samples=3 candidates=96 group sizes=[[13, 22], [19, 16], [13, 22]] threads=16
+screening: 96 x 3 episodes in 1.6s; best diag=1441.18  best non-diag=1489.71
+  confirm  diag  u=[3.0, 3.0]  screen=  1441.18  confirm=  1275.22
+  confirm  diag  u=[1.0, 1.0]  screen=  1389.00  confirm=  1465.11
+  confirm  g0    u=[8.0, 3.0]  screen=  1489.71  confirm=  1145.73
+  confirm  g0    u=[0.5, 8.0]  screen=  1476.73  confirm=  1398.40
+  confirm  g2    u=[5.0, 3.0]  screen=  1471.12  confirm=  1201.02
+  confirm  g0    u=[1.0, 3.0]  screen=  1470.87  confirm=  1408.54
+  confirm  g0    u=[1.0, 2.0]  screen=  1461.53  confirm=  1501.00
+  confirm  M0       u=[1.0]  confirm=  1465.11
+
+M4 selected: grouping 0 u=[1.0, 2.0]
+held-out (20 episodes, original reward):
+  M0        mean=  1355.63  sd=  320.38
+  M4        mean=  1275.56  sd=  459.43
+  best_diag mean=  1355.63  sd=  320.38
+  M4_vs_M0         diff=  -80.06  95% CI [-238.04, +34.12]
+  M4_vs_best_diag  diff=  -80.06  95% CI [-238.04, +34.12]
+  best_diag_vs_M0  diff=   +0.00  95% CI [+0.00, +0.00]
+episodes: screen 288, confirm 40, hold 60; 2.4s total; results in /mnt/c/Users/User/Desktop/Trabajo_Titulo_Source-wann-cpp/finetuning/results_smoke/m4/car/wann_k2_source_rep0

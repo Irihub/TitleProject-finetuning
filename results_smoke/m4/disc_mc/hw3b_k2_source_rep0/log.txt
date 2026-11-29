@@ -1,0 +1,20 @@
+[M4] task=disc_mc grid=hw U=[2.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.0] k=2 grouping=source samples=3 candidates=133 group sizes=[[31, 48], [42, 37], [38, 41]] threads=16
+screening: 133 x 3 episodes in 0.2s; best diag=-103.00  best non-diag=-104.00
+  confirm  diag  u=[8.0, 8.0]  screen=  -103.00  confirm=  -103.20
+  confirm  diag  u=[6.0, 6.0]  screen=  -115.33  confirm=  -115.60
+  confirm  g2    u=[6.0, 8.0]  screen=  -104.00  confirm=  -108.80
+  confirm  g0    u=[2.0, 6.0]  screen=  -115.33  confirm=  -115.60
+  confirm  g0    u=[2.0, 8.0]  screen=  -115.33  confirm=  -115.60
+  confirm  g0    u=[2.0, 10.0]  screen=  -115.33  confirm=  -115.60
+  confirm  g0    u=[4.0, 6.0]  screen=  -115.33  confirm=  -115.60
+  confirm  M0       u=[8.0]  confirm=  -103.20
+
+M4 selected: diagonal (no grouping gain) u=[8.0, 8.0] levels=[4, 4]
+held-out (20 episodes, original reward):
+  M0        mean=   -98.75  sd=    7.85
+  M4        mean=   -98.75  sd=    7.85
+  best_diag mean=   -98.75  sd=    7.85
+  M4_vs_M0         diff=   +0.00  95% CI [+0.00, +0.00]
+  M4_vs_best_diag  diff=   +0.00  95% CI [+0.00, +0.00]
+  best_diag_vs_M0  diff=   +0.00  95% CI [+0.00, +0.00]
+episodes: screen 399, confirm 40, hold 60; 0.3s total; results in /mnt/c/Users/User/Desktop/Trabajo_Titulo_Source-wann-cpp/finetuning/results_smoke/m4/disc_mc/hw3b_k2_source_rep0

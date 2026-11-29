@@ -1,0 +1,17 @@
+[M2] task=car engine=cmawm n_conn=35 w0=1.0 bits=3 delta=0.25 (level 4 = w0) start level=4 threads=16
+uniform levels on validation: 1:193.5  2:1215.5  3:1236.0  4:1349.9  5:1092.8  6:1123.0  7:1348.5  -> best uniform level 4
+gen    0  center=  1105.90  pop mean=  1182.90 best=  1351.24  sigma=0.942  changed=9 zero=0   0.98s
+gen    1  center=  1338.49  pop mean=  1253.84 best=  1369.44  sigma=0.892  changed=16 zero=0   1.29s  val center=1288.12 m0=1349.85
+gen    2  center=  1133.58  pop mean=  1156.30 best=  1228.09  sigma=0.857  changed=15 zero=0   1.09s
+gen    3  center=  1368.58  pop mean=  1321.87 best=  1422.47  sigma=0.832  changed=20 zero=0   1.26s  val center=1288.12 m0=1349.85
+
+=== held-out (20 episodes, original reward) ===
+  M0           mean=  1355.63  sd=  320.38
+  best_uniform mean=  1355.63  sd=  320.38
+  M2_final     mean=  1417.54  sd=  111.16
+  M2_bestval   mean=  1417.54  sd=  111.16
+  M2_final_vs_M0              diff=  +61.92  95% CI [+0.95, +171.69]
+  M2_bestval_vs_M0            diff=  +61.92  95% CI [+0.95, +171.69]
+  M2_bestval_vs_best_uniform  diff=  +61.92  95% CI [+0.95, +171.69]
+
+throughput: 135.0 episodes/s on 16 threads; 600 tuning episodes in 5.0s; results in /mnt/c/Users/User/Desktop/Trabajo_Titulo_Source-wann-cpp/finetuning/results_smoke/m2/car/cmawm_3b_rep0

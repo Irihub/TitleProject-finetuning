@@ -1,0 +1,344 @@
+[M1] task=car net=log/full_p3_car_ttfs_first_spike_discrete/rank00_seed06_best.out n_conn=35 w0=1.0 w_max=16.0 engine=cmaes lambda=14 K=10 threads=16
+gen    0  center=  1105.90  pop mean=  1213.73 best=  1316.21  sigma=0.329    0.91s
+gen    1  center=  1307.12  pop mean=  1226.10 best=  1371.36  sigma=0.314    1.08s
+gen    2  center=  1144.93  pop mean=  1072.73 best=  1213.97  sigma=0.302    0.90s
+gen    3  center=  1370.70  pop mean=  1291.86 best=  1378.48  sigma=0.295    1.01s
+gen    4  center=  1360.36  pop mean=  1308.14 best=  1387.26  sigma=0.288    1.07s
+gen    5  center=  1121.77  pop mean=  1088.22 best=  1158.48  sigma=0.279    0.86s
+gen    6  center=  1211.30  pop mean=  1108.38 best=  1304.19  sigma=0.272    0.87s
+gen    7  center=  1255.14  pop mean=  1242.33 best=  1292.93  sigma=0.271    0.89s
+gen    8  center=  1121.12  pop mean=   974.41 best=  1118.61  sigma=0.269    0.69s
+gen    9  center=  1094.70  pop mean=  1080.64 best=  1161.48  sigma=0.266    3.23s  val center=1221.54 m0=1236.75
+gen   10  center=  1237.32  pop mean=  1265.11 best=  1421.53  sigma=0.268    0.94s
+gen   11  center=  1333.02  pop mean=  1237.45 best=  1337.75  sigma=0.272    0.94s
+gen   12  center=  1207.79  pop mean=  1163.32 best=  1217.60  sigma=0.278    0.79s
+gen   13  center=  1275.55  pop mean=  1209.59 best=  1286.61  sigma=0.292    1.03s
+gen   14  center=  1225.51  pop mean=  1253.46 best=  1306.23  sigma=0.297    0.90s
+gen   15  center=  1427.69  pop mean=  1314.61 best=  1427.69  sigma=0.300    1.03s
+gen   16  center=  1187.97  pop mean=  1288.89 best=  1416.31  sigma=0.301    1.03s
+gen   17  center=  1088.00  pop mean=  1093.17 best=  1199.85  sigma=0.302    0.90s
+gen   18  center=   931.30  pop mean=   891.45 best=   943.10  sigma=0.301    0.78s
+gen   19  center=  1094.34  pop mean=  1081.98 best=  1143.59  sigma=0.301    3.55s  val center=1220.52 m0=1236.75
+gen   20  center=   859.31  pop mean=   926.35 best=  1007.74  sigma=0.302    0.75s
+gen   21  center=  1017.88  pop mean=  1034.38 best=  1126.72  sigma=0.302    0.75s
+gen   22  center=  1048.21  pop mean=  1046.61 best=  1123.20  sigma=0.301    0.75s
+gen   23  center=  1191.86  pop mean=  1214.04 best=  1252.07  sigma=0.302    0.87s
+gen   24  center=  1405.09  pop mean=  1229.78 best=  1407.07  sigma=0.295    0.97s
+gen   25  center=  1289.93  pop mean=  1252.94 best=  1292.29  sigma=0.293    1.06s
+gen   26  center=  1134.40  pop mean=  1051.10 best=  1137.64  sigma=0.293    0.88s
+gen   27  center=  1098.96  pop mean=  1081.98 best=  1159.31  sigma=0.291    1.07s
+gen   28  center=  1133.49  pop mean=  1197.30 best=  1268.75  sigma=0.291    0.98s
+gen   29  center=  1198.84  pop mean=  1143.42 best=  1336.27  sigma=0.296    3.03s  val center=1160.50 m0=1236.75
+gen   30  center=   997.86  pop mean=  1096.86 best=  1361.24  sigma=0.296    0.82s
+gen   31  center=   987.82  pop mean=  1013.79 best=  1098.91  sigma=0.299    0.78s
+gen   32  center=  1223.60  pop mean=  1254.64 best=  1313.99  sigma=0.300    0.96s
+gen   33  center=  1430.53  pop mean=  1315.20 best=  1411.54  sigma=0.305    1.01s
+gen   34  center=  1145.59  pop mean=  1168.07 best=  1289.53  sigma=0.309    0.86s
+gen   35  center=  1263.65  pop mean=  1187.03 best=  1242.34  sigma=0.311    0.92s
+gen   36  center=  1010.91  pop mean=  1004.08 best=  1097.05  sigma=0.312    0.75s
+gen   37  center=  1033.29  pop mean=  1230.42 best=  1374.43  sigma=0.315    0.90s
+gen   38  center=  1360.05  pop mean=  1320.70 best=  1414.61  sigma=0.318    0.92s
+gen   39  center=  1368.03  pop mean=  1332.73 best=  1461.97  sigma=0.321    3.38s  val center=1237.43 m0=1236.75
+gen   40  center=  1216.79  pop mean=  1210.48 best=  1281.76  sigma=0.322    0.97s
+gen   41  center=  1392.23  pop mean=  1381.42 best=  1467.16  sigma=0.326    1.05s
+gen   42  center=  1364.24  pop mean=  1247.41 best=  1447.17  sigma=0.330    0.89s
+gen   43  center=   942.17  pop mean=   972.17 best=  1128.14  sigma=0.337    0.68s
+gen   44  center=  1172.55  pop mean=  1098.33 best=  1265.90  sigma=0.339    0.76s
+gen   45  center=  1232.01  pop mean=  1175.22 best=  1266.01  sigma=0.343    0.83s
+gen   46  center=  1343.52  pop mean=  1301.61 best=  1441.46  sigma=0.351    0.89s
+gen   47  center=  1330.77  pop mean=  1231.79 best=  1396.09  sigma=0.360    0.94s
+gen   48  center=  1253.39  pop mean=  1202.41 best=  1312.25  sigma=0.371    0.87s
+gen   49  center=  1131.40  pop mean=  1152.74 best=  1227.74  sigma=0.379    3.41s  val center=1239.71 m0=1236.75
+gen   50  center=   795.42  pop mean=   849.98 best=   969.81  sigma=0.384    0.66s
+gen   51  center=   953.71  pop mean=   964.39 best=  1043.13  sigma=0.394    0.82s
+gen   52  center=   939.66  pop mean=   942.89 best=   996.35  sigma=0.405    0.70s
+gen   53  center=  1352.76  pop mean=  1315.01 best=  1398.03  sigma=0.414    0.94s
+gen   54  center=  1173.38  pop mean=  1190.48 best=  1323.03  sigma=0.421    0.94s
+gen   55  center=  1146.17  pop mean=  1164.30 best=  1299.38  sigma=0.426    0.95s
+gen   56  center=  1235.42  pop mean=  1244.00 best=  1349.12  sigma=0.422    1.11s
+gen   57  center=  1167.17  pop mean=  1011.07 best=  1170.35  sigma=0.413    0.81s
+gen   58  center=  1464.37  pop mean=  1342.57 best=  1432.90  sigma=0.400    1.08s
+gen   59  center=  1205.07  pop mean=  1207.25 best=  1330.82  sigma=0.399    3.52s  val center=1252.42 m0=1236.75
+gen   60  center=  1280.68  pop mean=  1319.23 best=  1424.10  sigma=0.399    1.08s
+gen   61  center=  1300.29  pop mean=  1118.88 best=  1279.75  sigma=0.402    0.94s
+gen   62  center=  1045.47  pop mean=  1159.69 best=  1307.46  sigma=0.399    1.05s
+gen   63  center=  1366.76  pop mean=  1259.66 best=  1419.55  sigma=0.390    1.11s
+gen   64  center=  1265.10  pop mean=  1230.54 best=  1317.51  sigma=0.387    0.94s
+gen   65  center=  1123.66  pop mean=  1120.51 best=  1174.17  sigma=0.378    0.81s
+gen   66  center=  1266.70  pop mean=  1089.87 best=  1261.59  sigma=0.370    0.80s
+gen   67  center=  1451.62  pop mean=  1290.10 best=  1424.74  sigma=0.361    0.90s
+gen   68  center=  1161.50  pop mean=  1198.68 best=  1288.61  sigma=0.357    0.93s
+gen   69  center=  1244.97  pop mean=  1157.26 best=  1247.26  sigma=0.356    3.45s  val center=1251.25 m0=1236.75
+gen   70  center=  1164.63  pop mean=  1203.48 best=  1290.97  sigma=0.351    0.99s
+gen   71  center=  1158.64  pop mean=  1342.25 best=  1419.75  sigma=0.353    0.99s
+gen   72  center=  1288.45  pop mean=  1344.84 best=  1447.79  sigma=0.351    0.99s
+gen   73  center=  1314.75  pop mean=  1235.82 best=  1329.15  sigma=0.344    1.01s
+gen   74  center=  1349.89  pop mean=  1395.47 best=  1474.53  sigma=0.335    1.07s
+gen   75  center=  1191.98  pop mean=  1209.44 best=  1307.57  sigma=0.331    0.95s
+gen   76  center=  1305.44  pop mean=  1235.11 best=  1302.13  sigma=0.325    1.04s
+gen   77  center=  1149.90  pop mean=  1178.61 best=  1306.78  sigma=0.325    0.96s
+gen   78  center=  1238.22  pop mean=  1205.88 best=  1289.14  sigma=0.327    0.99s
+gen   79  center=  1266.61  pop mean=  1198.63 best=  1271.21  sigma=0.329    3.34s  val center=1259.39 m0=1236.75
+gen   80  center=  1421.15  pop mean=  1301.40 best=  1421.15  sigma=0.325    1.02s
+gen   81  center=  1119.48  pop mean=  1092.67 best=  1161.29  sigma=0.323    0.86s
+gen   82  center=  1000.09  pop mean=   984.54 best=  1049.49  sigma=0.320    0.71s
+gen   83  center=  1196.22  pop mean=  1191.17 best=  1223.33  sigma=0.312    0.86s
+gen   84  center=  1046.73  pop mean=   989.88 best=  1052.44  sigma=0.301    0.79s
+gen   85  center=  1271.96  pop mean=  1219.33 best=  1302.40  sigma=0.293    0.90s
+gen   86  center=  1433.05  pop mean=  1380.99 best=  1467.39  sigma=0.285    1.12s
+gen   87  center=  1081.29  pop mean=  1027.82 best=  1182.57  sigma=0.279    0.84s
+gen   88  center=  1064.40  pop mean=  1094.63 best=  1147.24  sigma=0.272    0.82s
+gen   89  center=   907.85  pop mean=   893.81 best=  1104.24  sigma=0.270    3.17s  val center=1224.43 m0=1236.75
+gen   90  center=  1344.85  pop mean=  1378.39 best=  1459.25  sigma=0.267    1.09s
+gen   91  center=  1285.81  pop mean=  1341.55 best=  1438.91  sigma=0.264    1.06s
+gen   92  center=  1310.43  pop mean=  1244.91 best=  1309.80  sigma=0.262    1.00s
+gen   93  center=  1023.70  pop mean=   982.55 best=  1053.19  sigma=0.259    0.77s
+gen   94  center=  1108.69  pop mean=  1139.33 best=  1200.06  sigma=0.257    0.83s
+gen   95  center=  1392.39  pop mean=  1353.04 best=  1491.70  sigma=0.259    1.00s
+gen   96  center=   833.98  pop mean=   987.21 best=  1115.76  sigma=0.259    0.73s
+gen   97  center=   968.78  pop mean=   983.53 best=  1096.96  sigma=0.263    0.79s
+gen   98  center=  1296.15  pop mean=  1248.71 best=  1360.35  sigma=0.264    0.97s
+gen   99  center=  1335.66  pop mean=  1387.22 best=  1462.14  sigma=0.263    3.50s  val center=1236.10 m0=1236.75
+gen  100  center=  1148.44  pop mean=  1076.54 best=  1164.13  sigma=0.259    0.74s
+gen  101  center=  1165.37  pop mean=  1049.39 best=  1165.37  sigma=0.257    0.73s
+gen  102  center=  1368.83  pop mean=  1323.04 best=  1390.23  sigma=0.254    0.93s
+gen  103  center=  1407.85  pop mean=  1283.12 best=  1400.37  sigma=0.249    0.92s
+gen  104  center=   841.88  pop mean=   959.20 best=  1072.28  sigma=0.242    0.74s
+gen  105  center=  1285.55  pop mean=  1254.05 best=  1306.95  sigma=0.235    0.94s
+gen  106  center=  1372.54  pop mean=  1290.71 best=  1460.38  sigma=0.229    0.93s
+gen  107  center=  1318.87  pop mean=  1267.34 best=  1335.05  sigma=0.224    0.90s
+gen  108  center=  1045.11  pop mean=  1033.76 best=  1073.09  sigma=0.223    0.77s
+gen  109  center=  1297.63  pop mean=  1217.56 best=  1297.63  sigma=0.220    3.25s  val center=1252.42 m0=1236.75
+gen  110  center=  1407.48  pop mean=  1393.90 best=  1461.07  sigma=0.214    1.08s
+gen  111  center=   795.91  pop mean=   833.85 best=   893.95  sigma=0.212    0.67s
+gen  112  center=  1483.80  pop mean=  1375.36 best=  1500.66  sigma=0.211    1.02s
+gen  113  center=  1451.18  pop mean=  1390.56 best=  1504.94  sigma=0.209    0.97s
+gen  114  center=  1174.49  pop mean=  1227.91 best=  1354.56  sigma=0.206    0.99s
+gen  115  center=  1246.07  pop mean=  1153.87 best=  1259.78  sigma=0.208    0.87s
+gen  116  center=  1058.69  pop mean=  1052.61 best=  1130.73  sigma=0.211    0.81s
+gen  117  center=  1192.36  pop mean=  1187.62 best=  1260.05  sigma=0.213    0.99s
+gen  118  center=  1100.46  pop mean=  1033.36 best=  1121.80  sigma=0.211    0.79s
+gen  119  center=  1439.93  pop mean=  1434.93 best=  1497.54  sigma=0.208    3.41s  val center=1221.64 m0=1236.75
+gen  120  center=  1305.92  pop mean=  1220.99 best=  1318.40  sigma=0.203    0.95s
+gen  121  center=  1420.14  pop mean=  1294.30 best=  1420.14  sigma=0.199    1.02s
+gen  122  center=  1310.96  pop mean=  1277.62 best=  1317.96  sigma=0.193    1.01s
+gen  123  center=  1218.58  pop mean=  1195.61 best=  1254.82  sigma=0.188    0.99s
+gen  124  center=   981.89  pop mean=   939.86 best=   996.69  sigma=0.183    0.72s
+gen  125  center=   854.21  pop mean=  1013.94 best=  1101.18  sigma=0.177    0.76s
+gen  126  center=  1115.89  pop mean=  1269.86 best=  1355.26  sigma=0.171    1.16s
+gen  127  center=  1140.52  pop mean=  1077.31 best=  1150.50  sigma=0.168    0.91s
+gen  128  center=  1385.48  pop mean=  1333.41 best=  1400.10  sigma=0.164    1.32s
+gen  129  center=  1266.81  pop mean=  1263.14 best=  1310.19  sigma=0.162    3.63s  val center=1268.46 m0=1236.75
+gen  130  center=  1392.27  pop mean=  1380.59 best=  1462.83  sigma=0.158    1.06s
+gen  131  center=  1263.13  pop mean=  1189.06 best=  1269.88  sigma=0.156    0.93s
+gen  132  center=  1244.63  pop mean=  1306.15 best=  1355.64  sigma=0.153    0.99s
+gen  133  center=  1380.21  pop mean=  1423.71 best=  1476.56  sigma=0.150    1.11s
+gen  134  center=  1276.29  pop mean=  1307.10 best=  1355.49  sigma=0.148    0.99s
+gen  135  center=  1514.78  pop mean=  1366.35 best=  1484.00  sigma=0.149    1.03s
+gen  136  center=  1312.34  pop mean=  1264.54 best=  1365.78  sigma=0.151    0.95s
+gen  137  center=   996.22  pop mean=  1109.21 best=  1414.02  sigma=0.153    0.82s
+gen  138  center=   905.87  pop mean=   849.69 best=   928.92  sigma=0.154    0.61s
+gen  139  center=  1165.73  pop mean=  1164.73 best=  1320.14  sigma=0.154    3.39s  val center=1246.36 m0=1236.75
+gen  140  center=  1192.69  pop mean=  1170.34 best=  1316.19  sigma=0.158    0.90s
+gen  141  center=  1108.22  pop mean=  1108.16 best=  1186.67  sigma=0.161    0.86s
+gen  142  center=  1139.08  pop mean=  1054.70 best=  1181.03  sigma=0.163    0.80s
+gen  143  center=  1371.27  pop mean=  1385.46 best=  1482.89  sigma=0.165    1.04s
+gen  144  center=  1207.84  pop mean=  1117.36 best=  1281.69  sigma=0.169    0.87s
+gen  145  center=  1183.93  pop mean=  1163.47 best=  1290.23  sigma=0.172    0.85s
+gen  146  center=  1246.11  pop mean=  1134.60 best=  1263.19  sigma=0.173    0.83s
+gen  147  center=  1301.59  pop mean=  1337.40 best=  1457.42  sigma=0.170    0.97s
+gen  148  center=  1267.44  pop mean=  1296.90 best=  1433.34  sigma=0.170    1.01s
+gen  149  center=  1284.62  pop mean=  1220.65 best=  1284.62  sigma=0.169    3.49s  val center=1257.01 m0=1236.75
+gen  150  center=   968.21  pop mean=   905.02 best=   999.41  sigma=0.170    0.69s
+gen  151  center=  1183.99  pop mean=  1267.25 best=  1326.33  sigma=0.171    0.94s
+gen  152  center=   975.36  pop mean=   953.23 best=  1043.32  sigma=0.172    0.68s
+gen  153  center=  1166.06  pop mean=  1172.65 best=  1336.60  sigma=0.172    0.78s
+gen  154  center=  1270.07  pop mean=  1159.53 best=  1311.66  sigma=0.175    0.83s
+gen  155  center=  1208.61  pop mean=  1229.35 best=  1337.58  sigma=0.178    0.91s
+gen  156  center=  1385.96  pop mean=  1338.19 best=  1358.24  sigma=0.178    0.95s
+gen  157  center=  1308.08  pop mean=  1176.94 best=  1269.05  sigma=0.182    0.89s
+gen  158  center=  1206.56  pop mean=  1239.98 best=  1306.57  sigma=0.184    0.91s
+gen  159  center=  1152.22  pop mean=  1106.57 best=  1158.38  sigma=0.183    3.20s  val center=1266.11 m0=1236.75
+gen  160  center=  1398.98  pop mean=  1335.87 best=  1409.92  sigma=0.180    0.93s
+gen  161  center=  1326.07  pop mean=  1282.49 best=  1338.42  sigma=0.178    1.15s
+gen  162  center=  1130.99  pop mean=  1088.96 best=  1159.66  sigma=0.182    0.92s
+gen  163  center=   998.70  pop mean=   979.50 best=  1007.33  sigma=0.187    0.87s
+gen  164  center=  1434.10  pop mean=  1281.36 best=  1447.00  sigma=0.192    0.95s
+gen  165  center=  1424.53  pop mean=  1442.48 best=  1499.28  sigma=0.196    1.01s
+gen  166  center=  1306.15  pop mean=  1335.68 best=  1443.19  sigma=0.200    0.99s
+gen  167  center=  1262.35  pop mean=  1225.98 best=  1302.72  sigma=0.203    0.92s
+gen  168  center=  1072.76  pop mean=  1020.63 best=  1175.39  sigma=0.206    0.76s
+gen  169  center=  1209.06  pop mean=  1147.60 best=  1272.26  sigma=0.206    3.50s  val center=1275.95 m0=1236.75
+gen  170  center=  1430.20  pop mean=  1349.06 best=  1429.67  sigma=0.204    1.03s
+gen  171  center=  1311.82  pop mean=  1304.25 best=  1430.70  sigma=0.203    0.93s
+gen  172  center=  1281.87  pop mean=  1205.92 best=  1273.21  sigma=0.201    0.89s
+gen  173  center=  1062.95  pop mean=  1045.45 best=  1101.53  sigma=0.205    0.78s
+gen  174  center=  1369.44  pop mean=  1336.36 best=  1416.49  sigma=0.205    1.02s
+gen  175  center=  1231.76  pop mean=  1285.50 best=  1419.55  sigma=0.202    1.06s
+gen  176  center=   871.27  pop mean=   886.63 best=   909.58  sigma=0.201    0.71s
+gen  177  center=  1156.96  pop mean=  1125.90 best=  1164.35  sigma=0.202    0.86s
+gen  178  center=  1414.94  pop mean=  1371.79 best=  1471.08  sigma=0.199    1.01s
+gen  179  center=  1297.78  pop mean=  1336.29 best=  1445.38  sigma=0.196    3.31s  val center=1257.44 m0=1236.75
+gen  180  center=  1274.32  pop mean=  1171.17 best=  1274.20  sigma=0.191    0.83s
+gen  181  center=  1209.57  pop mean=  1294.44 best=  1448.59  sigma=0.186    0.89s
+gen  182  center=  1210.77  pop mean=  1267.03 best=  1301.74  sigma=0.185    0.98s
+gen  183  center=   995.70  pop mean=  1082.45 best=  1170.36  sigma=0.187    0.83s
+gen  184  center=  1233.99  pop mean=  1193.17 best=  1277.96  sigma=0.190    0.92s
+gen  185  center=  1101.44  pop mean=  1210.26 best=  1356.32  sigma=0.195    0.96s
+gen  186  center=  1285.08  pop mean=  1265.88 best=  1312.57  sigma=0.196    0.93s
+gen  187  center=  1324.80  pop mean=  1397.11 best=  1485.67  sigma=0.202    1.08s
+gen  188  center=  1292.08  pop mean=  1215.88 best=  1301.99  sigma=0.202    0.90s
+gen  189  center=  1322.94  pop mean=  1416.02 best=  1477.77  sigma=0.201    3.41s  val center=1226.94 m0=1236.75
+gen  190  center=  1299.19  pop mean=  1250.69 best=  1299.19  sigma=0.201    0.96s
+gen  191  center=  1250.13  pop mean=  1246.09 best=  1304.09  sigma=0.198    0.93s
+gen  192  center=   760.69  pop mean=   952.50 best=  1016.86  sigma=0.197    0.71s
+gen  193  center=  1163.27  pop mean=  1071.47 best=  1158.22  sigma=0.196    0.86s
+gen  194  center=  1302.86  pop mean=  1193.64 best=  1364.83  sigma=0.197    0.87s
+gen  195  center=  1318.30  pop mean=  1219.53 best=  1318.30  sigma=0.198    0.83s
+gen  196  center=  1377.72  pop mean=  1426.96 best=  1492.04  sigma=0.197    0.95s
+gen  197  center=  1266.03  pop mean=  1271.42 best=  1397.37  sigma=0.195    0.90s
+gen  198  center=  1402.79  pop mean=  1258.68 best=  1405.40  sigma=0.193    0.91s
+gen  199  center=  1400.64  pop mean=  1287.61 best=  1398.76  sigma=0.194    3.32s  val center=1228.40 m0=1236.75
+gen  200  center=   973.35  pop mean=  1142.30 best=  1208.00  sigma=0.192    0.87s
+gen  201  center=  1343.89  pop mean=  1261.61 best=  1346.47  sigma=0.189    0.92s
+gen  202  center=  1021.12  pop mean=  1015.61 best=  1119.39  sigma=0.188    0.74s
+gen  203  center=  1240.09  pop mean=  1234.73 best=  1297.57  sigma=0.186    0.89s
+gen  204  center=  1445.86  pop mean=  1343.58 best=  1452.80  sigma=0.184    0.97s
+gen  205  center=   911.95  pop mean=   946.88 best=  1013.47  sigma=0.182    0.74s
+gen  206  center=  1369.23  pop mean=  1309.54 best=  1388.77  sigma=0.182    1.06s
+gen  207  center=  1363.96  pop mean=  1381.96 best=  1451.65  sigma=0.185    1.07s
+gen  208  center=  1087.61  pop mean=  1262.79 best=  1406.55  sigma=0.190    0.95s
+gen  209  center=   852.21  pop mean=   877.42 best=   992.93  sigma=0.191    3.03s  val center=1237.49 m0=1236.75
+gen  210  center=   943.53  pop mean=  1134.72 best=  1268.25  sigma=0.192    0.88s
+gen  211  center=  1336.20  pop mean=  1278.91 best=  1334.05  sigma=0.193    1.00s
+gen  212  center=  1208.58  pop mean=  1143.28 best=  1293.46  sigma=0.191    0.93s
+gen  213  center=  1367.71  pop mean=  1401.86 best=  1453.17  sigma=0.187    1.20s
+gen  214  center=  1453.71  pop mean=  1437.35 best=  1510.78  sigma=0.181    1.16s
+gen  215  center=  1271.63  pop mean=  1297.91 best=  1334.16  sigma=0.178    1.12s
+gen  216  center=  1115.01  pop mean=  1212.55 best=  1297.20  sigma=0.176    0.97s
+gen  217  center=  1285.32  pop mean=  1223.07 best=  1285.12  sigma=0.178    0.91s
+gen  218  center=  1336.61  pop mean=  1267.42 best=  1342.54  sigma=0.178    1.02s
+gen  219  center=  1132.18  pop mean=  1042.55 best=  1134.46  sigma=0.178    3.30s  val center=1300.82 m0=1236.75
+gen  220  center=  1317.13  pop mean=  1269.76 best=  1299.19  sigma=0.180    0.97s
+gen  221  center=  1307.43  pop mean=  1282.46 best=  1339.20  sigma=0.178    1.01s
+gen  222  center=  1230.02  pop mean=  1291.42 best=  1352.43  sigma=0.178    0.97s
+gen  223  center=  1334.72  pop mean=  1259.63 best=  1439.89  sigma=0.180    1.03s
+gen  224  center=  1184.84  pop mean=  1201.26 best=  1321.12  sigma=0.182    0.87s
+gen  225  center=  1443.83  pop mean=  1334.83 best=  1458.67  sigma=0.181    0.94s
+gen  226  center=  1462.99  pop mean=  1418.04 best=  1483.95  sigma=0.178    1.17s
+gen  227  center=  1105.25  pop mean=  1102.15 best=  1166.88  sigma=0.174    0.98s
+gen  228  center=  1214.36  pop mean=  1185.67 best=  1306.81  sigma=0.170    1.06s
+gen  229  center=  1334.90  pop mean=  1294.90 best=  1339.32  sigma=0.167    3.58s  val center=1267.46 m0=1236.75
+gen  230  center=  1282.44  pop mean=  1364.60 best=  1440.20  sigma=0.163    0.99s
+gen  231  center=  1280.03  pop mean=  1204.71 best=  1290.88  sigma=0.162    0.98s
+gen  232  center=   927.65  pop mean=   948.50 best=  1019.39  sigma=0.160    0.74s
+gen  233  center=  1229.82  pop mean=  1283.34 best=  1359.52  sigma=0.158    1.02s
+gen  234  center=  1376.87  pop mean=  1399.80 best=  1470.68  sigma=0.154    1.08s
+gen  235  center=  1157.73  pop mean=  1125.65 best=  1174.07  sigma=0.153    0.87s
+gen  236  center=  1130.20  pop mean=  1216.66 best=  1432.92  sigma=0.152    0.93s
+gen  237  center=  1290.69  pop mean=  1262.99 best=  1300.14  sigma=0.154    1.04s
+gen  238  center=  1377.35  pop mean=  1396.16 best=  1520.31  sigma=0.156    1.05s
+gen  239  center=  1379.75  pop mean=  1391.59 best=  1477.47  sigma=0.157    3.59s  val center=1224.04 m0=1236.75
+gen  240  center=  1454.58  pop mean=  1423.55 best=  1454.58  sigma=0.158    1.08s
+gen  241  center=  1368.59  pop mean=  1375.35 best=  1445.97  sigma=0.158    1.08s
+gen  242  center=  1270.21  pop mean=  1195.37 best=  1278.91  sigma=0.155    0.95s
+gen  243  center=   974.55  pop mean=  1024.51 best=  1195.55  sigma=0.153    0.79s
+gen  244  center=  1210.35  pop mean=  1210.33 best=  1265.04  sigma=0.149    0.88s
+gen  245  center=  1294.71  pop mean=  1271.47 best=  1324.45  sigma=0.148    0.91s
+gen  246  center=  1186.38  pop mean=  1225.91 best=  1307.76  sigma=0.146    0.97s
+gen  247  center=  1269.36  pop mean=  1282.38 best=  1355.74  sigma=0.147    1.00s
+gen  248  center=  1258.42  pop mean=  1298.86 best=  1333.96  sigma=0.146    1.00s
+gen  249  center=  1245.04  pop mean=  1291.79 best=  1355.03  sigma=0.146    3.46s  val center=1267.46 m0=1236.75
+gen  250  center=  1154.07  pop mean=  1121.90 best=  1246.50  sigma=0.146    0.77s
+gen  251  center=  1250.29  pop mean=  1271.80 best=  1332.86  sigma=0.144    0.85s
+gen  252  center=  1403.20  pop mean=  1295.25 best=  1374.81  sigma=0.143    0.92s
+gen  253  center=  1164.13  pop mean=  1191.06 best=  1307.67  sigma=0.141    1.00s
+gen  254  center=  1199.38  pop mean=  1233.72 best=  1339.43  sigma=0.137    1.02s
+gen  255  center=  1159.42  pop mean=  1173.41 best=  1280.58  sigma=0.136    0.95s
+gen  256  center=  1265.21  pop mean=  1239.40 best=  1274.79  sigma=0.134    1.00s
+gen  257  center=  1427.39  pop mean=  1335.94 best=  1430.38  sigma=0.132    1.00s
+gen  258  center=  1460.01  pop mean=  1419.54 best=  1496.84  sigma=0.129    1.03s
+gen  259  center=  1281.78  pop mean=  1228.99 best=  1285.77  sigma=0.127    3.36s  val center=1291.03 m0=1236.75
+gen  260  center=  1204.29  pop mean=  1208.83 best=  1316.97  sigma=0.126    0.88s
+gen  261  center=  1308.29  pop mean=  1267.68 best=  1305.52  sigma=0.124    1.05s
+gen  262  center=  1158.90  pop mean=  1113.42 best=  1167.64  sigma=0.121    0.85s
+gen  263  center=  1282.89  pop mean=  1188.05 best=  1286.67  sigma=0.120    0.90s
+gen  264  center=  1218.09  pop mean=  1247.97 best=  1291.95  sigma=0.119    0.96s
+gen  265  center=   924.93  pop mean=  1075.92 best=  1151.95  sigma=0.120    0.80s
+gen  266  center=   845.10  pop mean=   812.37 best=   857.68  sigma=0.120    0.61s
+gen  267  center=  1182.33  pop mean=  1133.89 best=  1185.84  sigma=0.118    0.84s
+gen  268  center=  1125.27  pop mean=  1204.66 best=  1296.62  sigma=0.117    0.82s
+gen  269  center=  1372.40  pop mean=  1415.22 best=  1462.65  sigma=0.116    3.72s  val center=1285.21 m0=1236.75
+gen  270  center=  1286.91  pop mean=  1262.30 best=  1376.79  sigma=0.112    1.03s
+gen  271  center=  1313.98  pop mean=  1265.41 best=  1332.63  sigma=0.111    1.19s
+gen  272  center=  1037.92  pop mean=  1124.53 best=  1155.53  sigma=0.113    1.02s
+gen  273  center=   994.55  pop mean=   964.67 best=  1002.49  sigma=0.115    0.89s
+gen  274  center=  1144.26  pop mean=  1116.80 best=  1157.80  sigma=0.117    0.96s
+gen  275  center=  1442.07  pop mean=  1420.48 best=  1450.57  sigma=0.118    1.22s
+gen  276  center=  1296.35  pop mean=  1218.99 best=  1323.48  sigma=0.118    0.97s
+gen  277  center=  1219.71  pop mean=  1248.62 best=  1277.27  sigma=0.119    1.00s
+gen  278  center=  1259.66  pop mean=  1220.84 best=  1284.90  sigma=0.119    0.97s
+gen  279  center=   820.26  pop mean=   890.23 best=   988.15  sigma=0.118    3.21s  val center=1289.55 m0=1236.75
+gen  280  center=  1206.24  pop mean=  1288.83 best=  1352.29  sigma=0.118    1.00s
+gen  281  center=  1044.53  pop mean=   997.57 best=  1049.78  sigma=0.118    0.83s
+gen  282  center=  1272.15  pop mean=  1173.51 best=  1274.93  sigma=0.116    0.90s
+gen  283  center=  1200.38  pop mean=  1265.86 best=  1333.68  sigma=0.115    0.99s
+gen  284  center=  1298.95  pop mean=  1298.78 best=  1348.92  sigma=0.115    0.99s
+gen  285  center=  1103.61  pop mean=  1130.92 best=  1295.56  sigma=0.112    0.78s
+gen  286  center=  1379.90  pop mean=  1296.04 best=  1391.81  sigma=0.110    0.92s
+gen  287  center=  1392.48  pop mean=  1346.79 best=  1403.39  sigma=0.107    0.98s
+gen  288  center=  1138.63  pop mean=  1129.88 best=  1251.70  sigma=0.107    0.79s
+gen  289  center=  1236.67  pop mean=  1245.32 best=  1321.90  sigma=0.107    3.35s  val center=1244.81 m0=1236.75
+gen  290  center=  1236.23  pop mean=  1201.41 best=  1258.27  sigma=0.107    1.01s
+gen  291  center=  1203.03  pop mean=  1234.69 best=  1353.19  sigma=0.107    0.93s
+gen  292  center=  1174.57  pop mean=  1085.55 best=  1159.62  sigma=0.108    0.88s
+gen  293  center=  1147.25  pop mean=  1222.08 best=  1315.58  sigma=0.111    0.95s
+gen  294  center=  1495.03  pop mean=  1428.43 best=  1503.38  sigma=0.116    0.96s
+gen  295  center=  1286.14  pop mean=  1146.62 best=  1272.17  sigma=0.119    0.80s
+gen  296  center=  1442.97  pop mean=  1432.96 best=  1471.14  sigma=0.122    1.00s
+gen  297  center=  1408.66  pop mean=  1353.81 best=  1419.05  sigma=0.125    1.04s
+gen  298  center=  1432.62  pop mean=  1379.72 best=  1469.82  sigma=0.129    1.02s
+gen  299  center=  1179.89  pop mean=  1219.80 best=  1334.60  sigma=0.131    3.29s  val center=1261.29 m0=1236.75
+gen  300  center=  1271.85  pop mean=  1412.10 best=  1498.28  sigma=0.133    0.92s
+gen  301  center=  1202.90  pop mean=  1012.70 best=  1202.15  sigma=0.135    0.70s
+gen  302  center=  1189.87  pop mean=  1163.70 best=  1258.97  sigma=0.137    0.91s
+gen  303  center=  1174.83  pop mean=  1131.11 best=  1276.63  sigma=0.140    0.85s
+gen  304  center=  1371.41  pop mean=  1399.70 best=  1483.11  sigma=0.144    1.01s
+gen  305  center=  1172.68  pop mean=  1159.85 best=  1421.09  sigma=0.148    0.86s
+gen  306  center=  1069.95  pop mean=  1061.86 best=  1282.26  sigma=0.151    0.90s
+gen  307  center=  1200.96  pop mean=  1156.83 best=  1306.41  sigma=0.155    0.94s
+gen  308  center=  1347.82  pop mean=  1230.81 best=  1349.54  sigma=0.159    0.90s
+gen  309  center=  1055.69  pop mean=  1027.58 best=  1239.34  sigma=0.164    3.18s  val center=1211.16 m0=1236.75
+gen  310  center=  1325.77  pop mean=  1220.12 best=  1333.82  sigma=0.170    0.97s
+gen  311  center=  1369.88  pop mean=  1373.54 best=  1485.14  sigma=0.176    1.02s
+gen  312  center=  1247.43  pop mean=  1163.31 best=  1366.68  sigma=0.178    0.91s
+gen  313  center=  1296.30  pop mean=  1409.03 best=  1512.95  sigma=0.182    0.98s
+gen  314  center=  1273.35  pop mean=  1213.39 best=  1467.82  sigma=0.184    0.87s
+gen  315  center=  1276.20  pop mean=  1185.62 best=  1422.37  sigma=0.188    0.85s
+gen  316  center=  1023.14  pop mean=  1099.15 best=  1334.21  sigma=0.192    0.76s
+gen  317  center=  1293.57  pop mean=  1320.91 best=  1457.22  sigma=0.197    0.96s
+gen  318  center=  1004.10  pop mean=  1116.80 best=  1335.30  sigma=0.202    0.81s
+gen  319  center=  1097.40  pop mean=  1188.11 best=  1339.19  sigma=0.208    3.20s  val center=1249.08 m0=1236.75
+gen  320  center=   969.30  pop mean=   931.25 best=   993.03  sigma=0.213    0.74s
+gen  321  center=  1286.70  pop mean=  1353.84 best=  1431.01  sigma=0.220    0.99s
+gen  322  center=  1030.05  pop mean=   993.13 best=  1168.02  sigma=0.226    0.72s
+gen  323  center=   782.13  pop mean=   833.04 best=   873.76  sigma=0.228    0.61s
+gen  324  center=  1055.49  pop mean=   966.13 best=  1145.64  sigma=0.228    0.68s
+gen  325  center=  1284.70  pop mean=  1239.16 best=  1349.12  sigma=0.228    0.82s
+gen  326  center=   874.30  pop mean=   927.06 best=  1068.30  sigma=0.226    0.67s
+gen  327  center=  1333.68  pop mean=  1305.28 best=  1384.75  sigma=0.225    0.96s
+gen  328  center=  1337.01  pop mean=  1418.78 best=  1490.40  sigma=0.224    1.28s
+gen  329  center=  1301.06  pop mean=  1235.10 best=  1323.88  sigma=0.222    3.56s  val center=1248.76 m0=1236.75
+gen  330  center=  1064.11  pop mean=  1081.60 best=  1151.64  sigma=0.218    0.81s
+gen  331  center=  1245.12  pop mean=  1211.50 best=  1301.45  sigma=0.212    1.02s
+gen  332  center=  1410.95  pop mean=  1341.93 best=  1411.36  sigma=0.207    1.13s
+gen  333  center=  1163.93  pop mean=  1129.31 best=  1186.36  sigma=0.202    0.85s
+
+=== held-out (500 episodes, original reward) ===
+  M0_shared    mean=  1179.53  sd=  505.59
+  M1_final     mean=  1212.44  sd=  505.03
+  M1_bestval   mean=  1237.07  sd=  498.29
+  M1_final_vs_M0     diff=  +32.91  95% CI [-0.22, +67.45]  better/worse=0.76/0.24
+  M1_bestval_vs_M0   diff=  +57.54  95% CI [+26.22, +89.99]  better/worse=0.79/0.21
+
+throughput: 163.4 episodes/s on 16 threads; 50100 tuning episodes in 389.7s; results in /mnt/c/Users/User/Desktop/Trabajo_Titulo_Source-wann-cpp/finetuning/results_pilot/m1/car/cmaes_rep0

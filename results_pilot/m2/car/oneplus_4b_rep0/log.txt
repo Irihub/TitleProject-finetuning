@@ -1,0 +1,196 @@
+[M2] task=car engine=oneplus n_conn=35 w0=1.0 bits=4 delta=0.125 (level 8 = w0) start level=8 threads=16
+uniform levels on validation: 1:75.3  2:237.6  3:1118.7  4:1168.9  5:1187.7  6:1161.3  7:1241.1  8:1236.7  9:1228.8  10:1246.6  11:1224.1  12:1241.4  13:1241.4  14:1208.8  15:1065.5  -> best uniform level 10
+gen    0  center=  1105.90  pop mean=  1121.49 best=  1272.90  accepted=0  changed=0 zero=0   2.69s
+gen    1  center=  1297.79  pop mean=  1192.07 best=  1297.79  accepted=0  changed=0 zero=0   0.99s
+gen    2  center=  1178.65  pop mean=  1119.29 best=  1178.65  accepted=0  changed=0 zero=0   0.96s
+gen    3  center=  1290.03  pop mean=  1290.03 best=  1290.03  accepted=0  changed=0 zero=0   1.04s
+gen    4  center=  1180.44  pop mean=   990.44 best=  1262.63  accepted=0  changed=0 zero=0   2.53s
+gen    5  center=  1151.46  pop mean=  1151.90 best=  1158.56  accepted=0  changed=0 zero=0   1.98s
+gen    6  center=  1272.88  pop mean=  1272.88 best=  1272.88  accepted=0  changed=0 zero=0   1.01s
+gen    7  center=  1142.52  pop mean=  1071.97 best=  1183.49  accepted=0  changed=0 zero=0   2.67s
+gen    8  center=   989.62  pop mean=   984.87 best=   989.62  accepted=0  changed=0 zero=0   0.83s
+gen    9  center=  1099.37  pop mean=  1035.74 best=  1129.00  accepted=0  changed=0 zero=0   4.22s  val center=1236.75 m0=1236.75
+gen   10  center=  1408.24  pop mean=  1408.74 best=  1416.29  accepted=0  changed=0 zero=0   2.19s
+gen   11  center=  1282.86  pop mean=  1282.86 best=  1282.86  accepted=0  changed=0 zero=0   1.04s
+gen   12  center=  1173.43  pop mean=  1173.35 best=  1176.04  accepted=0  changed=0 zero=0   2.05s
+gen   13  center=  1263.85  pop mean=  1263.08 best=  1263.85  accepted=0  changed=0 zero=0   1.01s
+gen   14  center=  1183.47  pop mean=  1160.47 best=  1183.47  accepted=0  changed=0 zero=0   0.93s
+gen   15  center=  1401.89  pop mean=  1343.52 best=  1401.89  accepted=0  changed=0 zero=0   1.11s
+gen   16  center=  1295.84  pop mean=  1203.12 best=  1295.84  accepted=0  changed=0 zero=0   0.95s
+gen   17  center=  1129.48  pop mean=  1108.77 best=  1213.49  accepted=0  changed=0 zero=0   2.07s
+gen   18  center=   859.62  pop mean=   821.61 best=   960.82  accepted=0  changed=0 zero=0   2.33s
+gen   19  center=  1049.10  pop mean=   984.44 best=  1151.07  accepted=0  changed=0 zero=0   4.14s  val center=1236.75 m0=1236.75
+gen   20  center=  1014.03  pop mean=   989.03 best=  1014.03  accepted=0  changed=0 zero=0   0.82s
+gen   21  center=  1066.66  pop mean=  1066.66 best=  1066.66  accepted=0  changed=0 zero=0   0.85s
+gen   22  center=  1124.42  pop mean=  1122.26 best=  1124.42  accepted=0  changed=0 zero=0   0.90s
+gen   23  center=  1226.83  pop mean=  1229.88 best=  1275.59  accepted=0  changed=0 zero=0   2.09s
+gen   24  center=  1408.14  pop mean=  1334.41 best=  1408.14  accepted=0  changed=0 zero=0   1.07s
+gen   25  center=  1295.32  pop mean=  1264.11 best=  1295.32  accepted=0  changed=0 zero=0   0.99s
+gen   26  center=  1093.29  pop mean=   957.80 best=  1093.29  accepted=0  changed=0 zero=0   0.77s
+gen   27  center=  1032.03  pop mean=   965.30 best=  1032.03  accepted=0  changed=0 zero=0   0.81s
+gen   28  center=  1233.50  pop mean=  1233.74 best=  1237.36  accepted=0  changed=0 zero=0   2.18s
+gen   29  center=  1280.30  pop mean=  1280.30 best=  1280.30  accepted=0  changed=0 zero=0   3.30s  val center=1236.75 m0=1236.75
+gen   30  center=  1369.08  pop mean=  1369.08 best=  1369.08  accepted=0  changed=0 zero=0   1.10s
+gen   31  center=  1012.86  pop mean=  1010.11 best=  1052.61  accepted=0  changed=0 zero=0   1.93s
+gen   32  center=  1281.88  pop mean=  1281.88 best=  1281.88  accepted=0  changed=0 zero=0   1.01s
+gen   33  center=  1355.38  pop mean=  1345.54 best=  1399.51  accepted=0  changed=0 zero=0   2.19s
+gen   34  center=  1296.49  pop mean=  1289.19 best=  1296.49  accepted=0  changed=0 zero=0   1.02s
+gen   35  center=  1046.35  pop mean=  1054.31 best=  1164.53  accepted=0  changed=0 zero=0   2.51s
+gen   36  center=  1007.92  pop mean=   985.74 best=  1018.27  accepted=0  changed=0 zero=0   1.91s
+gen   37  center=  1109.27  pop mean=  1043.76 best=  1109.27  accepted=0  changed=0 zero=0   0.89s
+gen   38  center=  1270.18  pop mean=  1265.52 best=  1270.18  accepted=0  changed=0 zero=0   1.01s
+gen   39  center=  1221.41  pop mean=  1226.21 best=  1298.13  accepted=0  changed=0 zero=0   4.41s  val center=1236.75 m0=1236.75
+gen   40  center=  1308.62  pop mean=  1193.12 best=  1320.64  accepted=0  changed=0 zero=0   1.99s
+gen   41  center=  1404.43  pop mean=  1331.76 best=  1404.43  accepted=0  changed=0 zero=0   1.03s
+gen   42  center=  1276.84  pop mean=  1243.14 best=  1276.84  accepted=0  changed=0 zero=0   1.01s
+gen   43  center=   998.93  pop mean=   998.73 best=   998.93  accepted=0  changed=0 zero=0   0.83s
+gen   44  center=  1151.97  pop mean=  1107.32 best=  1151.97  accepted=0  changed=0 zero=0   0.94s
+gen   45  center=  1204.28  pop mean=  1129.14 best=  1259.36  accepted=0  changed=0 zero=0   2.10s
+gen   46  center=  1251.41  pop mean=  1255.33 best=  1314.12  accepted=0  changed=0 zero=0   2.12s
+gen   47  center=  1339.50  pop mean=  1261.53 best=  1412.18  accepted=0  changed=0 zero=0   2.68s
+gen   48  center=  1151.55  pop mean=  1154.97 best=  1206.26  accepted=0  changed=0 zero=0   1.96s
+gen   49  center=  1244.14  pop mean=  1239.39 best=  1244.14  accepted=0  changed=0 zero=0   3.28s  val center=1236.75 m0=1236.75
+gen   50  center=   718.89  pop mean=   681.54 best=   718.89  accepted=0  changed=0 zero=0   0.57s
+gen   51  center=   992.11  pop mean=   992.11 best=   992.11  accepted=0  changed=0 zero=0   0.82s
+gen   52  center=   846.92  pop mean=   770.19 best=   846.92  accepted=0  changed=0 zero=0   0.66s
+gen   53  center=  1291.06  pop mean=  1290.66 best=  1291.06  accepted=0  changed=0 zero=0   1.03s
+gen   54  center=  1242.91  pop mean=  1250.97 best=  1371.80  accepted=0  changed=0 zero=0   2.13s
+gen   55  center=  1211.11  pop mean=  1210.95 best=  1211.11  accepted=0  changed=0 zero=0   0.95s
+gen   56  center=  1289.42  pop mean=  1212.59 best=  1294.33  accepted=0  changed=0 zero=0   2.09s
+gen   57  center=  1152.32  pop mean=  1152.87 best=  1161.16  accepted=0  changed=0 zero=0   2.09s
+gen   58  center=  1385.29  pop mean=  1380.65 best=  1385.29  accepted=0  changed=0 zero=0   1.08s
+gen   59  center=   951.52  pop mean=   961.72 best=  1114.67  accepted=0  changed=0 zero=0   4.21s  val center=1236.75 m0=1236.75
+gen   60  center=  1247.36  pop mean=  1182.85 best=  1247.36  accepted=0  changed=0 zero=0   0.95s
+gen   61  center=  1283.87  pop mean=  1199.16 best=  1283.87  accepted=0  changed=0 zero=0   0.95s
+gen   62  center=  1227.83  pop mean=  1230.93 best=  1277.40  accepted=0  changed=0 zero=0   2.10s
+gen   63  center=  1278.88  pop mean=  1278.88 best=  1278.88  accepted=0  changed=0 zero=0   1.01s
+gen   64  center=  1289.94  pop mean=  1289.94 best=  1289.94  accepted=0  changed=0 zero=0   1.03s
+gen   65  center=  1056.56  pop mean=  1061.53 best=  1136.05  accepted=0  changed=0 zero=0   2.01s
+gen   66  center=  1248.24  pop mean=  1246.08 best=  1248.24  accepted=0  changed=0 zero=0   1.03s
+gen   67  center=  1422.62  pop mean=  1378.76 best=  1422.62  accepted=0  changed=0 zero=0   1.13s
+gen   68  center=  1174.14  pop mean=  1092.40 best=  1174.14  accepted=0  changed=0 zero=0   0.91s
+gen   69  center=  1141.75  pop mean=  1068.51 best=  1145.90  accepted=0  changed=0 zero=0   4.22s  val center=1236.75 m0=1236.75
+gen   70  center=  1106.09  pop mean=  1050.44 best=  1106.09  accepted=0  changed=0 zero=0   0.85s
+gen   71  center=  1420.49  pop mean=  1387.08 best=  1420.49  accepted=0  changed=0 zero=0   1.10s
+gen   72  center=  1388.62  pop mean=  1388.62 best=  1388.62  accepted=0  changed=0 zero=0   1.11s
+gen   73  center=  1244.13  pop mean=  1247.07 best=  1291.18  accepted=0  changed=0 zero=0   2.17s
+gen   74  center=  1420.39  pop mean=  1417.68 best=  1450.51  accepted=0  changed=0 zero=0   2.27s
+gen   75  center=  1275.43  pop mean=  1210.73 best=  1282.67  accepted=0  changed=0 zero=0   2.68s
+gen   76  center=  1280.10  pop mean=  1246.17 best=  1280.10  accepted=0  changed=0 zero=0   1.01s
+gen   77  center=  1187.29  pop mean=  1185.82 best=  1187.29  accepted=0  changed=0 zero=0   0.93s
+gen   78  center=  1252.53  pop mean=  1255.33 best=  1297.27  accepted=0  changed=0 zero=0   2.10s
+gen   79  center=  1182.34  pop mean=  1182.34 best=  1182.34  accepted=0  changed=0 zero=0   3.20s  val center=1236.75 m0=1236.75
+gen   80  center=  1157.33  pop mean=  1157.33 best=  1157.33  accepted=0  changed=0 zero=0   0.93s
+gen   81  center=  1129.22  pop mean=  1014.97 best=  1129.22  accepted=0  changed=0 zero=0   0.85s
+gen   82  center=   993.72  pop mean=   994.22 best=  1001.80  accepted=0  changed=0 zero=0   1.87s
+gen   83  center=  1185.60  pop mean=  1124.58 best=  1185.60  accepted=0  changed=0 zero=0   0.83s
+gen   84  center=  1013.81  pop mean=   948.10 best=  1013.81  accepted=0  changed=0 zero=0   0.76s
+gen   85  center=  1277.79  pop mean=  1277.85 best=  1278.72  accepted=0  changed=0 zero=0   2.13s
+gen   86  center=  1434.01  pop mean=  1348.15 best=  1434.01  accepted=0  changed=0 zero=0   1.05s
+gen   87  center=   897.39  pop mean=   890.46 best=   897.39  accepted=0  changed=0 zero=0   0.74s
+gen   88  center=  1109.50  pop mean=  1034.63 best=  1118.72  accepted=0  changed=0 zero=0   1.86s
+gen   89  center=   786.05  pop mean=   791.70 best=   876.42  accepted=0  changed=0 zero=0   4.12s  val center=1236.75 m0=1236.75
+gen   90  center=  1420.77  pop mean=  1312.98 best=  1420.77  accepted=0  changed=0 zero=0   1.04s
+gen   91  center=  1281.41  pop mean=  1218.49 best=  1313.25  accepted=0  changed=0 zero=0   2.15s
+gen   92  center=  1250.08  pop mean=  1250.16 best=  1274.47  accepted=0  changed=0 zero=0   2.66s
+gen   93  center=   990.68  pop mean=   875.10 best=   990.68  accepted=0  changed=0 zero=0   0.72s
+gen   94  center=  1104.15  pop mean=  1034.99 best=  1159.19  accepted=0  changed=0 zero=0   2.04s
+gen   95  center=  1192.15  pop mean=  1195.52 best=  1223.41  accepted=0  changed=0 zero=0   2.63s
+gen   96  center=  1129.58  pop mean=  1071.25 best=  1129.58  accepted=0  changed=0 zero=0   0.86s
+gen   97  center=   966.11  pop mean=   972.38 best=  1089.91  accepted=0  changed=0 zero=0   1.92s
+gen   98  center=  1264.22  pop mean=  1201.35 best=  1292.01  accepted=0  changed=0 zero=0   2.51s
+gen   99  center=  1343.18  pop mean=  1347.55 best=  1413.19  accepted=0  changed=0 zero=0   4.52s  val center=1236.75 m0=1236.75
+gen  100  center=  1042.57  pop mean=  1046.96 best=  1112.84  accepted=0  changed=0 zero=0   1.91s
+gen  101  center=  1134.88  pop mean=  1056.84 best=  1134.88  accepted=0  changed=0 zero=0   0.85s
+gen  102  center=  1216.69  pop mean=  1225.48 best=  1357.36  accepted=0  changed=0 zero=0   2.15s
+gen  103  center=  1329.26  pop mean=  1329.26 best=  1329.26  accepted=0  changed=0 zero=0   1.09s
+gen  104  center=   946.04  pop mean=   946.04 best=   946.04  accepted=0  changed=0 zero=0   0.78s
+gen  105  center=  1166.06  pop mean=  1171.63 best=  1255.05  accepted=0  changed=0 zero=0   2.07s
+gen  106  center=  1399.05  pop mean=  1399.05 best=  1399.05  accepted=0  changed=0 zero=0   1.11s
+gen  107  center=  1240.81  pop mean=  1161.16 best=  1303.23  accepted=0  changed=0 zero=0   2.50s
+gen  108  center=  1019.09  pop mean=  1019.09 best=  1019.09  accepted=0  changed=0 zero=0   0.81s
+gen  109  center=  1146.03  pop mean=  1146.03 best=  1146.03  accepted=0  changed=0 zero=0   3.20s  val center=1236.75 m0=1236.75
+gen  110  center=  1409.74  pop mean=  1409.74 best=  1409.74  accepted=0  changed=0 zero=0   1.11s
+gen  111  center=   852.99  pop mean=   833.75 best=   852.99  accepted=0  changed=0 zero=0   0.70s
+gen  112  center=  1428.10  pop mean=  1429.42 best=  1450.71  accepted=0  changed=0 zero=0   2.15s
+gen  113  center=  1433.21  pop mean=  1347.29 best=  1433.21  accepted=0  changed=0 zero=0   1.03s
+gen  114  center=  1203.64  pop mean=  1207.29 best=  1262.05  accepted=0  changed=0 zero=0   2.11s
+gen  115  center=  1152.29  pop mean=  1076.81 best=  1152.29  accepted=0  changed=0 zero=0   0.83s
+gen  116  center=  1097.55  pop mean=  1018.40 best=  1097.55  accepted=0  changed=0 zero=0   0.82s
+gen  117  center=  1265.96  pop mean=  1265.96 best=  1265.96  accepted=0  changed=0 zero=0   1.02s
+gen  118  center=  1102.59  pop mean=  1103.57 best=  1118.33  accepted=0  changed=0 zero=0   2.05s
+gen  119  center=  1366.52  pop mean=  1285.06 best=  1428.89  accepted=0  changed=0 zero=0   4.41s  val center=1236.75 m0=1236.75
+gen  120  center=  1212.17  pop mean=  1148.82 best=  1212.17  accepted=0  changed=0 zero=0   0.93s
+gen  121  center=  1420.59  pop mean=  1420.75 best=  1423.16  accepted=0  changed=0 zero=0   2.17s
+gen  122  center=  1318.31  pop mean=  1237.31 best=  1318.31  accepted=0  changed=0 zero=0   0.93s
+gen  123  center=  1227.67  pop mean=  1167.35 best=  1232.08  accepted=1  changed=2 zero=0   2.65s
+gen  124  center=   965.85  pop mean=   965.05 best=   965.85  accepted=1  changed=2 zero=0   0.82s
+gen  125  center=  1121.55  pop mean=  1043.35 best=  1121.55  accepted=1  changed=2 zero=0   0.83s
+gen  126  center=  1324.27  pop mean=  1250.46 best=  1324.27  accepted=1  changed=2 zero=0   0.98s
+gen  127  center=  1122.87  pop mean=   979.79 best=  1122.87  accepted=1  changed=2 zero=0   0.81s
+gen  128  center=  1345.56  pop mean=  1346.03 best=  1353.18  accepted=1  changed=2 zero=0   2.20s
+gen  129  center=  1268.63  pop mean=  1270.59 best=  1285.60  accepted=1  changed=2 zero=0   5.01s  val center=1244.05 m0=1236.75
+gen  130  center=  1369.93  pop mean=  1287.24 best=  1417.01  accepted=1  changed=2 zero=0   2.58s
+gen  131  center=  1157.59  pop mean=  1035.97 best=  1252.19  accepted=1  changed=2 zero=0   2.44s
+gen  132  center=  1299.89  pop mean=  1268.29 best=  1304.61  accepted=1  changed=2 zero=0   2.16s
+gen  133  center=  1428.50  pop mean=  1428.50 best=  1428.50  accepted=1  changed=2 zero=0   1.11s
+gen  134  center=  1289.38  pop mean=  1260.07 best=  1291.84  accepted=1  changed=2 zero=0   2.17s
+gen  135  center=  1357.40  pop mean=  1274.27 best=  1423.00  accepted=1  changed=2 zero=0   2.19s
+gen  136  center=  1300.08  pop mean=  1290.22 best=  1300.08  accepted=1  changed=2 zero=0   1.02s
+gen  137  center=  1133.38  pop mean=  1133.38 best=  1133.38  accepted=1  changed=2 zero=0   0.94s
+gen  138  center=   869.22  pop mean=   869.22 best=   869.22  accepted=1  changed=2 zero=0   0.70s
+gen  139  center=  1273.36  pop mean=  1207.99 best=  1273.36  accepted=1  changed=2 zero=0   3.22s  val center=1244.05 m0=1236.75
+gen  140  center=  1286.32  pop mean=  1286.32 best=  1286.32  accepted=1  changed=2 zero=0   1.02s
+gen  141  center=  1139.66  pop mean=   987.28 best=  1152.22  accepted=1  changed=2 zero=0   1.88s
+gen  142  center=  1018.47  pop mean=   928.60 best=  1033.69  accepted=1  changed=2 zero=0   1.87s
+gen  143  center=  1445.49  pop mean=  1445.49 best=  1445.49  accepted=1  changed=2 zero=0   1.11s
+gen  144  center=   922.90  pop mean=   943.77 best=  1123.16  accepted=1  changed=2 zero=0   2.50s
+gen  145  center=  1118.00  pop mean=   977.55 best=  1251.99  accepted=1  changed=2 zero=0   2.44s
+gen  146  center=  1045.90  pop mean=  1039.34 best=  1188.88  accepted=1  changed=2 zero=0   2.51s
+gen  147  center=  1404.99  pop mean=  1304.62 best=  1416.34  accepted=1  changed=2 zero=0   2.67s
+gen  148  center=  1272.94  pop mean=  1211.11 best=  1275.11  accepted=1  changed=2 zero=0   2.10s
+gen  149  center=  1269.53  pop mean=  1196.86 best=  1283.53  accepted=1  changed=2 zero=0   4.88s  val center=1244.05 m0=1236.75
+gen  150  center=   600.61  pop mean=   609.25 best=   724.23  accepted=1  changed=2 zero=0   2.28s
+gen  151  center=  1283.99  pop mean=  1200.48 best=  1283.99  accepted=1  changed=2 zero=0   0.92s
+gen  152  center=   863.89  pop mean=   863.89 best=   863.89  accepted=1  changed=2 zero=0   0.70s
+gen  153  center=  1268.15  pop mean=  1269.47 best=  1289.30  accepted=1  changed=2 zero=0   2.07s
+gen  154  center=  1270.54  pop mean=  1264.67 best=  1270.54  accepted=1  changed=2 zero=0   1.02s
+gen  155  center=  1283.44  pop mean=  1200.33 best=  1283.44  accepted=1  changed=2 zero=0   0.97s
+gen  156  center=  1386.77  pop mean=  1360.08 best=  1421.07  accepted=1  changed=2 zero=0   2.74s
+gen  157  center=  1119.43  pop mean=  1127.49 best=  1248.44  accepted=2  changed=2 zero=0   1.99s
+gen  158  center=  1259.86  pop mean=  1239.17 best=  1259.86  accepted=2  changed=2 zero=0   1.02s
+gen  159  center=  1222.12  pop mean=  1150.58 best=  1222.12  accepted=2  changed=2 zero=0   3.32s  val center=1267.97 m0=1236.75
+gen  160  center=  1363.74  pop mean=  1361.51 best=  1363.74  accepted=2  changed=2 zero=0   1.11s
+gen  161  center=  1286.95  pop mean=  1286.89 best=  1286.95  accepted=2  changed=2 zero=0   1.04s
+gen  162  center=  1090.87  pop mean=  1035.27 best=  1091.01  accepted=2  changed=2 zero=0   1.99s
+gen  163  center=  1101.06  pop mean=  1101.06 best=  1101.06  accepted=2  changed=2 zero=0   0.89s
+gen  164  center=  1384.52  pop mean=  1384.52 best=  1384.52  accepted=2  changed=2 zero=0   1.12s
+gen  165  center=  1427.89  pop mean=  1386.07 best=  1436.97  accepted=2  changed=2 zero=0   2.22s
+gen  166  center=  1386.76  pop mean=  1304.17 best=  1386.76  accepted=2  changed=2 zero=0   1.06s
+gen  167  center=  1237.89  pop mean=  1165.21 best=  1250.64  accepted=2  changed=2 zero=0   2.11s
+gen  168  center=  1053.16  pop mean=  1053.16 best=  1053.16  accepted=2  changed=2 zero=0   0.90s
+gen  169  center=  1050.91  pop mean=   932.91 best=  1117.62  accepted=2  changed=2 zero=0   4.75s  val center=1267.97 m0=1236.75
+gen  170  center=  1377.13  pop mean=  1257.95 best=  1377.13  accepted=2  changed=2 zero=0   1.06s
+gen  171  center=  1407.40  pop mean=  1293.98 best=  1407.40  accepted=2  changed=2 zero=0   1.02s
+gen  172  center=  1255.83  pop mean=  1256.88 best=  1274.82  accepted=2  changed=2 zero=0   2.16s
+gen  173  center=  1090.32  pop mean=  1090.32 best=  1090.32  accepted=2  changed=2 zero=0   0.91s
+gen  174  center=  1281.83  pop mean=  1209.81 best=  1366.24  accepted=2  changed=2 zero=0   2.66s
+gen  175  center=  1357.32  pop mean=  1344.83 best=  1357.32  accepted=2  changed=2 zero=0   1.13s
+gen  176  center=   861.47  pop mean=   862.03 best=   865.99  accepted=2  changed=2 zero=0   2.48s
+gen  177  center=  1120.96  pop mean=  1118.48 best=  1122.53  accepted=2  changed=2 zero=0   2.08s
+gen  178  center=  1410.24  pop mean=  1326.39 best=  1421.08  accepted=2  changed=2 zero=0   2.79s
+gen  179  center=  1290.79  pop mean=  1290.79 best=  1290.79  accepted=2  changed=2 zero=0   3.39s  val center=1267.97 m0=1236.75
+gen  180  center=  1240.88  pop mean=  1128.35 best=  1240.88  accepted=2  changed=2 zero=0   0.95s
+gen  181  center=  1294.96  pop mean=  1294.96 best=  1294.96  accepted=2  changed=2 zero=0   1.03s
+gen  182  center=  1330.81  pop mean=  1253.10 best=  1331.14  accepted=2  changed=2 zero=0   2.26s
+
+=== held-out (500 episodes, original reward) ===
+  M0           mean=  1179.53  sd=  505.59
+  best_uniform mean=  1181.72  sd=  525.86
+  M2_final     mean=  1213.96  sd=  457.42
+  M2_bestval   mean=  1213.96  sd=  457.42
+  M2_final_vs_M0              diff=  +34.42  95% CI [+10.76, +59.95]
+  M2_bestval_vs_M0            diff=  +34.42  95% CI [+10.76, +59.95]
+  M2_bestval_vs_best_uniform  diff=  +32.24  95% CI [+4.77, +60.67]
+
+throughput: 179.7 episodes/s on 16 threads; 50310 tuning episodes in 337.6s; results in /mnt/c/Users/User/Desktop/Trabajo_Titulo_Source-wann-cpp/finetuning/results_pilot/m2/car/oneplus_4b_rep0

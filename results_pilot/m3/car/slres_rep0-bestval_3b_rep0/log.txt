@@ -1,0 +1,21 @@
+[M3] task=car source=/mnt/c/Users/User/Desktop/Trabajo_Titulo_Source-wann-cpp/finetuning/results_pilot/m1/car/slres_rep0/weights_bestval.json n_conn=35 w0=1.0 bits=3 action=continuous threads=16
+calibration: 18166 steps from 20 episodes (source return 1262.66); validation: 29203 steps from 30 episodes
+scale search: 35 deltas in [0.1426, 1] -> delta=0.280763 (w0/delta=3.562, max|w|/delta=15.810)
+RTN: key=(47.49999999999979, 1805.0)  zero-level synapses=0  clipped at top=6  synapses with a floor/ceil choice=29
+
+M3 changed 0 of 35 levels vs RTN in 1 rounds (65 candidate replays, 8.5s)
+behaviour (action mismatch fraction | count L1 per step):
+  calibration source=0.000|0.00  RTN_max=0.378|0.00  RTN=0.099|0.00  M3=0.099|0.00  M0=1.000|0.16
+  validation  source=0.000|0.00  RTN_max=0.380|0.00  RTN=0.104|0.00  M3=0.104|0.00  M0=1.000|0.15
+held-out (500 episodes, original reward):
+  source  mean=  1233.24  sd=  466.90
+  RTN_max mean=  1235.46  sd=  471.84
+  RTN     mean=  1227.48  sd=  472.04
+  M3      mean=  1227.48  sd=  472.04
+  M0      mean=  1179.53  sd=  505.59
+  M3_vs_RTN       diff=   +0.00  95% CI [+0.00, +0.00]
+  RTN_vs_RTN_max  diff=   -7.97  95% CI [-25.22, +8.40]
+  RTN_vs_source   diff=   -5.75  95% CI [-21.85, +9.98]
+  M3_vs_source    diff=   -5.75  95% CI [-21.85, +9.98]
+  M3_vs_M0        diff=  +47.95  95% CI [+19.58, +77.80]
+results in /mnt/c/Users/User/Desktop/Trabajo_Titulo_Source-wann-cpp/finetuning/results_pilot/m3/car/slres_rep0-bestval_3b_rep0

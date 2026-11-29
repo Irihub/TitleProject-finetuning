@@ -1,0 +1,4 @@
+round,candidates,primary,spike,synapse,from_level,to_level,wall_s
+0,1,0.0,30.0,,,,0.106
+1,74,0.0,27.0,6,5,4,0.203
+2,74,0.0,25.0,15,4,5,0.292

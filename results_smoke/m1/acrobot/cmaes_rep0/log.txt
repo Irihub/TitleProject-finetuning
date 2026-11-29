@@ -1,0 +1,14 @@
+[M1] task=acrobot net=log/full_p3_acrobot_small_rate_argmax_discrete/rank01_seed05_best.out n_conn=77 w0=2.5 w_max=6.0 engine=cmaes lambda=17 K=10 threads=16
+gen    0  center=   -83.90  pop mean=   -84.75 best=   -74.70  sigma=0.334    0.11s
+gen    1  center=   -92.50  pop mean=   -84.77 best=   -75.20  sigma=0.322    0.11s  val center=-80.60 m0=-73.60
+gen    2  center=   -76.90  pop mean=   -81.67 best=   -72.10  sigma=0.312    0.10s
+gen    3  center=   -75.60  pop mean=   -78.73 best=   -72.80  sigma=0.305    0.10s  val center=-73.60 m0=-73.60
+
+=== held-out (20 episodes, original reward) ===
+  M0_shared    mean=   -77.00  sd=   12.13
+  M1_final     mean=   -77.45  sd=   13.11
+  M1_bestval   mean=   -77.45  sd=   13.11
+  M1_final_vs_M0     diff=   -0.45  95% CI [-2.10, +1.00]  better/worse=0.10/0.10
+  M1_bestval_vs_M0   diff=   -0.45  95% CI [-2.10, +1.00]  better/worse=0.10/0.10
+
+throughput: 1887.2 episodes/s on 16 threads; 720 tuning episodes in 0.5s; results in /mnt/c/Users/User/Desktop/Trabajo_Titulo_Source-wann-cpp/finetuning/results_smoke/m1/acrobot/cmaes_rep0

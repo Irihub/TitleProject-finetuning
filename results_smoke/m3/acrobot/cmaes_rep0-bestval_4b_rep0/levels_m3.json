@@ -1,0 +1,553 @@
+{
+ "task": "acrobot",
+ "net": "log/full_p3_acrobot_small_rate_argmax_discrete/rank01_seed05_best.out",
+ "override": "screening_full/acrobot_small_rate_argmax_discrete/p3_configs/rank01_seed05.json",
+ "shared_weight": 2.5,
+ "method": "M3",
+ "source": "/mnt/c/Users/User/Desktop/Trabajo_Titulo_Source-wann-cpp/finetuning/results_smoke/m1/acrobot/cmaes_rep0/weights_bestval.json",
+ "rep": 0,
+ "which": "M3",
+ "bits": 4,
+ "delta": 0.227272727273,
+ "connections": [
+  {
+   "src": 0,
+   "dst": 14,
+   "excitatory": true,
+   "level": 8,
+   "magnitude": 1.818181818184
+  },
+  {
+   "src": 1,
+   "dst": 21,
+   "excitatory": false,
+   "level": 12,
+   "magnitude": 2.727272727276
+  },
+  {
+   "src": 1,
+   "dst": 23,
+   "excitatory": true,
+   "level": 9,
+   "magnitude": 2.045454545457
+  },
+  {
+   "src": 1,
+   "dst": 35,
+   "excitatory": false,
+   "level": 7,
+   "magnitude": 1.590909090911
+  },
+  {
+   "src": 2,
+   "dst": 15,
+   "excitatory": false,
+   "level": 13,
+   "magnitude": 2.9545454545489997
+  },
+  {
+   "src": 3,
+   "dst": 31,
+   "excitatory": false,
+   "level": 11,
+   "magnitude": 2.500000000003
+  },
+  {
+   "src": 3,
+   "dst": 36,
+   "excitatory": false,
+   "level": 14,
+   "magnitude": 3.181818181822
+  },
+  {
+   "src": 4,
+   "dst": 13,
+   "excitatory": false,
+   "level": 11,
+   "magnitude": 2.500000000003
+  },
+  {
+   "src": 4,
+   "dst": 14,
+   "excitatory": false,
+   "level": 15,
+   "magnitude": 3.4090909090949997
+  },
+  {
+   "src": 4,
+   "dst": 18,
+   "excitatory": true,
+   "level": 15,
+   "magnitude": 3.4090909090949997
+  },
+  {
+   "src": 4,
+   "dst": 22,
+   "excitatory": false,
+   "level": 9,
+   "magnitude": 2.045454545457
+  },
+  {
+   "src": 4,
+   "dst": 31,
+   "excitatory": true,
+   "level": 15,
+   "magnitude": 3.4090909090949997
+  },
+  {
+   "src": 5,
+   "dst": 17,
+   "excitatory": true,
+   "level": 12,
+   "magnitude": 2.727272727276
+  },
+  {
+   "src": 5,
+   "dst": 23,
+   "excitatory": false,
+   "level": 10,
+   "magnitude": 2.27272727273
+  },
+  {
+   "src": 5,
+   "dst": 24,
+   "excitatory": false,
+   "level": 15,
+   "magnitude": 3.4090909090949997
+  },
+  {
+   "src": 5,
+   "dst": 34,
+   "excitatory": true,
+   "level": 10,
+   "magnitude": 2.27272727273
+  },
+  {
+   "src": 5,
+   "dst": 36,
+   "excitatory": true,
+   "level": 15,
+   "magnitude": 3.4090909090949997
+  },
+  {
+   "src": 6,
+   "dst": 13,
+   "excitatory": true,
+   "level": 9,
+   "magnitude": 2.045454545457
+  },
+  {
+   "src": 6,
+   "dst": 17,
+   "excitatory": false,
+   "level": 15,
+   "magnitude": 3.4090909090949997
+  },
+  {
+   "src": 6,
+   "dst": 34,
+   "excitatory": true,
+   "level": 11,
+   "magnitude": 2.500000000003
+  },
+  {
+   "src": 7,
+   "dst": 16,
+   "excitatory": false,
+   "level": 10,
+   "magnitude": 2.27272727273
+  },
+  {
+   "src": 7,
+   "dst": 21,
+   "excitatory": false,
+   "level": 15,
+   "magnitude": 3.4090909090949997
+  },
+  {
+   "src": 7,
+   "dst": 29,
+   "excitatory": true,
+   "level": 7,
+   "magnitude": 1.590909090911
+  },
+  {
+   "src": 7,
+   "dst": 31,
+   "excitatory": false,
+   "level": 8,
+   "magnitude": 1.818181818184
+  },
+  {
+   "src": 7,
+   "dst": 35,
+   "excitatory": true,
+   "level": 10,
+   "magnitude": 2.27272727273
+  },
+  {
+   "src": 8,
+   "dst": 17,
+   "excitatory": true,
+   "level": 9,
+   "magnitude": 2.045454545457
+  },
+  {
+   "src": 8,
+   "dst": 34,
+   "excitatory": false,
+   "level": 12,
+   "magnitude": 2.727272727276
+  },
+  {
+   "src": 8,
+   "dst": 36,
+   "excitatory": false,
+   "level": 9,
+   "magnitude": 2.045454545457
+  },
+  {
+   "src": 9,
+   "dst": 31,
+   "excitatory": true,
+   "level": 10,
+   "magnitude": 2.27272727273
+  },
+  {
+   "src": 9,
+   "dst": 34,
+   "excitatory": false,
+   "level": 10,
+   "magnitude": 2.27272727273
+  },
+  {
+   "src": 10,
+   "dst": 17,
+   "excitatory": true,
+   "level": 13,
+   "magnitude": 2.9545454545489997
+  },
+  {
+   "src": 10,
+   "dst": 19,
+   "excitatory": false,
+   "level": 10,
+   "magnitude": 2.27272727273
+  },
+  {
+   "src": 10,
+   "dst": 27,
+   "excitatory": true,
+   "level": 11,
+   "magnitude": 2.500000000003
+  },
+  {
+   "src": 11,
+   "dst": 27,
+   "excitatory": true,
+   "level": 9,
+   "magnitude": 2.045454545457
+  },
+  {
+   "src": 11,
+   "dst": 32,
+   "excitatory": true,
+   "level": 10,
+   "magnitude": 2.27272727273
+  },
+  {
+   "src": 11,
+   "dst": 34,
+   "excitatory": true,
+   "level": 13,
+   "magnitude": 2.9545454545489997
+  },
+  {
+   "src": 11,
+   "dst": 35,
+   "excitatory": false,
+   "level": 8,
+   "magnitude": 1.818181818184
+  },
+  {
+   "src": 12,
+   "dst": 14,
+   "excitatory": true,
+   "level": 12,
+   "magnitude": 2.727272727276
+  },
+  {
+   "src": 12,
+   "dst": 17,
+   "excitatory": false,
+   "level": 7,
+   "magnitude": 1.590909090911
+  },
+  {
+   "src": 12,
+   "dst": 20,
+   "excitatory": true,
+   "level": 9,
+   "magnitude": 2.045454545457
+  },
+  {
+   "src": 12,
+   "dst": 31,
+   "excitatory": false,
+   "level": 14,
+   "magnitude": 3.181818181822
+  },
+  {
+   "src": 12,
+   "dst": 36,
+   "excitatory": true,
+   "level": 11,
+   "magnitude": 2.500000000003
+  },
+  {
+   "src": 13,
+   "dst": 28,
+   "excitatory": true,
+   "level": 4,
+   "magnitude": 0.909090909092
+  },
+  {
+   "src": 14,
+   "dst": 26,
+   "excitatory": false,
+   "level": 8,
+   "magnitude": 1.818181818184
+  },
+  {
+   "src": 14,
+   "dst": 31,
+   "excitatory": false,
+   "level": 12,
+   "magnitude": 2.727272727276
+  },
+  {
+   "src": 15,
+   "dst": 32,
+   "excitatory": true,
+   "level": 9,
+   "magnitude": 2.045454545457
+  },
+  {
+   "src": 15,
+   "dst": 35,
+   "excitatory": true,
+   "level": 9,
+   "magnitude": 2.045454545457
+  },
+  {
+   "src": 15,
+   "dst": 36,
+   "excitatory": false,
+   "level": 15,
+   "magnitude": 3.4090909090949997
+  },
+  {
+   "src": 16,
+   "dst": 26,
+   "excitatory": true,
+   "level": 15,
+   "magnitude": 3.4090909090949997
+  },
+  {
+   "src": 16,
+   "dst": 31,
+   "excitatory": true,
+   "level": 10,
+   "magnitude": 2.27272727273
+  },
+  {
+   "src": 17,
+   "dst": 26,
+   "excitatory": true,
+   "level": 10,
+   "magnitude": 2.27272727273
+  },
+  {
+   "src": 17,
+   "dst": 34,
+   "excitatory": true,
+   "level": 15,
+   "magnitude": 3.4090909090949997
+  },
+  {
+   "src": 18,
+   "dst": 25,
+   "excitatory": false,
+   "level": 13,
+   "magnitude": 2.9545454545489997
+  },
+  {
+   "src": 19,
+   "dst": 26,
+   "excitatory": true,
+   "level": 10,
+   "magnitude": 2.27272727273
+  },
+  {
+   "src": 19,
+   "dst": 27,
+   "excitatory": true,
+   "level": 9,
+   "magnitude": 2.045454545457
+  },
+  {
+   "src": 19,
+   "dst": 31,
+   "excitatory": true,
+   "level": 7,
+   "magnitude": 1.590909090911
+  },
+  {
+   "src": 20,
+   "dst": 27,
+   "excitatory": false,
+   "level": 11,
+   "magnitude": 2.500000000003
+  },
+  {
+   "src": 20,
+   "dst": 28,
+   "excitatory": false,
+   "level": 10,
+   "magnitude": 2.27272727273
+  },
+  {
+   "src": 20,
+   "dst": 35,
+   "excitatory": true,
+   "level": 9,
+   "magnitude": 2.045454545457
+  },
+  {
+   "src": 21,
+   "dst": 26,
+   "excitatory": false,
+   "level": 13,
+   "magnitude": 2.9545454545489997
+  },
+  {
+   "src": 22,
+   "dst": 27,
+   "excitatory": true,
+   "level": 12,
+   "magnitude": 2.727272727276
+  },
+  {
+   "src": 22,
+   "dst": 34,
+   "excitatory": false,
+   "level": 7,
+   "magnitude": 1.590909090911
+  },
+  {
+   "src": 23,
+   "dst": 28,
+   "excitatory": true,
+   "level": 11,
+   "magnitude": 2.500000000003
+  },
+  {
+   "src": 24,
+   "dst": 29,
+   "excitatory": false,
+   "level": 9,
+   "magnitude": 2.045454545457
+  },
+  {
+   "src": 25,
+   "dst": 35,
+   "excitatory": false,
+   "level": 9,
+   "magnitude": 2.045454545457
+  },
+  {
+   "src": 26,
+   "dst": 30,
+   "excitatory": false,
+   "level": 10,
+   "magnitude": 2.27272727273
+  },
+  {
+   "src": 26,
+   "dst": 32,
+   "excitatory": true,
+   "level": 9,
+   "magnitude": 2.045454545457
+  },
+  {
+   "src": 26,
+   "dst": 36,
+   "excitatory": true,
+   "level": 14,
+   "magnitude": 3.181818181822
+  },
+  {
+   "src": 27,
+   "dst": 31,
+   "excitatory": true,
+   "level": 10,
+   "magnitude": 2.27272727273
+  },
+  {
+   "src": 28,
+   "dst": 32,
+   "excitatory": true,
+   "level": 6,
+   "magnitude": 1.363636363638
+  },
+  {
+   "src": 28,
+   "dst": 33,
+   "excitatory": true,
+   "level": 10,
+   "magnitude": 2.27272727273
+  },
+  {
+   "src": 28,
+   "dst": 35,
+   "excitatory": true,
+   "level": 8,
+   "magnitude": 1.818181818184
+  },
+  {
+   "src": 29,
+   "dst": 35,
+   "excitatory": false,
+   "level": 9,
+   "magnitude": 2.045454545457
+  },
+  {
+   "src": 30,
+   "dst": 35,
+   "excitatory": true,
+   "level": 14,
+   "magnitude": 3.181818181822
+  },
+  {
+   "src": 31,
+   "dst": 35,
+   "excitatory": true,
+   "level": 8,
+   "magnitude": 1.818181818184
+  },
+  {
+   "src": 32,
+   "dst": 35,
+   "excitatory": false,
+   "level": 15,
+   "magnitude": 3.4090909090949997
+  },
+  {
+   "src": 33,
+   "dst": 36,
+   "excitatory": true,
+   "level": 10,
+   "magnitude": 2.27272727273
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+[M2] task=acrobot engine=cmawm n_conn=77 w0=2.5 bits=3 delta=0.625 (level 4 = w0) start level=4 threads=16
+uniform levels on validation: 1:-78.2  2:-78.2  3:-77.8  4:-73.6  5:-72.8  6:-79.6  7:-119.8  -> best uniform level 5
+gen    0  center=   -83.90  pop mean=   -84.46 best=   -72.60  sigma=0.954  changed=19 zero=0   0.10s
+gen    1  center=   -92.60  pop mean=   -84.61 best=   -74.70  sigma=0.919  changed=35 zero=0   0.11s  val center=-80.60 m0=-73.60
+gen    2  center=   -79.30  pop mean=   -80.57 best=   -70.60  sigma=0.894  changed=41 zero=0   0.09s
+gen    3  center=   -79.50  pop mean=   -81.32 best=   -73.40  sigma=0.872  changed=42 zero=0   0.10s  val center=-80.60 m0=-73.60
+
+=== held-out (20 episodes, original reward) ===
+  M0           mean=   -77.00  sd=   12.13
+  best_uniform mean=   -75.95  sd=   11.68
+  M2_final     mean=   -77.05  sd=   11.98
+  M2_bestval   mean=   -77.45  sd=   13.05
+  M2_final_vs_M0              diff=   -0.05  95% CI [-1.40, +1.30]
+  M2_bestval_vs_M0            diff=   -0.45  95% CI [-2.20, +1.05]
+  M2_bestval_vs_best_uniform  diff=   -1.50  95% CI [-3.20, -0.05]
+
+throughput: 1992.2 episodes/s on 16 threads; 720 tuning episodes in 0.5s; results in /mnt/c/Users/User/Desktop/Trabajo_Titulo_Source-wann-cpp/finetuning/results_smoke/m2/acrobot/cmawm_3b_rep0

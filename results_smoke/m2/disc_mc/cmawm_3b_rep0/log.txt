@@ -1,0 +1,17 @@
+[M2] task=disc_mc engine=cmawm n_conn=79 w0=8.0 bits=3 delta=2 (level 4 = w0) start level=4 threads=16
+uniform levels on validation: 1:-116.0  2:-116.4  3:-115.8  4:-102.2  5:-200.0  6:-200.0  7:-200.0  -> best uniform level 4
+gen    0  center=  -102.10  pop mean=  -123.23 best=  -102.10  sigma=0.287  changed=0 zero=0   0.06s
+gen    1  center=   -98.30  pop mean=  -114.13 best=   -97.80  sigma=0.276  changed=0 zero=0   0.07s  val center=-102.20 m0=-102.20
+gen    2  center=  -101.70  pop mean=  -118.13 best=  -101.50  sigma=0.267  changed=1 zero=0   0.06s
+gen    3  center=   -95.20  pop mean=  -107.24 best=   -95.00  sigma=0.261  changed=3 zero=0   0.06s  val center=-101.80 m0=-102.20
+
+=== held-out (20 episodes, original reward) ===
+  M0           mean=   -98.75  sd=    7.85
+  best_uniform mean=   -98.75  sd=    7.85
+  M2_final     mean=   -98.55  sd=    7.69
+  M2_bestval   mean=   -98.55  sd=    7.69
+  M2_final_vs_M0              diff=   +0.20  95% CI [+0.05, +0.40]
+  M2_bestval_vs_M0            diff=   +0.20  95% CI [+0.05, +0.40]
+  M2_bestval_vs_best_uniform  diff=   +0.20  95% CI [+0.05, +0.40]
+
+throughput: 3532.7 episodes/s on 16 threads; 720 tuning episodes in 0.3s; results in /mnt/c/Users/User/Desktop/Trabajo_Titulo_Source-wann-cpp/finetuning/results_smoke/m2/disc_mc/cmawm_3b_rep0

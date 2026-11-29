@@ -1,0 +1,14 @@
+[M1] task=car net=log/full_p3_car_ttfs_first_spike_discrete/rank00_seed06_best.out n_conn=35 w0=1.0 w_max=16.0 engine=cmaes lambda=14 K=10 threads=16
+gen    0  center=  1105.90  pop mean=  1213.73 best=  1316.21  sigma=0.329    1.03s
+gen    1  center=  1307.12  pop mean=  1226.10 best=  1371.36  sigma=0.314    1.00s  val center=1392.45 m0=1349.85
+gen    2  center=  1144.93  pop mean=  1092.32 best=  1241.33  sigma=0.301    0.91s
+gen    3  center=  1294.17  pop mean=  1269.62 best=  1380.74  sigma=0.294    0.94s  val center=1381.34 m0=1349.85
+
+=== held-out (20 episodes, original reward) ===
+  M0_shared    mean=  1355.63  sd=  320.38
+  M1_final     mean=  1364.19  sd=  323.75
+  M1_bestval   mean=  1321.61  sd=  398.48
+  M1_final_vs_M0     diff=   +8.56  95% CI [-1.92, +17.99]  better/worse=0.75/0.20
+  M1_bestval_vs_M0   diff=  -34.02  95% CI [-154.01, +47.01]  better/worse=0.85/0.10
+
+throughput: 159.1 episodes/s on 16 threads; 600 tuning episodes in 4.0s; results in /mnt/c/Users/User/Desktop/Trabajo_Titulo_Source-wann-cpp/finetuning/results_smoke/m1/car/cmaes_rep0

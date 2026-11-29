@@ -1,0 +1,474 @@
+{
+ "task": "acrobot",
+ "net": "log/full_p3_acrobot_small_rate_argmax_discrete/rank01_seed05_best.out",
+ "override": "screening_full/acrobot_small_rate_argmax_discrete/p3_configs/rank01_seed05.json",
+ "shared_weight": 2.5,
+ "method": "M1",
+ "engine": "slres",
+ "rep": 0,
+ "which": "final_center",
+ "connections": [
+  {
+   "src": 0,
+   "dst": 14,
+   "excitatory": true,
+   "magnitude": 1.5848374912668437
+  },
+  {
+   "src": 1,
+   "dst": 21,
+   "excitatory": false,
+   "magnitude": 1.688193046607545
+  },
+  {
+   "src": 1,
+   "dst": 23,
+   "excitatory": true,
+   "magnitude": 2.040303070787586
+  },
+  {
+   "src": 1,
+   "dst": 35,
+   "excitatory": false,
+   "magnitude": 3.5025813323664687
+  },
+  {
+   "src": 2,
+   "dst": 15,
+   "excitatory": false,
+   "magnitude": 3.2354852791719715
+  },
+  {
+   "src": 3,
+   "dst": 31,
+   "excitatory": false,
+   "magnitude": 1.5405084784639047
+  },
+  {
+   "src": 3,
+   "dst": 36,
+   "excitatory": false,
+   "magnitude": 2.2074270408130605
+  },
+  {
+   "src": 4,
+   "dst": 13,
+   "excitatory": false,
+   "magnitude": 2.896515641366105
+  },
+  {
+   "src": 4,
+   "dst": 14,
+   "excitatory": false,
+   "magnitude": 3.1294035593265375
+  },
+  {
+   "src": 4,
+   "dst": 18,
+   "excitatory": true,
+   "magnitude": 3.2154392944826387
+  },
+  {
+   "src": 4,
+   "dst": 22,
+   "excitatory": false,
+   "magnitude": 2.4855533624815687
+  },
+  {
+   "src": 4,
+   "dst": 31,
+   "excitatory": true,
+   "magnitude": 1.1443996477183915
+  },
+  {
+   "src": 5,
+   "dst": 17,
+   "excitatory": true,
+   "magnitude": 3.059548272954869
+  },
+  {
+   "src": 5,
+   "dst": 23,
+   "excitatory": false,
+   "magnitude": 3.5023465785805663
+  },
+  {
+   "src": 5,
+   "dst": 24,
+   "excitatory": false,
+   "magnitude": 4.098355051667009
+  },
+  {
+   "src": 5,
+   "dst": 34,
+   "excitatory": true,
+   "magnitude": 3.450628716605709
+  },
+  {
+   "src": 5,
+   "dst": 36,
+   "excitatory": true,
+   "magnitude": 3.4541356600222293
+  },
+  {
+   "src": 6,
+   "dst": 13,
+   "excitatory": true,
+   "magnitude": 5.479917621462056
+  },
+  {
+   "src": 6,
+   "dst": 17,
+   "excitatory": false,
+   "magnitude": 2.275276780395554
+  },
+  {
+   "src": 6,
+   "dst": 34,
+   "excitatory": true,
+   "magnitude": 2.748008208174816
+  },
+  {
+   "src": 7,
+   "dst": 16,
+   "excitatory": false,
+   "magnitude": 2.3309108953283215
+  },
+  {
+   "src": 7,
+   "dst": 21,
+   "excitatory": false,
+   "magnitude": 2.8103253941373922
+  },
+  {
+   "src": 7,
+   "dst": 29,
+   "excitatory": true,
+   "magnitude": 4.671108844930748
+  },
+  {
+   "src": 7,
+   "dst": 31,
+   "excitatory": false,
+   "magnitude": 1.393726534560907
+  },
+  {
+   "src": 7,
+   "dst": 35,
+   "excitatory": true,
+   "magnitude": 1.6905411562333064
+  },
+  {
+   "src": 8,
+   "dst": 17,
+   "excitatory": true,
+   "magnitude": 4.1173831455671435
+  },
+  {
+   "src": 8,
+   "dst": 34,
+   "excitatory": false,
+   "magnitude": 3.322994703951602
+  },
+  {
+   "src": 8,
+   "dst": 36,
+   "excitatory": false,
+   "magnitude": 1.6975622950446696
+  },
+  {
+   "src": 9,
+   "dst": 31,
+   "excitatory": true,
+   "magnitude": 2.1989416338746626
+  },
+  {
+   "src": 9,
+   "dst": 34,
+   "excitatory": false,
+   "magnitude": 1.5336580423941761
+  },
+  {
+   "src": 10,
+   "dst": 17,
+   "excitatory": true,
+   "magnitude": 2.2190312866091846
+  },
+  {
+   "src": 10,
+   "dst": 19,
+   "excitatory": false,
+   "magnitude": 1.6000755273104625
+  },
+  {
+   "src": 10,
+   "dst": 27,
+   "excitatory": true,
+   "magnitude": 3.0486482694649992
+  },
+  {
+   "src": 11,
+   "dst": 27,
+   "excitatory": true,
+   "magnitude": 4.576672017038122
+  },
+  {
+   "src": 11,
+   "dst": 32,
+   "excitatory": true,
+   "magnitude": 2.3176373834755437
+  },
+  {
+   "src": 11,
+   "dst": 34,
+   "excitatory": true,
+   "magnitude": 2.8591062181251505
+  },
+  {
+   "src": 11,
+   "dst": 35,
+   "excitatory": false,
+   "magnitude": 3.651519818165452
+  },
+  {
+   "src": 12,
+   "dst": 14,
+   "excitatory": true,
+   "magnitude": 1.4713819675427453
+  },
+  {
+   "src": 12,
+   "dst": 17,
+   "excitatory": false,
+   "magnitude": 2.113822993808979
+  },
+  {
+   "src": 12,
+   "dst": 20,
+   "excitatory": true,
+   "magnitude": 2.3064350433553127
+  },
+  {
+   "src": 12,
+   "dst": 31,
+   "excitatory": false,
+   "magnitude": 1.963598586496253
+  },
+  {
+   "src": 12,
+   "dst": 36,
+   "excitatory": true,
+   "magnitude": 2.320546249227386
+  },
+  {
+   "src": 13,
+   "dst": 28,
+   "excitatory": true,
+   "magnitude": 1.9172565355265465
+  },
+  {
+   "src": 14,
+   "dst": 26,
+   "excitatory": false,
+   "magnitude": 1.7916307670496885
+  },
+  {
+   "src": 14,
+   "dst": 31,
+   "excitatory": false,
+   "magnitude": 2.3710680955204073
+  },
+  {
+   "src": 15,
+   "dst": 32,
+   "excitatory": true,
+   "magnitude": 1.5874154353575611
+  },
+  {
+   "src": 15,
+   "dst": 35,
+   "excitatory": true,
+   "magnitude": 2.521363114761362
+  },
+  {
+   "src": 15,
+   "dst": 36,
+   "excitatory": false,
+   "magnitude": 1.4239648226435593
+  },
+  {
+   "src": 16,
+   "dst": 26,
+   "excitatory": true,
+   "magnitude": 1.9873801775384146
+  },
+  {
+   "src": 16,
+   "dst": 31,
+   "excitatory": true,
+   "magnitude": 1.922965220254555
+  },
+  {
+   "src": 17,
+   "dst": 26,
+   "excitatory": true,
+   "magnitude": 2.0395598735014087
+  },
+  {
+   "src": 17,
+   "dst": 34,
+   "excitatory": true,
+   "magnitude": 1.985389153112213
+  },
+  {
+   "src": 18,
+   "dst": 25,
+   "excitatory": false,
+   "magnitude": 4.366285571279014
+  },
+  {
+   "src": 19,
+   "dst": 26,
+   "excitatory": true,
+   "magnitude": 1.9566111460792317
+  },
+  {
+   "src": 19,
+   "dst": 27,
+   "excitatory": true,
+   "magnitude": 1.4348671319511759
+  },
+  {
+   "src": 19,
+   "dst": 31,
+   "excitatory": true,
+   "magnitude": 2.756342233194015
+  },
+  {
+   "src": 20,
+   "dst": 27,
+   "excitatory": false,
+   "magnitude": 3.0490155710633626
+  },
+  {
+   "src": 20,
+   "dst": 28,
+   "excitatory": false,
+   "magnitude": 2.7370148931590856
+  },
+  {
+   "src": 20,
+   "dst": 35,
+   "excitatory": true,
+   "magnitude": 2.493877854907717
+  },
+  {
+   "src": 21,
+   "dst": 26,
+   "excitatory": false,
+   "magnitude": 3.815902253087612
+  },
+  {
+   "src": 22,
+   "dst": 27,
+   "excitatory": true,
+   "magnitude": 4.660874691207607
+  },
+  {
+   "src": 22,
+   "dst": 34,
+   "excitatory": false,
+   "magnitude": 1.3689709666902026
+  },
+  {
+   "src": 23,
+   "dst": 28,
+   "excitatory": true,
+   "magnitude": 3.045873525275063
+  },
+  {
+   "src": 24,
+   "dst": 29,
+   "excitatory": false,
+   "magnitude": 2.948426787629549
+  },
+  {
+   "src": 25,
+   "dst": 35,
+   "excitatory": false,
+   "magnitude": 2.2895740581671373
+  },
+  {
+   "src": 26,
+   "dst": 30,
+   "excitatory": false,
+   "magnitude": 3.1178911825754425
+  },
+  {
+   "src": 26,
+   "dst": 32,
+   "excitatory": true,
+   "magnitude": 2.6411445434537573
+  },
+  {
+   "src": 26,
+   "dst": 36,
+   "excitatory": true,
+   "magnitude": 2.722501586793334
+  },
+  {
+   "src": 27,
+   "dst": 31,
+   "excitatory": true,
+   "magnitude": 2.8771579449628035
+  },
+  {
+   "src": 28,
+   "dst": 32,
+   "excitatory": true,
+   "magnitude": 2.3468205611479154
+  },
+  {
+   "src": 28,
+   "dst": 33,
+   "excitatory": true,
+   "magnitude": 2.704011601483972
+  },
+  {
+   "src": 28,
+   "dst": 35,
+   "excitatory": true,
+   "magnitude": 1.7814610948412395
+  },
+  {
+   "src": 29,
+   "dst": 35,
+   "excitatory": false,
+   "magnitude": 2.6780442383831775
+  },
+  {
+   "src": 30,
+   "dst": 35,
+   "excitatory": true,
+   "magnitude": 2.307144581212921
+  },
+  {
+   "src": 31,
+   "dst": 35,
+   "excitatory": true,
+   "magnitude": 3.0790990833602274
+  },
+  {
+   "src": 32,
+   "dst": 35,
+   "excitatory": false,
+   "magnitude": 1.7521633782221033
+  },
+  {
+   "src": 33,
+   "dst": 36,
+   "excitatory": true,
+   "magnitude": 2.665817477061361
+  }
+ ]
+}

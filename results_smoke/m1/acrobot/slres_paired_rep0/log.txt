@@ -1,0 +1,13 @@
+[M1] task=acrobot net=log/full_p3_acrobot_small_rate_argmax_discrete/rank01_seed05_best.out n_conn=77 w0=2.5 w_max=6.0 engine=slres_paired lambda=17 K=10 threads=16
+gen    0  center=   -83.90  pop mean=   -87.73 best=   -73.30  sigma=0.463    0.10s
+gen    1  center=   -85.40  pop mean=   -87.38 best=   -77.20  sigma=0.530    0.16s  val center=-81.20 m0=-73.60
+gen    2  center=   -79.30  pop mean=   -89.68 best=   -70.10  sigma=0.564    0.15s
+
+=== held-out (20 episodes, original reward) ===
+  M0_shared    mean=   -77.00  sd=   12.13
+  M1_final     mean=   -76.55  sd=   12.31
+  M1_bestval   mean=   -76.95  sd=   12.08
+  M1_final_vs_M0     diff=   +0.45  95% CI [+0.00, +1.30]  better/worse=0.10/0.00
+  M1_bestval_vs_M0   diff=   +0.05  95% CI [+0.00, +0.15]  better/worse=0.05/0.00
+
+throughput: 1788.6 episodes/s on 16 threads; 700 tuning episodes in 0.5s; results in /mnt/c/Users/User/Desktop/Trabajo_Titulo_Source-wann-cpp/finetuning/results_smoke/m1/acrobot/slres_paired_rep0

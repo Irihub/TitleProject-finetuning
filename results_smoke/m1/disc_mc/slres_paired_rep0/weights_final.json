@@ -1,0 +1,486 @@
+{
+ "task": "disc_mc",
+ "net": "log/full_p3_disc_mc_small_rate_argmax_discrete/rank01_seed06_best.out",
+ "override": "screening_full/disc_mc_small_rate_argmax_discrete/p3_configs/rank01_seed06.json",
+ "shared_weight": 8.0,
+ "method": "M1",
+ "engine": "slres_paired",
+ "rep": 0,
+ "which": "final_center",
+ "connections": [
+  {
+   "src": 0,
+   "dst": 7,
+   "excitatory": true,
+   "magnitude": 7.21663789912303
+  },
+  {
+   "src": 1,
+   "dst": 8,
+   "excitatory": false,
+   "magnitude": 6.647459531115911
+  },
+  {
+   "src": 1,
+   "dst": 11,
+   "excitatory": true,
+   "magnitude": 7.571101490031418
+  },
+  {
+   "src": 1,
+   "dst": 14,
+   "excitatory": false,
+   "magnitude": 7.75646830636758
+  },
+  {
+   "src": 1,
+   "dst": 19,
+   "excitatory": true,
+   "magnitude": 6.768812964655822
+  },
+  {
+   "src": 1,
+   "dst": 29,
+   "excitatory": false,
+   "magnitude": 8.31015096908036
+  },
+  {
+   "src": 1,
+   "dst": 34,
+   "excitatory": true,
+   "magnitude": 8.03588891979009
+  },
+  {
+   "src": 1,
+   "dst": 36,
+   "excitatory": true,
+   "magnitude": 7.825883086741574
+  },
+  {
+   "src": 2,
+   "dst": 5,
+   "excitatory": false,
+   "magnitude": 9.232382157216453
+  },
+  {
+   "src": 2,
+   "dst": 7,
+   "excitatory": true,
+   "magnitude": 7.278201794738675
+  },
+  {
+   "src": 2,
+   "dst": 35,
+   "excitatory": true,
+   "magnitude": 8.075069371964876
+  },
+  {
+   "src": 2,
+   "dst": 36,
+   "excitatory": true,
+   "magnitude": 8.531523126877424
+  },
+  {
+   "src": 3,
+   "dst": 6,
+   "excitatory": true,
+   "magnitude": 8.546836001196729
+  },
+  {
+   "src": 3,
+   "dst": 9,
+   "excitatory": true,
+   "magnitude": 8.361106289209252
+  },
+  {
+   "src": 3,
+   "dst": 10,
+   "excitatory": false,
+   "magnitude": 7.910388924519933
+  },
+  {
+   "src": 3,
+   "dst": 18,
+   "excitatory": true,
+   "magnitude": 8.26073733381758
+  },
+  {
+   "src": 3,
+   "dst": 23,
+   "excitatory": true,
+   "magnitude": 8.718295383874997
+  },
+  {
+   "src": 3,
+   "dst": 29,
+   "excitatory": false,
+   "magnitude": 8.64621819703404
+  },
+  {
+   "src": 3,
+   "dst": 36,
+   "excitatory": false,
+   "magnitude": 7.685241007292457
+  },
+  {
+   "src": 4,
+   "dst": 5,
+   "excitatory": false,
+   "magnitude": 7.946870241459066
+  },
+  {
+   "src": 4,
+   "dst": 14,
+   "excitatory": true,
+   "magnitude": 7.212936855845445
+  },
+  {
+   "src": 4,
+   "dst": 36,
+   "excitatory": true,
+   "magnitude": 7.064558898201401
+  },
+  {
+   "src": 5,
+   "dst": 12,
+   "excitatory": true,
+   "magnitude": 7.546819018871339
+  },
+  {
+   "src": 5,
+   "dst": 13,
+   "excitatory": false,
+   "magnitude": 7.059885747149306
+  },
+  {
+   "src": 5,
+   "dst": 17,
+   "excitatory": true,
+   "magnitude": 7.7610086363972925
+  },
+  {
+   "src": 5,
+   "dst": 20,
+   "excitatory": true,
+   "magnitude": 7.785209827216393
+  },
+  {
+   "src": 5,
+   "dst": 21,
+   "excitatory": false,
+   "magnitude": 8.083647447477357
+  },
+  {
+   "src": 5,
+   "dst": 34,
+   "excitatory": true,
+   "magnitude": 7.683904103447331
+  },
+  {
+   "src": 6,
+   "dst": 20,
+   "excitatory": true,
+   "magnitude": 8.324862606380053
+  },
+  {
+   "src": 6,
+   "dst": 31,
+   "excitatory": true,
+   "magnitude": 7.949523877376132
+  },
+  {
+   "src": 7,
+   "dst": 19,
+   "excitatory": true,
+   "magnitude": 8.24607665689757
+  },
+  {
+   "src": 7,
+   "dst": 30,
+   "excitatory": true,
+   "magnitude": 7.39424795992693
+  },
+  {
+   "src": 8,
+   "dst": 14,
+   "excitatory": false,
+   "magnitude": 7.016708882302402
+  },
+  {
+   "src": 9,
+   "dst": 15,
+   "excitatory": true,
+   "magnitude": 7.816226839210761
+  },
+  {
+   "src": 9,
+   "dst": 20,
+   "excitatory": true,
+   "magnitude": 8.421562701629124
+  },
+  {
+   "src": 10,
+   "dst": 15,
+   "excitatory": false,
+   "magnitude": 8.329375249334285
+  },
+  {
+   "src": 11,
+   "dst": 16,
+   "excitatory": true,
+   "magnitude": 7.650195992966953
+  },
+  {
+   "src": 12,
+   "dst": 17,
+   "excitatory": false,
+   "magnitude": 8.043777024715858
+  },
+  {
+   "src": 12,
+   "dst": 18,
+   "excitatory": true,
+   "magnitude": 7.940219494085706
+  },
+  {
+   "src": 13,
+   "dst": 20,
+   "excitatory": false,
+   "magnitude": 7.664746520782146
+  },
+  {
+   "src": 14,
+   "dst": 19,
+   "excitatory": false,
+   "magnitude": 7.259489693578
+  },
+  {
+   "src": 14,
+   "dst": 36,
+   "excitatory": true,
+   "magnitude": 8.321490681782416
+  },
+  {
+   "src": 15,
+   "dst": 18,
+   "excitatory": true,
+   "magnitude": 7.609380438639723
+  },
+  {
+   "src": 16,
+   "dst": 19,
+   "excitatory": false,
+   "magnitude": 8.121956308924553
+  },
+  {
+   "src": 16,
+   "dst": 24,
+   "excitatory": false,
+   "magnitude": 7.63043510903447
+  },
+  {
+   "src": 17,
+   "dst": 20,
+   "excitatory": false,
+   "magnitude": 8.334528193597961
+  },
+  {
+   "src": 17,
+   "dst": 28,
+   "excitatory": true,
+   "magnitude": 8.007963225398528
+  },
+  {
+   "src": 17,
+   "dst": 35,
+   "excitatory": true,
+   "magnitude": 7.9124931053163365
+  },
+  {
+   "src": 17,
+   "dst": 36,
+   "excitatory": false,
+   "magnitude": 7.766321283301405
+  },
+  {
+   "src": 18,
+   "dst": 21,
+   "excitatory": false,
+   "magnitude": 7.260128376150132
+  },
+  {
+   "src": 18,
+   "dst": 22,
+   "excitatory": true,
+   "magnitude": 8.256370827418014
+  },
+  {
+   "src": 18,
+   "dst": 28,
+   "excitatory": true,
+   "magnitude": 8.220151089594061
+  },
+  {
+   "src": 19,
+   "dst": 23,
+   "excitatory": true,
+   "magnitude": 7.77832104383592
+  },
+  {
+   "src": 19,
+   "dst": 24,
+   "excitatory": false,
+   "magnitude": 8.76432714286667
+  },
+  {
+   "src": 19,
+   "dst": 25,
+   "excitatory": true,
+   "magnitude": 7.880256975154349
+  },
+  {
+   "src": 19,
+   "dst": 29,
+   "excitatory": true,
+   "magnitude": 8.439913239167309
+  },
+  {
+   "src": 20,
+   "dst": 26,
+   "excitatory": true,
+   "magnitude": 8.224086401899175
+  },
+  {
+   "src": 20,
+   "dst": 29,
+   "excitatory": true,
+   "magnitude": 8.265097812417036
+  },
+  {
+   "src": 20,
+   "dst": 36,
+   "excitatory": true,
+   "magnitude": 8.098838449839546
+  },
+  {
+   "src": 21,
+   "dst": 27,
+   "excitatory": true,
+   "magnitude": 7.603141095147725
+  },
+  {
+   "src": 21,
+   "dst": 29,
+   "excitatory": true,
+   "magnitude": 7.920125612720795
+  },
+  {
+   "src": 22,
+   "dst": 28,
+   "excitatory": false,
+   "magnitude": 8.318592503036463
+  },
+  {
+   "src": 22,
+   "dst": 35,
+   "excitatory": true,
+   "magnitude": 8.485482175068059
+  },
+  {
+   "src": 23,
+   "dst": 34,
+   "excitatory": true,
+   "magnitude": 8.133925262744764
+  },
+  {
+   "src": 24,
+   "dst": 28,
+   "excitatory": true,
+   "magnitude": 8.111821199775429
+  },
+  {
+   "src": 24,
+   "dst": 29,
+   "excitatory": false,
+   "magnitude": 8.114865041091784
+  },
+  {
+   "src": 25,
+   "dst": 29,
+   "excitatory": true,
+   "magnitude": 6.757350156540474
+  },
+  {
+   "src": 26,
+   "dst": 29,
+   "excitatory": true,
+   "magnitude": 8.053113023292758
+  },
+  {
+   "src": 27,
+   "dst": 35,
+   "excitatory": true,
+   "magnitude": 7.4394889386415235
+  },
+  {
+   "src": 28,
+   "dst": 29,
+   "excitatory": true,
+   "magnitude": 7.317382077039499
+  },
+  {
+   "src": 28,
+   "dst": 30,
+   "excitatory": false,
+   "magnitude": 7.637846520395007
+  },
+  {
+   "src": 28,
+   "dst": 31,
+   "excitatory": true,
+   "magnitude": 8.189174012856528
+  },
+  {
+   "src": 28,
+   "dst": 34,
+   "excitatory": false,
+   "magnitude": 7.77612955382835
+  },
+  {
+   "src": 29,
+   "dst": 31,
+   "excitatory": false,
+   "magnitude": 7.414252066674409
+  },
+  {
+   "src": 30,
+   "dst": 32,
+   "excitatory": true,
+   "magnitude": 8.930669151790381
+  },
+  {
+   "src": 31,
+   "dst": 33,
+   "excitatory": true,
+   "magnitude": 9.647977939057217
+  },
+  {
+   "src": 32,
+   "dst": 33,
+   "excitatory": true,
+   "magnitude": 7.351878755428909
+  },
+  {
+   "src": 32,
+   "dst": 34,
+   "excitatory": true,
+   "magnitude": 7.648778342136765
+  },
+  {
+   "src": 33,
+   "dst": 35,
+   "excitatory": false,
+   "magnitude": 8.105004989680882
+  }
+ ]
+}

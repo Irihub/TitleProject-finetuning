@@ -1,0 +1,122 @@
+{
+ "task": "car",
+ "net": "log/full_p3_car_ttfs_first_spike_discrete/rank00_seed06_best.out",
+ "override": "screening_full/car_ttfs_first_spike_discrete/p3_configs/rank00_seed06.json",
+ "shared_weight": 1.0,
+ "method": "M2",
+ "engine": "oneplus",
+ "rep": 0,
+ "args": {
+  "task": "car",
+  "engine": "oneplus",
+  "rep": 0,
+  "bits": 3,
+  "l0": 4,
+  "init_level": null,
+  "gens": 9999,
+  "budget": 600,
+  "eps": 10,
+  "popsize": null,
+  "sigma0": 1.0,
+  "margin": null,
+  "max_mut": 3,
+  "confirm_eps": 5,
+  "confirm_top": 2,
+  "alpha": 0.05,
+  "min_effect": 0.002,
+  "reward": "original",
+  "val_every": 2,
+  "val_eps": 5,
+  "hold_eps": 20,
+  "threads": 16,
+  "pilot": true,
+  "out": "/mnt/c/Users/User/Desktop/Trabajo_Titulo_Source-wann-cpp/finetuning/results_smoke/m2/car/oneplus_3b_rep0"
+ },
+ "n_conn": 35,
+ "lambda": 16,
+ "delta": 0.25,
+ "best_uniform_level": 4,
+ "uniform_val_means": {
+  "1": 193.4804855478439,
+  "2": 1215.4829856136348,
+  "3": 1235.9595121721654,
+  "4": 1349.853905161678,
+  "5": 1092.8339012308547,
+  "6": 1122.955163502412,
+  "7": 1348.5345109998802
+ },
+ "generations_run": 4,
+ "tune_episodes": 705,
+ "accepted": 0,
+ "total_episodes_incl_val_hold": 840,
+ "wall_seconds_tuning": 4.740697322999999,
+ "wall_seconds_total": 5.233583689,
+ "server_threads": 16,
+ "server_episodes_per_second": 163.42595040117777,
+ "best_val": {
+  "gen": 1,
+  "val_mean": 1349.853905161678,
+  "val_m0": 1349.853905161678
+ },
+ "final_changed_vs_m0": 0,
+ "final_zero": 0,
+ "holdout": {
+  "M0": {
+   "mean": 1355.6262239977518,
+   "std": 320.380912098302
+  },
+  "best_uniform": {
+   "mean": 1355.6262239977518,
+   "std": 320.380912098302
+  },
+  "M2_final": {
+   "mean": 1355.6262239977518,
+   "std": 320.380912098302
+  },
+  "M2_bestval": {
+   "mean": 1355.6262239977518,
+   "std": 320.380912098302
+  },
+  "M2_final_vs_M0": {
+   "mean_diff": 0.0,
+   "se": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "frac_better": 0.0,
+   "frac_worse": 0.0
+  },
+  "M2_bestval_vs_M0": {
+   "mean_diff": 0.0,
+   "se": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "frac_better": 0.0,
+   "frac_worse": 0.0
+  },
+  "M2_bestval_vs_best_uniform": {
+   "mean_diff": 0.0,
+   "se": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "frac_better": 0.0,
+   "frac_worse": 0.0
+  },
+  "best_uniform_vs_M0": {
+   "mean_diff": 0.0,
+   "se": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "frac_better": 0.0,
+   "frac_worse": 0.0
+  }
+ },
+ "final_engine_state": null
+}

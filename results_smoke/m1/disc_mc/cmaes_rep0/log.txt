@@ -1,0 +1,14 @@
+[M1] task=disc_mc net=log/full_p3_disc_mc_small_rate_argmax_discrete/rank01_seed06_best.out n_conn=79 w0=8.0 w_max=16.0 engine=cmaes lambda=17 K=10 threads=16
+gen    0  center=  -102.10  pop mean=  -166.12 best=  -108.50  sigma=0.095    0.09s
+gen    1  center=  -114.90  pop mean=  -132.96 best=   -97.80  sigma=0.092    0.06s  val center=-106.40 m0=-102.20
+gen    2  center=  -104.00  pop mean=  -138.05 best=  -101.80  sigma=0.090    0.07s
+gen    3  center=  -109.30  pop mean=  -123.64 best=   -95.00  sigma=0.088    0.07s  val center=-111.00 m0=-102.20
+
+=== held-out (20 episodes, original reward) ===
+  M0_shared    mean=   -98.75  sd=    7.85
+  M1_final     mean=  -109.90  sd=    3.97
+  M1_bestval   mean=  -106.20  sd=    3.49
+  M1_final_vs_M0     diff=  -11.15  95% CI [-14.00, -8.65]  better/worse=0.00/1.00
+  M1_bestval_vs_M0   diff=   -7.45  95% CI [-11.30, -3.95]  better/worse=0.05/0.85
+
+throughput: 2907.3 episodes/s on 16 threads; 720 tuning episodes in 0.4s; results in /mnt/c/Users/User/Desktop/Trabajo_Titulo_Source-wann-cpp/finetuning/results_smoke/m1/disc_mc/cmaes_rep0

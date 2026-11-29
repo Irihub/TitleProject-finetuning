@@ -1,0 +1,72 @@
+{
+ "task": "disc_mc",
+ "run_key": "disc_mc_small_rate_argmax_discrete",
+ "selected_rank": 1,
+ "eps_per_network": 200,
+ "base_seed": 1400000000,
+ "reward": "original",
+ "date": "2026-11-29",
+ "ranks": {
+  "0": {
+   "n_seeds": 11,
+   "mean_over_seeds": -128.8272727272727,
+   "se_over_seeds": 1.4084576289551567,
+   "min": -133.39,
+   "max": -115.115,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "1": {
+   "n_seeds": 11,
+   "mean_over_seeds": -123.08772727272729,
+   "se_over_seeds": 3.252423597288389,
+   "min": -129.92,
+   "max": -99.17,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "2": {
+   "n_seeds": 11,
+   "mean_over_seeds": -123.90727272727273,
+   "se_over_seeds": 3.2436620272629253,
+   "min": -130.245,
+   "max": -100.44,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ },
+ "episodes_per_s_per_thread": 308.7523141593233
+}

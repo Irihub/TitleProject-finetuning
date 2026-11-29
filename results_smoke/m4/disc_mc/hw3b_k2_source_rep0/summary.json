@@ -1,0 +1,219 @@
+{
+ "task": "disc_mc",
+ "net": "log/full_p3_disc_mc_small_rate_argmax_discrete/rank01_seed06_best.out",
+ "override": "screening_full/disc_mc_small_rate_argmax_discrete/p3_configs/rank01_seed06.json",
+ "shared_weight": 8.0,
+ "method": "M4-HW",
+ "rep": 0,
+ "args": {
+  "task": "disc_mc",
+  "grid": "hw",
+  "values": null,
+  "k": 2,
+  "grouping": "source",
+  "samples": 3,
+  "bits": 3,
+  "l0": 4,
+  "include_zero": false,
+  "screen_eps": 3,
+  "top": 5,
+  "confirm_eps": 5,
+  "hold_eps": 20,
+  "reward": "original",
+  "rep": 0,
+  "threads": 16,
+  "out": "/mnt/c/Users/User/Desktop/Trabajo_Titulo_Source-wann-cpp/finetuning/results_smoke/m4/disc_mc/hw3b_k2_source_rep0"
+ },
+ "n_conn": 79,
+ "U": [
+  2.0,
+  4.0,
+  6.0,
+  8.0,
+  10.0,
+  12.0,
+  14.0
+ ],
+ "delta": 2.0,
+ "n_candidates": 133,
+ "selected_m4": {
+  "grouping": -1,
+  "diagonal": true,
+  "tuple": [
+   8.0,
+   8.0
+  ],
+  "levels": [
+   4,
+   4
+  ],
+  "screen_mean": -103.0
+ },
+ "selected_best_diag": {
+  "grouping": -1,
+  "diagonal": true,
+  "tuple": [
+   8.0,
+   8.0
+  ],
+  "levels": [
+   4,
+   4
+  ],
+  "screen_mean": -103.0
+ },
+ "confirm": [
+  {
+   "grouping": -1,
+   "diagonal": true,
+   "tuple": [
+    8.0,
+    8.0
+   ],
+   "levels": [
+    4,
+    4
+   ],
+   "screen_mean": -103.0,
+   "confirm_mean": -103.2
+  },
+  {
+   "grouping": -1,
+   "diagonal": true,
+   "tuple": [
+    6.0,
+    6.0
+   ],
+   "levels": [
+    3,
+    3
+   ],
+   "screen_mean": -115.33333333333333,
+   "confirm_mean": -115.6
+  },
+  {
+   "grouping": 2,
+   "diagonal": false,
+   "tuple": [
+    6.0,
+    8.0
+   ],
+   "levels": [
+    3,
+    4
+   ],
+   "screen_mean": -104.0,
+   "confirm_mean": -108.8
+  },
+  {
+   "grouping": 0,
+   "diagonal": false,
+   "tuple": [
+    2.0,
+    6.0
+   ],
+   "levels": [
+    1,
+    3
+   ],
+   "screen_mean": -115.33333333333333,
+   "confirm_mean": -115.6
+  },
+  {
+   "grouping": 0,
+   "diagonal": false,
+   "tuple": [
+    2.0,
+    8.0
+   ],
+   "levels": [
+    1,
+    4
+   ],
+   "screen_mean": -115.33333333333333,
+   "confirm_mean": -115.6
+  },
+  {
+   "grouping": 0,
+   "diagonal": false,
+   "tuple": [
+    2.0,
+    10.0
+   ],
+   "levels": [
+    1,
+    5
+   ],
+   "screen_mean": -115.33333333333333,
+   "confirm_mean": -115.6
+  },
+  {
+   "grouping": 0,
+   "diagonal": false,
+   "tuple": [
+    4.0,
+    6.0
+   ],
+   "levels": [
+    2,
+    3
+   ],
+   "screen_mean": -115.33333333333333,
+   "confirm_mean": -115.6
+  }
+ ],
+ "confirm_m0": -103.2,
+ "holdout": {
+  "M0": {
+   "mean": -98.75,
+   "std": 7.846387033130867
+  },
+  "M4": {
+   "mean": -98.75,
+   "std": 7.846387033130867
+  },
+  "best_diag": {
+   "mean": -98.75,
+   "std": 7.846387033130867
+  },
+  "M4_vs_M0": {
+   "mean_diff": 0.0,
+   "se": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "frac_better": 0.0,
+   "frac_worse": 0.0
+  },
+  "M4_vs_best_diag": {
+   "mean_diff": 0.0,
+   "se": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "frac_better": 0.0,
+   "frac_worse": 0.0
+  },
+  "best_diag_vs_M0": {
+   "mean_diff": 0.0,
+   "se": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "frac_better": 0.0,
+   "frac_worse": 0.0
+  }
+ },
+ "episodes": {
+  "screen": 399,
+  "confirm": 40,
+  "hold": 60
+ },
+ "wall_seconds_screen": 0.16237376000000125,
+ "wall_seconds_total": 0.26447708699999595,
+ "server_threads": 16,
+ "server_episodes_per_second": 2695.293237506566
+}

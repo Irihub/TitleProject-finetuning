@@ -1,0 +1,29 @@
+[M3] task=acrobot source=/mnt/c/Users/User/Desktop/Trabajo_Titulo_Source-wann-cpp/finetuning/results_pilot/m1/acrobot/cmaes_rep0/weights_bestval.json n_conn=77 w0=2.5 bits=3 action=discrete threads=16
+calibration: 1763 steps from 20 episodes (source return -88.15); validation: 2242 steps from 30 episodes
+scale search: 35 deltas in [0.2172, 2.5] -> delta=0.508137 (w0/delta=4.920, max|w|/delta=10.998)
+RTN: key=(1.0, 4130.0)  zero-level synapses=7  clipped at top=13  synapses with a floor/ceil choice=62
+round   1: synapse  12 level 2 -> 1  key=(0.0, 4124.0)  (62 moves)
+round   2: synapse  67 level 0 -> 1  key=(0.0, 2976.0)  (62 moves)
+round   3: synapse   6 level 2 -> 3  key=(0.0, 2226.0)  (62 moves)
+round   4: synapse  50 level 2 -> 1  key=(0.0, 1631.0)  (62 moves)
+round   5: synapse  30 level 3 -> 2  key=(0.0, 1460.0)  (62 moves)
+round   6: synapse  25 level 3 -> 2  key=(0.0, 1447.0)  (62 moves)
+round   7: synapse  61 level 1 -> 0  key=(0.0, 1442.0)  (62 moves)
+round   8: synapse  18 level 5 -> 4  key=(0.0, 1441.0)  (62 moves)
+
+M3 changed 8 of 77 levels vs RTN in 9 rounds (594 candidate replays, 6.3s)
+behaviour (action mismatch fraction | count L1 per step):
+  calibration source=0.000|0.00  RTN_max=0.006|0.50  RTN=0.001|0.23  M3=0.000|0.19  M0=0.003|0.63
+  validation  source=0.000|0.00  RTN_max=0.006|0.41  RTN=0.001|0.19  M3=0.000|0.14  M0=0.003|0.51
+held-out (500 episodes, original reward):
+  source  mean=   -78.47  sd=   20.65
+  RTN_max mean=   -80.23  sd=   21.49
+  RTN     mean=   -78.60  sd=   19.82
+  M3      mean=   -78.27  sd=   19.19
+  M0      mean=   -78.28  sd=   18.92
+  M3_vs_RTN       diff=   +0.33  95% CI [-0.31, +1.03]
+  RTN_vs_RTN_max  diff=   +1.63  95% CI [+0.15, +3.14]
+  RTN_vs_source   diff=   -0.12  95% CI [-0.61, +0.37]
+  M3_vs_source    diff=   +0.21  95% CI [-0.28, +0.81]
+  M3_vs_M0        diff=   +0.02  95% CI [-1.39, +1.36]
+results in /mnt/c/Users/User/Desktop/Trabajo_Titulo_Source-wann-cpp/finetuning/results_pilot/m3/acrobot/cmaes_rep0-bestval_3b_rep0

@@ -1,0 +1,20 @@
+[M4] task=disc_mc grid=hw U=[2.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.0] k=2 grouping=source samples=3 candidates=133 group sizes=[[31, 48], [42, 37], [38, 41]] threads=16
+screening: 133 x 200 episodes in 9.8s; best diag=-99.53  best non-diag=-108.56
+  confirm  diag  u=[8.0, 8.0]  screen=   -99.53  confirm=   -99.17
+  confirm  diag  u=[2.0, 2.0]  screen=  -116.89  confirm=  -116.92
+  confirm  g2    u=[6.0, 8.0]  screen=  -108.56  confirm=  -107.27
+  confirm  g0    u=[4.0, 2.0]  screen=  -116.89  confirm=  -116.92
+  confirm  g0    u=[6.0, 2.0]  screen=  -116.89  confirm=  -116.92
+  confirm  g0    u=[8.0, 2.0]  screen=  -116.89  confirm=  -116.92
+  confirm  g0    u=[10.0, 2.0]  screen=  -116.89  confirm=  -116.92
+  confirm  M0       u=[8.0]  confirm=   -99.17
+
+M4 selected: diagonal (no grouping gain) u=[8.0, 8.0] levels=[4, 4]
+held-out (500 episodes, original reward):
+  M0        mean=   -98.83  sd=    7.54
+  M4        mean=   -98.83  sd=    7.54
+  best_diag mean=   -98.83  sd=    7.54
+  M4_vs_M0         diff=   +0.00  95% CI [+0.00, +0.00]
+  M4_vs_best_diag  diff=   +0.00  95% CI [+0.00, +0.00]
+  best_diag_vs_M0  diff=   +0.00  95% CI [+0.00, +0.00]
+episodes: screen 26600, confirm 2400, hold 1500; 11.0s total; results in /mnt/c/Users/User/Desktop/Trabajo_Titulo_Source-wann-cpp/finetuning/results_pilot/m4/disc_mc/hw3b_k2_source_rep0

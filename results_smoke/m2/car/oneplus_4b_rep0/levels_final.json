@@ -1,0 +1,259 @@
+{
+ "task": "car",
+ "net": "log/full_p3_car_ttfs_first_spike_discrete/rank00_seed06_best.out",
+ "override": "screening_full/car_ttfs_first_spike_discrete/p3_configs/rank00_seed06.json",
+ "shared_weight": 1.0,
+ "method": "M2",
+ "engine": "oneplus",
+ "rep": 0,
+ "which": "final_center",
+ "bits": 4,
+ "delta": 0.125,
+ "connections": [
+  {
+   "src": 1,
+   "dst": 11,
+   "excitatory": true,
+   "level": 8,
+   "magnitude": 1.0
+  },
+  {
+   "src": 2,
+   "dst": 11,
+   "excitatory": false,
+   "level": 8,
+   "magnitude": 1.0
+  },
+  {
+   "src": 2,
+   "dst": 12,
+   "excitatory": false,
+   "level": 8,
+   "magnitude": 1.0
+  },
+  {
+   "src": 3,
+   "dst": 10,
+   "excitatory": false,
+   "level": 8,
+   "magnitude": 1.0
+  },
+  {
+   "src": 4,
+   "dst": 16,
+   "excitatory": true,
+   "level": 8,
+   "magnitude": 1.0
+  },
+  {
+   "src": 4,
+   "dst": 17,
+   "excitatory": false,
+   "level": 8,
+   "magnitude": 1.0
+  },
+  {
+   "src": 5,
+   "dst": 13,
+   "excitatory": true,
+   "level": 8,
+   "magnitude": 1.0
+  },
+  {
+   "src": 5,
+   "dst": 15,
+   "excitatory": true,
+   "level": 8,
+   "magnitude": 1.0
+  },
+  {
+   "src": 5,
+   "dst": 21,
+   "excitatory": true,
+   "level": 8,
+   "magnitude": 1.0
+  },
+  {
+   "src": 6,
+   "dst": 10,
+   "excitatory": false,
+   "level": 8,
+   "magnitude": 1.0
+  },
+  {
+   "src": 6,
+   "dst": 14,
+   "excitatory": false,
+   "level": 8,
+   "magnitude": 1.0
+  },
+  {
+   "src": 6,
+   "dst": 19,
+   "excitatory": true,
+   "level": 8,
+   "magnitude": 1.0
+  },
+  {
+   "src": 8,
+   "dst": 20,
+   "excitatory": true,
+   "level": 8,
+   "magnitude": 1.0
+  },
+  {
+   "src": 9,
+   "dst": 13,
+   "excitatory": false,
+   "level": 8,
+   "magnitude": 1.0
+  },
+  {
+   "src": 9,
+   "dst": 26,
+   "excitatory": true,
+   "level": 8,
+   "magnitude": 1.0
+  },
+  {
+   "src": 10,
+   "dst": 16,
+   "excitatory": true,
+   "level": 8,
+   "magnitude": 1.0
+  },
+  {
+   "src": 11,
+   "dst": 17,
+   "excitatory": true,
+   "level": 8,
+   "magnitude": 1.0
+  },
+  {
+   "src": 11,
+   "dst": 19,
+   "excitatory": false,
+   "level": 8,
+   "magnitude": 1.0
+  },
+  {
+   "src": 12,
+   "dst": 18,
+   "excitatory": false,
+   "level": 8,
+   "magnitude": 1.0
+  },
+  {
+   "src": 13,
+   "dst": 19,
+   "excitatory": false,
+   "level": 8,
+   "magnitude": 1.0
+  },
+  {
+   "src": 14,
+   "dst": 19,
+   "excitatory": true,
+   "level": 8,
+   "magnitude": 1.0
+  },
+  {
+   "src": 15,
+   "dst": 20,
+   "excitatory": true,
+   "level": 8,
+   "magnitude": 1.0
+  },
+  {
+   "src": 16,
+   "dst": 25,
+   "excitatory": false,
+   "level": 8,
+   "magnitude": 1.0
+  },
+  {
+   "src": 17,
+   "dst": 21,
+   "excitatory": false,
+   "level": 8,
+   "magnitude": 1.0
+  },
+  {
+   "src": 18,
+   "dst": 22,
+   "excitatory": false,
+   "level": 8,
+   "magnitude": 1.0
+  },
+  {
+   "src": 18,
+   "dst": 23,
+   "excitatory": true,
+   "level": 8,
+   "magnitude": 1.0
+  },
+  {
+   "src": 18,
+   "dst": 25,
+   "excitatory": true,
+   "level": 8,
+   "magnitude": 1.0
+  },
+  {
+   "src": 19,
+   "dst": 24,
+   "excitatory": true,
+   "level": 8,
+   "magnitude": 1.0
+  },
+  {
+   "src": 20,
+   "dst": 23,
+   "excitatory": true,
+   "level": 8,
+   "magnitude": 1.0
+  },
+  {
+   "src": 21,
+   "dst": 24,
+   "excitatory": true,
+   "level": 8,
+   "magnitude": 1.0
+  },
+  {
+   "src": 21,
+   "dst": 25,
+   "excitatory": true,
+   "level": 8,
+   "magnitude": 1.0
+  },
+  {
+   "src": 22,
+   "dst": 26,
+   "excitatory": false,
+   "level": 8,
+   "magnitude": 1.0
+  },
+  {
+   "src": 23,
+   "dst": 24,
+   "excitatory": false,
+   "level": 8,
+   "magnitude": 1.0
+  },
+  {
+   "src": 23,
+   "dst": 25,
+   "excitatory": true,
+   "level": 8,
+   "magnitude": 1.0
+  },
+  {
+   "src": 24,
+   "dst": 25,
+   "excitatory": true,
+   "level": 8,
+   "magnitude": 1.0
+  }
+ ]
+}

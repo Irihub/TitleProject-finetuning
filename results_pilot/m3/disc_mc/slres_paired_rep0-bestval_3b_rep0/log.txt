@@ -1,0 +1,21 @@
+[M3] task=disc_mc source=/mnt/c/Users/User/Desktop/Trabajo_Titulo_Source-wann-cpp/finetuning/results_pilot/m1/disc_mc/slres_paired_rep0/weights_bestval.json n_conn=79 w0=8.0 bits=3 action=discrete threads=16
+calibration: 1973 steps from 20 episodes (source return -98.65); validation: 2938 steps from 30 episodes
+scale search: 35 deltas in [1.13, 8] -> delta=1.14286 (w0/delta=7.000, max|w|/delta=8.889)
+RTN: key=(0.0, 143.0)  zero-level synapses=0  clipped at top=18  synapses with a floor/ceil choice=43
+
+M3 changed 0 of 79 levels vs RTN in 1 rounds (79 candidate replays, 0.5s)
+behaviour (action mismatch fraction | count L1 per step):
+  calibration source=0.000|0.00  RTN_max=0.148|0.30  RTN=0.000|0.00  M3=0.000|0.00  M0=0.004|0.00
+  validation  source=0.000|0.00  RTN_max=0.140|0.29  RTN=0.000|0.00  M3=0.000|0.00  M0=0.008|0.01
+held-out (500 episodes, original reward):
+  source  mean=   -98.48  sd=    7.43
+  RTN_max mean=  -116.98  sd=   12.24
+  RTN     mean=   -98.48  sd=    7.43
+  M3      mean=   -98.48  sd=    7.43
+  M0      mean=   -98.83  sd=    7.54
+  M3_vs_RTN       diff=   +0.00  95% CI [+0.00, +0.00]
+  RTN_vs_RTN_max  diff=  +18.51  95% CI [+16.99, +20.10]
+  RTN_vs_source   diff=   +0.00  95% CI [+0.00, +0.00]
+  M3_vs_source    diff=   +0.00  95% CI [+0.00, +0.00]
+  M3_vs_M0        diff=   +0.35  95% CI [+0.30, +0.40]
+results in /mnt/c/Users/User/Desktop/Trabajo_Titulo_Source-wann-cpp/finetuning/results_pilot/m3/disc_mc/slres_paired_rep0-bestval_3b_rep0

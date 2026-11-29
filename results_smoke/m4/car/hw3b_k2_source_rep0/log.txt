@@ -1,0 +1,20 @@
+[M4] task=car grid=hw U=[0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75] k=2 grouping=source samples=3 candidates=133 group sizes=[[13, 22], [19, 16], [13, 22]] threads=16
+screening: 133 x 3 episodes in 2.8s; best diag=1435.82  best non-diag=1461.86
+  confirm  diag  u=[1.25, 1.25]  screen=  1435.82  confirm=  1493.17
+  confirm  diag  u=[1.0, 1.0]  screen=  1389.00  confirm=  1465.11
+  confirm  g0    u=[1.0, 1.25]  screen=  1461.86  confirm=  1504.81
+  confirm  g2    u=[1.0, 1.25]  screen=  1461.86  confirm=  1504.81
+  confirm  g0    u=[1.75, 1.5]  screen=  1460.64  confirm=  1496.54
+  confirm  g2    u=[1.0, 1.75]  screen=  1456.09  confirm=  1320.13
+  confirm  g1    u=[1.5, 0.5]  screen=  1446.45  confirm=  1514.47
+  confirm  M0       u=[1.0]  confirm=  1465.11
+
+M4 selected: grouping 1 u=[1.5, 0.5] levels=[6, 2]
+held-out (20 episodes, original reward):
+  M0        mean=  1355.63  sd=  320.38
+  M4        mean=  1227.69  sd=  418.13
+  best_diag mean=  1346.08  sd=  371.95
+  M4_vs_M0         diff= -127.94  95% CI [-344.25, +94.29]
+  M4_vs_best_diag  diff= -118.39  95% CI [-325.00, +93.44]
+  best_diag_vs_M0  diff=   -9.54  95% CI [-105.63, +43.93]
+episodes: screen 399, confirm 40, hold 60; 3.6s total; results in /mnt/c/Users/User/Desktop/Trabajo_Titulo_Source-wann-cpp/finetuning/results_smoke/m4/car/hw3b_k2_source_rep0

@@ -1,0 +1,69 @@
+{
+  "_comment": "The networks chosen for fine-tuning (FINE_TUNING_PLAN.md). Paths are relative to ../og-wann-cpp, which is the server's working directory. 'wi' is the training-best shared-weight index (same as the .wi file).",
+  "car": {
+    "run_key": "car_ttfs_first_spike_discrete",
+    "net": "log/full_p3_car_ttfs_first_spike_discrete/rank00_seed06_best.out",
+    "base": "p/car_snn.json",
+    "override": "screening_full/car_ttfs_first_spike_discrete/p3_configs/rank00_seed06.json",
+    "wi": 1,
+    "rank": 2,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "selection": "configs/selection/car.json"
+  },
+  "disc_mc": {
+    "run_key": "disc_mc_small_rate_argmax_discrete",
+    "net": "log/full_p3_disc_mc_small_rate_argmax_discrete/rank01_seed06_best.out",
+    "base": "p/disc_mc_snn.json",
+    "override": "screening_full/disc_mc_small_rate_argmax_discrete/p3_configs/rank01_seed06.json",
+    "wi": 5,
+    "rank": 1,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "selection": "configs/selection/disc_mc.json"
+  },
+  "acrobot": {
+    "run_key": "acrobot_small_rate_argmax_discrete",
+    "net": "log/full_p3_acrobot_small_rate_argmax_discrete/rank01_seed05_best.out",
+    "base": "p/acrobot_snn.json",
+    "override": "screening_full/acrobot_small_rate_argmax_discrete/p3_configs/rank01_seed05.json",
+    "wi": 4,
+    "rank": 0,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "selection": "configs/selection/acrobot.json"
+  }
+}

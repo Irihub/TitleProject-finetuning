@@ -1,0 +1,17 @@
+[M2] task=car engine=oneplus n_conn=35 w0=1.0 bits=4 delta=0.125 (level 8 = w0) start level=8 threads=16
+uniform levels on validation: 1:-21.6  2:193.5  3:1177.3  4:1215.5  5:1156.0  6:1236.0  7:1338.4  8:1349.9  9:1220.3  10:1092.8  11:1177.2  12:1123.0  13:1123.0  14:1348.5  15:1189.9  -> best uniform level 8
+gen    0  center=  1105.90  pop mean=  1121.49 best=  1272.90  accepted=0  changed=0 zero=0   1.04s
+gen    1  center=  1297.79  pop mean=  1192.07 best=  1297.79  accepted=0  changed=0 zero=0   1.15s  val center=1349.85 m0=1349.85
+gen    2  center=  1178.65  pop mean=  1119.29 best=  1178.65  accepted=0  changed=0 zero=0   0.94s
+gen    3  center=  1290.03  pop mean=  1290.03 best=  1290.03  accepted=0  changed=0 zero=0   1.13s  val center=1349.85 m0=1349.85
+
+=== held-out (20 episodes, original reward) ===
+  M0           mean=  1355.63  sd=  320.38
+  best_uniform mean=  1355.63  sd=  320.38
+  M2_final     mean=  1355.63  sd=  320.38
+  M2_bestval   mean=  1355.63  sd=  320.38
+  M2_final_vs_M0              diff=   +0.00  95% CI [+0.00, +0.00]
+  M2_bestval_vs_M0            diff=   +0.00  95% CI [+0.00, +0.00]
+  M2_bestval_vs_best_uniform  diff=   +0.00  95% CI [+0.00, +0.00]
+
+throughput: 164.0 episodes/s on 16 threads; 695 tuning episodes in 4.8s; results in /mnt/c/Users/User/Desktop/Trabajo_Titulo_Source-wann-cpp/finetuning/results_smoke/m2/car/oneplus_4b_rep0

@@ -1,0 +1,88 @@
+task,block,kind,a,b,diff,ci_lo,ci_hi,bonf_lo,bonf_hi,m,bonf_sig,frac_better,frac_worse,n_eps,reps,rep_sd,test,p,min_p,n_used,p_sig,n_too_small
+car,A,Per-connection vs few shared weights,M1 cmaes (best-val),M4 k=2 (wann grid),23.117829048940067,-2.6206673790249186,48.52481516137089,-11.030510257058475,55.8831779292202,5,False,0.804,0.136,500,1,,Mann-Whitney,,,1,,True
+car,A,Per-connection vs few shared weights,M1 slres (best-val),M4 k=2 (wann grid),19.281438932682548,-3.0051928636984107,40.991710100092064,-9.956489919782324,47.47777510485312,5,False,0.794,0.146,500,1,,Mann-Whitney,,,1,,True
+car,A,Per-connection vs few shared weights,M1 slres_paired (best-val),M4 k=2 (wann grid),6.757283463241445,-20.6013888992973,33.42534854715872,-29.661491671175487,41.65974778801435,5,False,0.79,0.15,500,1,,Mann-Whitney,,,1,,True
+car,A,M1 engine,M1 slres (best-val),M1 cmaes (best-val),-3.8363901162575296,-29.146681127728836,21.53275211074666,-37.06032174867312,29.917078303017156,5,False,0.188,0.752,500,1,,Mann-Whitney,,,1,,True
+car,A,M1 engine,M1 slres_paired (best-val),M1 cmaes (best-val),-16.360545585698627,-42.399090087982906,9.126464952382316,-50.46600537699343,16.672144480323567,5,False,0.526,0.414,500,1,,Mann-Whitney,,,1,,True
+car,odin,1 Quantization,M3 of M1 cmaes,RTN of M1 cmaes,0.0,0.0,0.0,0.0,0.0,12,False,0.0,0.0,500,1,,Wilcoxon,,,1,,True
+car,odin,1 Quantization,M3 of M1 slres,RTN of M1 slres,0.0,0.0,0.0,0.0,0.0,12,False,0.0,0.0,500,1,,Wilcoxon,,,1,,True
+car,odin,1 Quantization,M3 of M1 slres_paired,RTN of M1 slres_paired,8.006243197205137,-19.404679556284275,34.417023353185535,-32.90990819558493,44.86381569833223,12,False,0.876,0.124,500,1,,Wilcoxon,,,1,,True
+car,odin,2 When to quantize,M2 cmawm (best-val),M3 of M1 cmaes,35.10639466205347,14.532337015998571,54.57532934106767,4.7770595788181645,62.93752087664436,12,True,0.92,0.08,500,1,,Mann-Whitney,,,1,,True
+car,odin,2 When to quantize,M2 cmawm (best-val),M3 of M1 slres,30.270581569078683,10.236255908508904,51.19914013489005,0.3856733536855207,61.13542600602438,12,True,0.454,0.486,500,1,,Mann-Whitney,,,1,,True
+car,odin,2 When to quantize,M2 cmawm (best-val),M3 of M1 slres_paired,27.100151464848334,6.418026501836722,48.47074241469829,-1.7472723486995807,57.02439263451285,12,False,0.142,0.752,500,1,,Mann-Whitney,,,1,,True
+car,odin,M2 engine,M2 oneplus (best-val),M2 cmawm (best-val),-16.6138230526766,-32.356188743974506,-1.4685751223771717,-39.68858772769041,6.58759410801951,12,False,0.334,0.606,500,1,,Mann-Whitney,,,1,,True
+car,odin,3 Parameters under HW,M4-HW k=2,M2 cmawm (best-val),-30.388282114498274,-50.41598394088186,-11.775821069884056,-58.943918571973136,-3.9652913783571586,12,True,0.524,0.416,500,1,,Mann-Whitney,,,1,,True
+car,odin,4 Cost of the hardware,M3 of M1 cmaes,M1 cmaes (best-val),-14.425464921962059,-39.97712873546852,12.844595262299071,-51.90062672987741,26.270628588969576,12,False,0.114,0.886,500,1,,Wilcoxon,,,1,,True
+car,odin,4 Cost of the hardware,M3 of M1 slres,M1 slres (best-val),-5.753261712729746,-21.845344754218587,9.981240796484718,-28.55586808086929,17.55571897211057,12,False,0.5,0.396,500,1,,Wilcoxon,,,1,,True
+car,odin,4 Cost of the hardware,M3 of M1 slres_paired,M1 slres_paired (best-val),9.941323860941706,-16.74376406473977,36.78190741100727,-28.000228284712655,49.94048596109784,12,False,0.454,0.486,500,1,,Wilcoxon,,,1,,True
+car,odin,4 Cost of the hardware,M4-HW k=2,M4 k=2 (wann grid),13.410476674533207,-3.9265095933424567,29.949952614172464,-11.61684483892879,37.23836567944713,12,False,0.742,0.146,500,1,,Wilcoxon,,,1,,True
+car,spinnaker2,1 Quantization,M3 of M1 cmaes,RTN of M1 cmaes,0.0,0.0,0.0,0.0,0.0,12,False,0.0,0.0,500,1,,Wilcoxon,,,1,,True
+car,spinnaker2,1 Quantization,M3 of M1 slres,RTN of M1 slres,0.0,0.0,0.0,0.0,0.0,12,False,0.0,0.0,500,1,,Wilcoxon,,,1,,True
+car,spinnaker2,1 Quantization,M3 of M1 slres_paired,RTN of M1 slres_paired,0.0,0.0,0.0,0.0,0.0,12,False,0.0,0.0,500,1,,Wilcoxon,,,1,,True
+car,spinnaker2,2 When to quantize,M2 cmawm (best-val),M3 of M1 cmaes,23.211693607422827,3.381151303769137,43.61172091784511,-5.462523312587863,54.782323624531394,12,False,0.152,0.742,500,1,,Mann-Whitney,,,1,,True
+car,spinnaker2,2 When to quantize,M2 cmawm (best-val),M3 of M1 slres,27.048083723680364,8.18692691623342,46.72107218097002,-0.12333404220625223,55.56941116195339,12,False,0.57,0.37,500,1,,Mann-Whitney,,,1,,True
+car,spinnaker2,2 When to quantize,M2 cmawm (best-val),M3 of M1 slres_paired,22.958249305973048,4.5708678282755715,43.187820045860065,-3.8859681193523024,52.56829278863164,12,False,0.154,0.74,500,1,,Mann-Whitney,,,1,,True
+car,spinnaker2,M2 engine,M2 oneplus (best-val),M2 cmawm (best-val),-46.3295226563629,-65.47931111873808,-27.935579058157078,-73.80640482932517,-19.82767376930195,12,True,0.144,0.796,500,1,,Mann-Whitney,,,1,,True
+car,spinnaker2,3 Parameters under HW,M4-HW k=2,M2 cmawm (best-val),-23.896892905474463,-43.11806197493285,-5.5608243018545975,-52.425088065198054,2.7652683235146354,12,False,0.422,0.518,500,1,,Mann-Whitney,,,1,,True
+car,spinnaker2,4 Cost of the hardware,M3 of M1 cmaes,M1 cmaes (best-val),0.0,0.0,0.0,0.0,0.0,12,False,0.0,0.0,500,1,,Wilcoxon,,,1,,True
+car,spinnaker2,4 Cost of the hardware,M3 of M1 slres,M1 slres (best-val),0.0,0.0,0.0,0.0,0.0,12,False,0.0,0.0,500,1,,Wilcoxon,,,1,,True
+car,spinnaker2,4 Cost of the hardware,M3 of M1 slres_paired,M1 slres_paired (best-val),16.613989887148406,-7.222556118998201,40.71422486781253,-18.41104123118217,52.727485912890955,12,False,0.356,0.584,500,1,,Wilcoxon,,,1,,True
+car,spinnaker2,4 Cost of the hardware,M4-HW k=2,M4 k=2 (wann grid),22.43262975088844,8.359378067189212,36.43535328791047,1.3194734162155881,42.644384289489786,12,True,0.788,0.1,500,1,,Wilcoxon,,,1,,True
+disc_mc,A,Per-connection vs few shared weights,M1 cmaes (best-val),M4 k=2 (wann grid),0.408,0.334,0.494,0.314,0.524,5,True,0.33,0.0,500,1,,Mann-Whitney,,,1,,True
+disc_mc,A,Per-connection vs few shared weights,M1 slres (best-val),M4 k=2 (wann grid),0.35,0.304,0.396,0.292,0.412,5,True,0.324,0.0,500,1,,Mann-Whitney,,,1,,True
+disc_mc,A,Per-connection vs few shared weights,M1 slres_paired (best-val),M4 k=2 (wann grid),0.35,0.304,0.396,0.292,0.412,5,True,0.324,0.0,500,1,,Mann-Whitney,,,1,,True
+disc_mc,A,M1 engine,M1 slres (best-val),M1 cmaes (best-val),-0.058,-0.136,0.0,-0.162,0.0,5,False,0.0,0.006,500,1,,Mann-Whitney,,,1,,True
+disc_mc,A,M1 engine,M1 slres_paired (best-val),M1 cmaes (best-val),-0.058,-0.136,0.0,-0.162,0.0,5,False,0.0,0.006,500,1,,Mann-Whitney,,,1,,True
+disc_mc,odin,1 Quantization,M3 of M1 cmaes,RTN of M1 cmaes,0.0,0.0,0.0,0.0,0.0,12,False,0.0,0.0,500,1,,Wilcoxon,,,1,,True
+disc_mc,odin,1 Quantization,M3 of M1 slres,RTN of M1 slres,0.0,0.0,0.0,0.0,0.0,12,False,0.0,0.0,500,1,,Wilcoxon,,,1,,True
+disc_mc,odin,1 Quantization,M3 of M1 slres_paired,RTN of M1 slres_paired,0.0,0.0,0.0,0.0,0.0,12,False,0.0,0.0,500,1,,Wilcoxon,,,1,,True
+disc_mc,odin,2 When to quantize,M2 cmawm (best-val),M3 of M1 cmaes,0.0,0.0,0.0,0.0,0.0,12,False,0.0,0.0,500,1,,Mann-Whitney,,,1,,True
+disc_mc,odin,2 When to quantize,M2 cmawm (best-val),M3 of M1 slres,0.0,0.0,0.0,0.0,0.0,12,False,0.0,0.0,500,1,,Mann-Whitney,,,1,,True
+disc_mc,odin,2 When to quantize,M2 cmawm (best-val),M3 of M1 slres_paired,0.0,0.0,0.0,0.0,0.0,12,False,0.0,0.0,500,1,,Mann-Whitney,,,1,,True
+disc_mc,odin,M2 engine,M2 oneplus (best-val),M2 cmawm (best-val),0.0,0.0,0.0,0.0,0.0,12,False,0.0,0.0,500,1,,Mann-Whitney,,,1,,True
+disc_mc,odin,3 Parameters under HW,M4-HW k=2,M2 cmawm (best-val),-0.35,-0.396,-0.304,-0.418,-0.284,12,True,0.0,0.324,500,1,,Mann-Whitney,,,1,,True
+disc_mc,odin,4 Cost of the hardware,M3 of M1 cmaes,M1 cmaes (best-val),-0.058,-0.136,0.0,-0.17433750000000015,0.0,12,False,0.0,0.006,500,1,,Wilcoxon,,,1,,True
+disc_mc,odin,4 Cost of the hardware,M3 of M1 slres,M1 slres (best-val),0.0,0.0,0.0,0.0,0.0,12,False,0.0,0.0,500,1,,Wilcoxon,,,1,,True
+disc_mc,odin,4 Cost of the hardware,M3 of M1 slres_paired,M1 slres_paired (best-val),0.0,0.0,0.0,0.0,0.0,12,False,0.0,0.0,500,1,,Wilcoxon,,,1,,True
+disc_mc,odin,4 Cost of the hardware,M4-HW k=2,M4 k=2 (wann grid),0.0,0.0,0.0,0.0,0.0,12,False,0.0,0.0,500,1,,Wilcoxon,,,1,,True
+disc_mc,spinnaker2,1 Quantization,M3 of M1 cmaes,RTN of M1 cmaes,0.0,0.0,0.0,0.0,0.0,12,False,0.0,0.0,500,1,,Wilcoxon,,,1,,True
+disc_mc,spinnaker2,1 Quantization,M3 of M1 slres,RTN of M1 slres,0.0,0.0,0.0,0.0,0.0,12,False,0.0,0.0,500,1,,Wilcoxon,,,1,,True
+disc_mc,spinnaker2,1 Quantization,M3 of M1 slres_paired,RTN of M1 slres_paired,0.0,0.0,0.0,0.0,0.0,12,False,0.0,0.0,500,1,,Wilcoxon,,,1,,True
+disc_mc,spinnaker2,2 When to quantize,M2 cmawm (best-val),M3 of M1 cmaes,-0.058,-0.136,0.0,-0.17433750000000015,0.0,12,False,0.0,0.006,500,1,,Mann-Whitney,,,1,,True
+disc_mc,spinnaker2,2 When to quantize,M2 cmawm (best-val),M3 of M1 slres,0.0,0.0,0.0,0.0,0.0,12,False,0.0,0.0,500,1,,Mann-Whitney,,,1,,True
+disc_mc,spinnaker2,2 When to quantize,M2 cmawm (best-val),M3 of M1 slres_paired,0.0,0.0,0.0,0.0,0.0,12,False,0.0,0.0,500,1,,Mann-Whitney,,,1,,True
+disc_mc,spinnaker2,M2 engine,M2 oneplus (best-val),M2 cmawm (best-val),0.0,0.0,0.0,0.0,0.0,12,False,0.0,0.0,500,1,,Mann-Whitney,,,1,,True
+disc_mc,spinnaker2,3 Parameters under HW,M4-HW k=2,M2 cmawm (best-val),-0.35,-0.396,-0.304,-0.418,-0.284,12,True,0.0,0.324,500,1,,Mann-Whitney,,,1,,True
+disc_mc,spinnaker2,4 Cost of the hardware,M3 of M1 cmaes,M1 cmaes (best-val),0.0,0.0,0.0,0.0,0.0,12,False,0.0,0.0,500,1,,Wilcoxon,,,1,,True
+disc_mc,spinnaker2,4 Cost of the hardware,M3 of M1 slres,M1 slres (best-val),0.0,0.0,0.0,0.0,0.0,12,False,0.0,0.0,500,1,,Wilcoxon,,,1,,True
+disc_mc,spinnaker2,4 Cost of the hardware,M3 of M1 slres_paired,M1 slres_paired (best-val),0.0,0.0,0.0,0.0,0.0,12,False,0.0,0.0,500,1,,Wilcoxon,,,1,,True
+disc_mc,spinnaker2,4 Cost of the hardware,M4-HW k=2,M4 k=2 (wann grid),0.0,0.0,0.0,0.0,0.0,12,False,0.0,0.0,500,1,,Wilcoxon,,,1,,True
+acrobot,A,Per-connection vs few shared weights,M1 cmaes (best-val),M4 k=2 (wann grid),0.754,-1.1080499999999998,2.568,-1.7240099999999998,3.1880299999999955,5,False,0.224,0.168,500,1,,Mann-Whitney,,,1,,True
+acrobot,A,Per-connection vs few shared weights,M1 slres (best-val),M4 k=2 (wann grid),0.726,-0.7880999999999991,2.186,-1.3080299999999998,2.6720399999999938,5,False,0.174,0.19,500,1,,Mann-Whitney,,,1,,True
+acrobot,A,Per-connection vs few shared weights,M1 slres_paired (best-val),M4 k=2 (wann grid),0.926,-0.18004999999999954,2.034,-0.55601,2.354,5,False,0.108,0.104,500,1,,Mann-Whitney,,,1,,True
+acrobot,A,M1 engine,M1 slres (best-val),M1 cmaes (best-val),-0.028,-1.7920499999999997,1.7281499999999979,-2.3700699999999992,2.25205999999999,5,False,0.156,0.218,500,1,,Mann-Whitney,,,1,,True
+acrobot,A,M1 engine,M1 slres_paired (best-val),M1 cmaes (best-val),0.172,-1.324,1.7700499999999992,-1.842,2.2820199999999966,5,False,0.126,0.174,500,1,,Mann-Whitney,,,1,,True
+acrobot,odin,1 Quantization,M3 of M1 cmaes,RTN of M1 cmaes,0.33,-0.306,1.034,-0.5840250000000009,1.4086750000000028,12,False,0.038,0.026,500,1,,Wilcoxon,,,1,,True
+acrobot,odin,1 Quantization,M3 of M1 slres,RTN of M1 slres,0.884,0.13,1.872,-0.08101250000000045,2.492675000000003,12,False,0.044,0.038,500,1,,Wilcoxon,,,1,,True
+acrobot,odin,1 Quantization,M3 of M1 slres_paired,RTN of M1 slres_paired,0.0,0.0,0.0,0.0,0.0,12,False,0.0,0.0,500,1,,Wilcoxon,,,1,,True
+acrobot,odin,2 When to quantize,M2 cmawm (best-val),M3 of M1 cmaes,-0.1,-1.326,1.192,-1.9,1.8103375000000015,12,False,0.072,0.098,500,1,,Mann-Whitney,,,1,,True
+acrobot,odin,2 When to quantize,M2 cmawm (best-val),M3 of M1 slres,0.132,-1.15,1.4080499999999991,-1.8020250000000009,2.0490125000000043,12,False,0.132,0.106,500,1,,Mann-Whitney,,,1,,True
+acrobot,odin,2 When to quantize,M2 cmawm (best-val),M3 of M1 slres_paired,-0.076,-1.186,0.88,-1.7863375000000001,1.2570125000000043,12,False,0.072,0.058,500,1,,Mann-Whitney,,,1,,True
+acrobot,odin,M2 engine,M2 oneplus (best-val),M2 cmawm (best-val),-0.358,-1.624,0.9300499999999993,-2.2070125000000003,1.5970125000000044,12,False,0.108,0.102,500,1,,Mann-Whitney,,,1,,True
+acrobot,odin,3 Parameters under HW,M4-HW k=2,M2 cmawm (best-val),-0.23,-1.7521499999999988,1.278,-2.5686750000000003,1.992750000000029,12,False,0.112,0.106,500,1,,Mann-Whitney,,,1,,True
+acrobot,odin,4 Cost of the hardware,M3 of M1 cmaes,M1 cmaes (best-val),0.206,-0.282,0.8060499999999993,-0.46267500000000034,1.1270125000000042,12,False,0.02,0.028,500,1,,Wilcoxon,,,1,,True
+acrobot,odin,4 Cost of the hardware,M3 of M1 slres,M1 slres (best-val),0.002,-0.11,0.138,-0.16,0.24,12,False,0.004,0.006,500,1,,Wilcoxon,,,1,,True
+acrobot,odin,4 Cost of the hardware,M3 of M1 slres_paired,M1 slres_paired (best-val),0.01,-0.074,0.09004999999999927,-0.12033750000000014,0.13,12,False,0.008,0.006,500,1,,Wilcoxon,,,1,,True
+acrobot,odin,4 Cost of the hardware,M4-HW k=2,M4 k=2 (wann grid),0.63,-0.996,2.168,-1.7903375000000001,2.89236250000001,12,False,0.108,0.098,500,1,,Wilcoxon,,,1,,True
+acrobot,spinnaker2,1 Quantization,M3 of M1 cmaes,RTN of M1 cmaes,0.006,0.0,0.018,0.0,0.03,12,False,0.002,0.0,500,1,,Wilcoxon,,,1,,True
+acrobot,spinnaker2,1 Quantization,M3 of M1 slres,RTN of M1 slres,0.0,0.0,0.0,0.0,0.0,12,False,0.0,0.0,500,1,,Wilcoxon,,,1,,True
+acrobot,spinnaker2,1 Quantization,M3 of M1 slres_paired,RTN of M1 slres_paired,0.0,0.0,0.0,0.0,0.0,12,False,0.0,0.0,500,1,,Wilcoxon,,,1,,True
+acrobot,spinnaker2,2 When to quantize,M2 cmawm (best-val),M3 of M1 cmaes,-0.156,-1.710099999999999,1.402,-2.360675,2.1843375000000016,12,False,0.112,0.138,500,1,,Mann-Whitney,,,1,,True
+acrobot,spinnaker2,2 When to quantize,M2 cmawm (best-val),M3 of M1 slres,-0.346,-1.8,1.084,-2.4356875000000007,1.7166750000000028,12,False,0.148,0.118,500,1,,Mann-Whitney,,,1,,True
+acrobot,spinnaker2,2 When to quantize,M2 cmawm (best-val),M3 of M1 slres_paired,-0.952,-2.118099999999999,0.012049999999999273,-2.7300500000000016,0.3730375000000131,12,False,0.048,0.054,500,1,,Mann-Whitney,,,1,,True
+acrobot,spinnaker2,M2 engine,M2 oneplus (best-val),M2 cmawm (best-val),0.226,-0.418,1.0180499999999992,-0.6243375000000001,1.4553500000000057,12,False,0.04,0.058,500,1,,Mann-Whitney,,,1,,True
+acrobot,spinnaker2,3 Parameters under HW,M4-HW k=2,M2 cmawm (best-val),0.212,-1.408099999999999,1.8240499999999993,-2.2823375,2.6770125000000045,12,False,0.124,0.11,500,1,,Mann-Whitney,,,1,,True
+acrobot,spinnaker2,4 Cost of the hardware,M3 of M1 cmaes,M1 cmaes (best-val),-0.18,-0.62,0.244,-0.83,0.472,12,False,0.026,0.034,500,1,,Wilcoxon,,,1,,True
+acrobot,spinnaker2,4 Cost of the hardware,M3 of M1 slres,M1 slres (best-val),0.038,-0.084,0.186,-0.134,0.282,12,False,0.008,0.006,500,1,,Wilcoxon,,,1,,True
+acrobot,spinnaker2,4 Cost of the hardware,M3 of M1 slres_paired,M1 slres_paired (best-val),0.444,-0.066,1.012,-0.30433750000000015,1.2943625000000103,12,False,0.042,0.016,500,1,,Wilcoxon,,,1,,True
+acrobot,spinnaker2,4 Cost of the hardware,M4-HW k=2,M4 k=2 (wann grid),0.63,-0.996,2.168,-1.7903375000000001,2.89236250000001,12,False,0.108,0.098,500,1,,Wilcoxon,,,1,,True

@@ -1,0 +1,122 @@
+{
+ "task": "acrobot",
+ "net": "log/full_p3_acrobot_small_rate_argmax_discrete/rank01_seed05_best.out",
+ "override": "screening_full/acrobot_small_rate_argmax_discrete/p3_configs/rank01_seed05.json",
+ "shared_weight": 2.5,
+ "method": "M2",
+ "engine": "oneplus",
+ "rep": 0,
+ "args": {
+  "task": "acrobot",
+  "engine": "oneplus",
+  "rep": 0,
+  "bits": 3,
+  "l0": 4,
+  "init_level": null,
+  "gens": 9999,
+  "budget": 200000,
+  "eps": 10,
+  "popsize": null,
+  "sigma0": 1.0,
+  "margin": null,
+  "max_mut": 3,
+  "confirm_eps": 100,
+  "confirm_top": 2,
+  "alpha": 0.05,
+  "min_effect": 0.002,
+  "reward": "original",
+  "val_every": 10,
+  "val_eps": 100,
+  "hold_eps": 500,
+  "threads": 16,
+  "pilot": true,
+  "out": "/mnt/c/Users/User/Desktop/Trabajo_Titulo_Source-wann-cpp/finetuning/results_pilot/m2/acrobot/oneplus_3b_rep0"
+ },
+ "n_conn": 77,
+ "lambda": 16,
+ "delta": 0.625,
+ "best_uniform_level": 4,
+ "uniform_val_means": {
+  "1": -80.09,
+  "2": -80.09,
+  "3": -77.41,
+  "4": -76.93,
+  "5": -77.87,
+  "6": -79.63,
+  "7": -84.84
+ },
+ "generations_run": 693,
+ "tune_episodes": 200010,
+ "accepted": 10,
+ "total_episodes_incl_val_hold": 216510,
+ "wall_seconds_tuning": 103.61223388899998,
+ "wall_seconds_total": 104.67877442399958,
+ "server_threads": 16,
+ "server_episodes_per_second": 2110.2855069168363,
+ "best_val": {
+  "gen": 69,
+  "val_mean": -76.78,
+  "val_m0": -76.93
+ },
+ "final_changed_vs_m0": 17,
+ "final_zero": 0,
+ "holdout": {
+  "M0": {
+   "mean": -78.284,
+   "std": 18.92447133291868
+  },
+  "best_uniform": {
+   "mean": -78.284,
+   "std": 18.92447133291868
+  },
+  "M2_final": {
+   "mean": -78.36,
+   "std": 17.943085259153023
+  },
+  "M2_bestval": {
+   "mean": -78.726,
+   "std": 19.588116617614123
+  },
+  "M2_final_vs_M0": {
+   "mean_diff": -0.076,
+   "se": 0.7335834904596408,
+   "ci95": [
+    -1.518,
+    1.3980499999999991
+   ],
+   "frac_better": 0.126,
+   "frac_worse": 0.128
+  },
+  "M2_bestval_vs_M0": {
+   "mean_diff": -0.442,
+   "se": 0.6244815661433937,
+   "ci95": [
+    -1.682,
+    0.772
+   ],
+   "frac_better": 0.11,
+   "frac_worse": 0.09
+  },
+  "M2_bestval_vs_best_uniform": {
+   "mean_diff": -0.442,
+   "se": 0.6244815661433937,
+   "ci95": [
+    -1.682,
+    0.772
+   ],
+   "frac_better": 0.11,
+   "frac_worse": 0.09
+  },
+  "best_uniform_vs_M0": {
+   "mean_diff": 0.0,
+   "se": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "frac_better": 0.0,
+   "frac_worse": 0.0
+  }
+ },
+ "final_engine_state": null
+}

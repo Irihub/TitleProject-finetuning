@@ -1,0 +1,13 @@
+[M1] task=disc_mc net=log/full_p3_disc_mc_small_rate_argmax_discrete/rank01_seed06_best.out n_conn=79 w0=8.0 w_max=16.0 engine=slres_paired lambda=17 K=10 threads=16
+gen    0  center=  -102.10  pop mean=  -169.38 best=  -103.20  sigma=0.084    0.08s
+gen    1  center=   -98.30  pop mean=  -143.04 best=   -98.30  sigma=0.073    0.09s  val center=-110.80 m0=-102.20
+gen    2  center=  -108.70  pop mean=  -121.34 best=  -101.60  sigma=0.066    0.07s
+
+=== held-out (20 episodes, original reward) ===
+  M0_shared    mean=   -98.75  sd=    7.85
+  M1_final     mean=  -109.90  sd=    3.97
+  M1_bestval   mean=  -109.65  sd=    3.65
+  M1_final_vs_M0     diff=  -11.15  95% CI [-14.00, -8.65]  better/worse=0.00/1.00
+  M1_bestval_vs_M0   diff=  -10.90  95% CI [-13.75, -8.35]  better/worse=0.00/1.00
+
+throughput: 3204.5 episodes/s on 16 threads; 700 tuning episodes in 0.3s; results in /mnt/c/Users/User/Desktop/Trabajo_Titulo_Source-wann-cpp/finetuning/results_smoke/m1/disc_mc/slres_paired_rep0

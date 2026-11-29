@@ -1,0 +1,5 @@
+gen,tune_episodes,wall_s,gen_s,center_tune,pop_mean,pop_best,sigma,accepted,conf_diff,conf_p,val_center,val_m0,n_zero,n_changed_vs_m0
+0,180,0.193,0.102,-83.9,-84.025,-83.4,nan,0,,,,,0,0
+1,365,0.338,0.143,-90.3,-89.4375,-81.8,nan,0,,,-73.6,-73.6,0,0
+2,535,0.442,0.103,-82.3,-82.35,-82.3,nan,0,,,,,0,0
+3,705,0.544,0.102,-77.6,-77.6,-77.6,nan,0,,,-73.6,-73.6,0,0

@@ -1,0 +1,14 @@
+[M1] task=car net=log/full_p3_car_ttfs_first_spike_discrete/rank00_seed06_best.out n_conn=35 w0=1.0 w_max=16.0 engine=slres_paired lambda=14 K=10 threads=16
+gen    0  center=  1105.90  pop mean=  1213.05 best=  1316.21  sigma=0.533    0.92s
+gen    1  center=  1295.19  pop mean=  1244.76 best=  1377.12  sigma=0.789    1.58s  val center=1360.18 m0=1349.85
+gen    2  center=  1103.70  pop mean=   934.95 best=  1133.33  sigma=0.818    1.21s
+gen    3  center=  1229.46  pop mean=  1062.59 best=  1379.58  sigma=0.805    1.28s  val center=1201.81 m0=1349.85
+
+=== held-out (20 episodes, original reward) ===
+  M0_shared    mean=  1355.63  sd=  320.38
+  M1_final     mean=  1424.95  sd=  114.53
+  M1_bestval   mean=  1381.48  sd=  185.83
+  M1_final_vs_M0     diff=  +69.33  95% CI [+6.12, +179.79]  better/worse=0.70/0.30
+  M1_bestval_vs_M0   diff=  +25.86  95% CI [-93.05, +181.76]  better/worse=0.55/0.45
+
+throughput: 166.5 episodes/s on 16 threads; 810 tuning episodes in 5.0s; results in /mnt/c/Users/User/Desktop/Trabajo_Titulo_Source-wann-cpp/finetuning/results_smoke/m1/car/slres_paired_rep0

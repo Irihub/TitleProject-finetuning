@@ -1,0 +1,17 @@
+[M2] task=acrobot engine=oneplus n_conn=77 w0=2.5 bits=3 delta=0.625 (level 4 = w0) start level=4 threads=16
+uniform levels on validation: 1:-78.2  2:-78.2  3:-77.8  4:-73.6  5:-72.8  6:-79.6  7:-119.8  -> best uniform level 5
+gen    0  center=   -83.90  pop mean=   -84.03 best=   -83.40  accepted=0  changed=0 zero=0   0.10s
+gen    1  center=   -90.30  pop mean=   -89.44 best=   -81.80  accepted=0  changed=0 zero=0   0.14s  val center=-73.60 m0=-73.60
+gen    2  center=   -82.30  pop mean=   -82.35 best=   -82.30  accepted=0  changed=0 zero=0   0.10s
+gen    3  center=   -77.60  pop mean=   -77.60 best=   -77.60  accepted=0  changed=0 zero=0   0.10s  val center=-73.60 m0=-73.60
+
+=== held-out (20 episodes, original reward) ===
+  M0           mean=   -77.00  sd=   12.13
+  best_uniform mean=   -75.95  sd=   11.68
+  M2_final     mean=   -77.00  sd=   12.13
+  M2_bestval   mean=   -77.00  sd=   12.13
+  M2_final_vs_M0              diff=   +0.00  95% CI [+0.00, +0.00]
+  M2_bestval_vs_M0            diff=   +0.00  95% CI [+0.00, +0.00]
+  M2_bestval_vs_best_uniform  diff=   -1.05  95% CI [-2.30, -0.10]
+
+throughput: 1644.4 episodes/s on 16 threads; 705 tuning episodes in 0.5s; results in /mnt/c/Users/User/Desktop/Trabajo_Titulo_Source-wann-cpp/finetuning/results_smoke/m2/acrobot/oneplus_3b_rep0

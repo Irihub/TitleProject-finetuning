@@ -1,0 +1,84 @@
+{
+ "task": "acrobot",
+ "net": "log/full_p3_acrobot_small_rate_argmax_discrete/rank01_seed05_best.out",
+ "override": "screening_full/acrobot_small_rate_argmax_discrete/p3_configs/rank01_seed05.json",
+ "shared_weight": 2.5,
+ "method": "M1",
+ "engine": "slres_paired",
+ "rep": 0,
+ "args": {
+  "task": "acrobot",
+  "engine": "slres_paired",
+  "rep": 0,
+  "gens": 9999,
+  "budget": 600,
+  "eps": 10,
+  "popsize": null,
+  "sigma0": 0.35,
+  "w_min": 0.001,
+  "w_max": null,
+  "reward": "original",
+  "val_every": 2,
+  "val_eps": 5,
+  "hold_eps": 20,
+  "threads": 16,
+  "random_ties": false,
+  "pilot": true,
+  "out": "/mnt/c/Users/User/Desktop/Trabajo_Titulo_Source-wann-cpp/finetuning/results_smoke/m1/acrobot/slres_paired_rep0"
+ },
+ "n_conn": 77,
+ "lambda": 17,
+ "w_max": 6.0,
+ "generations_run": 3,
+ "tune_episodes": 700,
+ "total_episodes_incl_val_hold": 770,
+ "wall_seconds_total": 0.5192637750000006,
+ "wall_seconds_tuning": 0.47196308700000067,
+ "server_threads": 16,
+ "server_episodes_per_second": 1788.5935646301339,
+ "best_val": {
+  "gen": 1,
+  "val_mean": -81.2,
+  "val_m0": -73.6
+ },
+ "holdout": {
+  "M0_shared": {
+   "mean": -77.0,
+   "std": 12.130865374607128
+  },
+  "M1_final": {
+   "mean": -76.55,
+   "std": 12.313770639752109
+  },
+  "M1_bestval": {
+   "mean": -76.95,
+   "std": 12.08075895141134
+  },
+  "M1_final_vs_M0": {
+   "mean_diff": 0.45,
+   "se": 0.40049311709704233,
+   "ci95": [
+    0.0,
+    1.3
+   ],
+   "frac_better": 0.1,
+   "frac_worse": 0.0
+  },
+  "M1_bestval_vs_M0": {
+   "mean_diff": 0.05,
+   "se": 0.04999999999999999,
+   "ci95": [
+    0.0,
+    0.15
+   ],
+   "frac_better": 0.05,
+   "frac_worse": 0.0
+  }
+ },
+ "final_engine_state": {
+  "sigma": 0.5636684564318668,
+  "s": 0.061634580444416255,
+  "D_min": 0.9526596424802413,
+  "D_max": 0.9984146134669432
+ }
+}

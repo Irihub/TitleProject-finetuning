@@ -1,0 +1,17 @@
+[M2] task=disc_mc engine=oneplus n_conn=79 w0=8.0 bits=4 delta=1 (level 8 = w0) start level=8 threads=16
+uniform levels on validation: 1:-117.4  2:-116.0  3:-116.2  4:-116.4  5:-115.8  6:-115.8  7:-115.8  8:-102.2  9:-200.0  10:-200.0  11:-200.0  12:-200.0  13:-200.0  14:-200.0  15:-200.0  -> best uniform level 8
+gen    0  center=  -102.10  pop mean=  -115.66 best=  -102.10  accepted=0  changed=0 zero=0   0.05s
+gen    1  center=   -98.30  pop mean=   -99.34 best=   -98.30  accepted=0  changed=0 zero=0   0.05s  val center=-102.20 m0=-102.20
+gen    2  center=  -101.70  pop mean=  -106.10 best=  -101.50  accepted=0  changed=0 zero=0   0.06s
+gen    3  center=   -95.20  pop mean=   -96.74 best=   -95.20  accepted=0  changed=0 zero=0   0.05s  val center=-102.20 m0=-102.20
+
+=== held-out (20 episodes, original reward) ===
+  M0           mean=   -98.75  sd=    7.85
+  best_uniform mean=   -98.75  sd=    7.85
+  M2_final     mean=   -98.75  sd=    7.85
+  M2_bestval   mean=   -98.75  sd=    7.85
+  M2_final_vs_M0              diff=   +0.00  95% CI [+0.00, +0.00]
+  M2_bestval_vs_M0            diff=   +0.00  95% CI [+0.00, +0.00]
+  M2_bestval_vs_best_uniform  diff=   +0.00  95% CI [+0.00, +0.00]
+
+throughput: 3371.2 episodes/s on 16 threads; 695 tuning episodes in 0.3s; results in /mnt/c/Users/User/Desktop/Trabajo_Titulo_Source-wann-cpp/finetuning/results_smoke/m2/disc_mc/oneplus_4b_rep0

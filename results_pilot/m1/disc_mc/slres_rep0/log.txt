@@ -1,0 +1,1122 @@
+[M1] task=disc_mc net=log/full_p3_disc_mc_small_rate_argmax_discrete/rank01_seed06_best.out n_conn=79 w0=8.0 w_max=16.0 engine=slres lambda=17 K=10 threads=16
+gen    0  center=  -102.10  pop mean=  -169.38 best=  -103.20  sigma=0.084    0.08s
+gen    1  center=   -98.30  pop mean=  -143.04 best=   -98.30  sigma=0.074    0.06s
+gen    2  center=  -108.70  pop mean=  -121.34 best=  -101.60  sigma=0.065    0.06s
+gen    3  center=  -110.40  pop mean=  -116.35 best=   -95.00  sigma=0.069    0.06s
+gen    4  center=  -109.90  pop mean=  -129.69 best=   -99.00  sigma=0.052    0.06s
+gen    5  center=  -101.70  pop mean=  -113.49 best=  -100.70  sigma=0.032    0.05s
+gen    6  center=   -96.30  pop mean=  -101.00 best=   -95.70  sigma=0.028    0.05s
+gen    7  center=   -97.10  pop mean=   -98.97 best=   -96.80  sigma=0.017    0.04s
+gen    8  center=   -99.00  pop mean=   -99.51 best=   -99.00  sigma=0.008    0.05s
+gen    9  center=   -96.30  pop mean=   -96.96 best=   -96.30  sigma=0.006    0.09s  val center=-98.41 m0=-98.64
+gen   10  center=   -97.80  pop mean=   -97.80 best=   -97.80  sigma=0.003    0.07s
+gen   11  center=   -98.80  pop mean=   -98.66 best=   -98.40  sigma=0.001    0.07s
+gen   12  center=  -100.60  pop mean=  -100.62 best=  -100.60  sigma=0.001    0.07s
+gen   13  center=  -101.30  pop mean=  -101.30 best=  -101.30  sigma=0.000    0.07s
+gen   14  center=  -101.30  pop mean=  -101.30 best=  -101.30  sigma=0.000    0.06s
+gen   15  center=   -96.90  pop mean=   -96.90 best=   -96.90  sigma=0.000    0.04s
+gen   16  center=   -98.90  pop mean=   -98.90 best=   -98.90  sigma=0.000    0.05s
+gen   17  center=   -97.00  pop mean=   -97.00 best=   -97.00  sigma=0.000    0.05s
+gen   18  center=  -100.10  pop mean=  -100.10 best=  -100.10  sigma=0.000    0.07s
+gen   19  center=   -97.40  pop mean=   -97.40 best=   -97.40  sigma=0.000    0.10s  val center=-98.27 m0=-98.64
+gen   20  center=   -99.10  pop mean=   -99.10 best=   -99.10  sigma=0.000    0.05s
+gen   21  center=   -93.30  pop mean=   -93.30 best=   -93.30  sigma=0.000    0.05s
+gen   22  center=   -99.30  pop mean=   -99.30 best=   -99.30  sigma=0.000    0.05s
+gen   23  center=   -97.90  pop mean=   -97.90 best=   -97.90  sigma=0.000    0.06s
+gen   24  center=   -95.80  pop mean=   -95.80 best=   -95.80  sigma=0.000    0.06s
+gen   25  center=   -99.10  pop mean=   -99.10 best=   -99.10  sigma=0.000    0.05s
+gen   26  center=  -101.30  pop mean=  -101.30 best=  -101.30  sigma=0.000    0.05s
+gen   27  center=   -98.40  pop mean=   -98.40 best=   -98.40  sigma=0.000    0.05s
+gen   28  center=   -97.90  pop mean=   -97.90 best=   -97.90  sigma=0.000    0.05s
+gen   29  center=   -97.90  pop mean=   -97.90 best=   -97.90  sigma=0.000    0.10s  val center=-98.27 m0=-98.64
+gen   30  center=   -99.10  pop mean=   -99.10 best=   -99.10  sigma=0.000    0.05s
+gen   31  center=   -98.30  pop mean=   -98.30 best=   -98.30  sigma=0.000    0.05s
+gen   32  center=   -99.50  pop mean=   -99.50 best=   -99.50  sigma=0.000    0.05s
+gen   33  center=   -97.60  pop mean=   -97.60 best=   -97.60  sigma=0.000    0.05s
+gen   34  center=   -94.80  pop mean=   -94.80 best=   -94.80  sigma=0.000    0.04s
+gen   35  center=   -94.00  pop mean=   -94.00 best=   -94.00  sigma=0.000    0.04s
+gen   36  center=   -98.40  pop mean=   -98.40 best=   -98.40  sigma=0.000    0.05s
+gen   37  center=   -93.10  pop mean=   -93.10 best=   -93.10  sigma=0.000    0.05s
+gen   38  center=  -102.10  pop mean=  -102.10 best=  -102.10  sigma=0.000    0.06s
+gen   39  center=  -101.50  pop mean=  -101.50 best=  -101.50  sigma=0.000    0.11s  val center=-98.27 m0=-98.64
+gen   40  center=   -98.40  pop mean=   -98.40 best=   -98.40  sigma=0.000    0.05s
+gen   41  center=  -102.90  pop mean=  -102.90 best=  -102.90  sigma=0.000    0.05s
+gen   42  center=   -93.90  pop mean=   -93.90 best=   -93.90  sigma=0.000    0.04s
+gen   43  center=   -99.60  pop mean=   -99.60 best=   -99.60  sigma=0.000    0.05s
+gen   44  center=   -99.10  pop mean=   -99.10 best=   -99.10  sigma=0.000    0.05s
+gen   45  center=   -97.50  pop mean=   -97.50 best=   -97.50  sigma=0.000    0.05s
+gen   46  center=   -96.40  pop mean=   -96.40 best=   -96.40  sigma=0.000    0.05s
+gen   47  center=  -100.20  pop mean=  -100.20 best=  -100.20  sigma=0.000    0.05s
+gen   48  center=   -95.80  pop mean=   -95.80 best=   -95.80  sigma=0.000    0.05s
+gen   49  center=  -101.00  pop mean=  -101.00 best=  -101.00  sigma=0.000    0.10s  val center=-98.27 m0=-98.64
+gen   50  center=  -101.60  pop mean=  -101.60 best=  -101.60  sigma=0.000    0.05s
+gen   51  center=  -101.60  pop mean=  -101.60 best=  -101.60  sigma=0.000    0.05s
+gen   52  center=   -98.40  pop mean=   -98.40 best=   -98.40  sigma=0.000    0.05s
+gen   53  center=   -99.30  pop mean=   -99.30 best=   -99.30  sigma=0.000    0.05s
+gen   54  center=   -93.50  pop mean=   -93.50 best=   -93.50  sigma=0.000    0.04s
+gen   55  center=   -99.70  pop mean=   -99.70 best=   -99.70  sigma=0.000    0.04s
+gen   56  center=  -100.80  pop mean=  -100.80 best=  -100.80  sigma=0.000    0.04s
+gen   57  center=   -99.00  pop mean=   -99.00 best=   -99.00  sigma=0.000    0.04s
+gen   58  center=   -93.00  pop mean=   -93.00 best=   -93.00  sigma=0.000    0.04s
+gen   59  center=   -99.60  pop mean=   -99.60 best=   -99.60  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen   60  center=   -95.60  pop mean=   -95.60 best=   -95.60  sigma=0.000    0.04s
+gen   61  center=   -97.80  pop mean=   -97.80 best=   -97.80  sigma=0.000    0.04s
+gen   62  center=   -99.90  pop mean=   -99.90 best=   -99.90  sigma=0.000    0.04s
+gen   63  center=  -101.10  pop mean=  -101.10 best=  -101.10  sigma=0.000    0.05s
+gen   64  center=  -102.40  pop mean=  -102.40 best=  -102.40  sigma=0.000    0.05s
+gen   65  center=   -96.70  pop mean=   -96.70 best=   -96.70  sigma=0.000    0.05s
+gen   66  center=   -95.80  pop mean=   -95.80 best=   -95.80  sigma=0.000    0.05s
+gen   67  center=   -96.40  pop mean=   -96.40 best=   -96.40  sigma=0.000    0.05s
+gen   68  center=  -100.00  pop mean=  -100.00 best=  -100.00  sigma=0.000    0.05s
+gen   69  center=   -94.60  pop mean=   -94.60 best=   -94.60  sigma=0.000    0.10s  val center=-98.27 m0=-98.64
+gen   70  center=   -99.70  pop mean=   -99.70 best=   -99.70  sigma=0.000    0.05s
+gen   71  center=   -97.70  pop mean=   -97.70 best=   -97.70  sigma=0.000    0.04s
+gen   72  center=  -101.10  pop mean=  -101.10 best=  -101.10  sigma=0.000    0.04s
+gen   73  center=   -96.40  pop mean=   -96.40 best=   -96.40  sigma=0.000    0.05s
+gen   74  center=   -99.30  pop mean=   -99.30 best=   -99.30  sigma=0.000    0.05s
+gen   75  center=  -102.90  pop mean=  -102.90 best=  -102.90  sigma=0.000    0.05s
+gen   76  center=  -100.00  pop mean=  -100.00 best=  -100.00  sigma=0.000    0.04s
+gen   77  center=  -101.10  pop mean=  -101.10 best=  -101.10  sigma=0.000    0.04s
+gen   78  center=  -101.30  pop mean=  -101.30 best=  -101.30  sigma=0.000    0.05s
+gen   79  center=   -99.10  pop mean=   -99.10 best=   -99.10  sigma=0.000    0.10s  val center=-98.27 m0=-98.64
+gen   80  center=   -99.10  pop mean=   -99.10 best=   -99.10  sigma=0.000    0.04s
+gen   81  center=   -97.40  pop mean=   -97.40 best=   -97.40  sigma=0.000    0.04s
+gen   82  center=   -96.50  pop mean=   -96.50 best=   -96.50  sigma=0.000    0.04s
+gen   83  center=  -103.00  pop mean=  -103.00 best=  -103.00  sigma=0.000    0.04s
+gen   84  center=   -99.10  pop mean=   -99.10 best=   -99.10  sigma=0.000    0.04s
+gen   85  center=   -95.80  pop mean=   -95.80 best=   -95.80  sigma=0.000    0.04s
+gen   86  center=  -101.00  pop mean=  -101.00 best=  -101.00  sigma=0.000    0.04s
+gen   87  center=   -99.70  pop mean=   -99.70 best=   -99.70  sigma=0.000    0.05s
+gen   88  center=   -93.70  pop mean=   -93.70 best=   -93.70  sigma=0.000    0.05s
+gen   89  center=   -96.60  pop mean=   -96.60 best=   -96.60  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen   90  center=   -99.80  pop mean=   -99.80 best=   -99.80  sigma=0.000    0.04s
+gen   91  center=   -98.30  pop mean=   -98.30 best=   -98.30  sigma=0.000    0.04s
+gen   92  center=   -99.20  pop mean=   -99.20 best=   -99.20  sigma=0.000    0.04s
+gen   93  center=   -99.00  pop mean=   -99.00 best=   -99.00  sigma=0.000    0.04s
+gen   94  center=  -101.10  pop mean=  -101.10 best=  -101.10  sigma=0.000    0.05s
+gen   95  center=   -96.10  pop mean=   -96.10 best=   -96.10  sigma=0.000    0.04s
+gen   96  center=   -99.30  pop mean=   -99.30 best=   -99.30  sigma=0.000    0.05s
+gen   97  center=   -97.00  pop mean=   -97.00 best=   -97.00  sigma=0.000    0.05s
+gen   98  center=   -96.20  pop mean=   -96.20 best=   -96.20  sigma=0.000    0.05s
+gen   99  center=   -99.10  pop mean=   -99.10 best=   -99.10  sigma=0.000    0.10s  val center=-98.27 m0=-98.64
+gen  100  center=   -99.20  pop mean=   -99.20 best=   -99.20  sigma=0.000    0.05s
+gen  101  center=   -99.00  pop mean=   -99.00 best=   -99.00  sigma=0.000    0.05s
+gen  102  center=   -99.20  pop mean=   -99.20 best=   -99.20  sigma=0.000    0.04s
+gen  103  center=   -97.90  pop mean=   -97.90 best=   -97.90  sigma=0.000    0.04s
+gen  104  center=   -98.20  pop mean=   -98.20 best=   -98.20  sigma=0.000    0.04s
+gen  105  center=   -95.30  pop mean=   -95.30 best=   -95.30  sigma=0.000    0.04s
+gen  106  center=   -94.50  pop mean=   -94.50 best=   -94.50  sigma=0.000    0.04s
+gen  107  center=  -101.50  pop mean=  -101.50 best=  -101.50  sigma=0.000    0.05s
+gen  108  center=   -98.60  pop mean=   -98.60 best=   -98.60  sigma=0.000    0.04s
+gen  109  center=  -101.10  pop mean=  -101.10 best=  -101.10  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  110  center=   -98.00  pop mean=   -98.00 best=   -98.00  sigma=0.000    0.04s
+gen  111  center=  -101.30  pop mean=  -101.30 best=  -101.30  sigma=0.000    0.04s
+gen  112  center=   -98.80  pop mean=   -98.80 best=   -98.80  sigma=0.000    0.04s
+gen  113  center=  -101.20  pop mean=  -101.20 best=  -101.20  sigma=0.000    0.04s
+gen  114  center=  -100.60  pop mean=  -100.60 best=  -100.60  sigma=0.000    0.04s
+gen  115  center=   -99.70  pop mean=   -99.70 best=   -99.70  sigma=0.000    0.04s
+gen  116  center=   -99.30  pop mean=   -99.30 best=   -99.30  sigma=0.000    0.05s
+gen  117  center=  -103.70  pop mean=  -103.70 best=  -103.70  sigma=0.000    0.05s
+gen  118  center=   -97.70  pop mean=   -97.70 best=   -97.70  sigma=0.000    0.05s
+gen  119  center=   -95.00  pop mean=   -95.00 best=   -95.00  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  120  center=   -98.60  pop mean=   -98.60 best=   -98.60  sigma=0.000    0.04s
+gen  121  center=   -96.80  pop mean=   -96.80 best=   -96.80  sigma=0.000    0.04s
+gen  122  center=   -98.20  pop mean=   -98.20 best=   -98.20  sigma=0.000    0.04s
+gen  123  center=   -96.90  pop mean=   -96.90 best=   -96.90  sigma=0.000    0.04s
+gen  124  center=   -96.10  pop mean=   -96.10 best=   -96.10  sigma=0.000    0.04s
+gen  125  center=  -102.50  pop mean=  -102.50 best=  -102.50  sigma=0.000    0.05s
+gen  126  center=  -101.90  pop mean=  -101.90 best=  -101.90  sigma=0.000    0.04s
+gen  127  center=   -98.80  pop mean=   -98.80 best=   -98.80  sigma=0.000    0.04s
+gen  128  center=   -94.90  pop mean=   -94.90 best=   -94.90  sigma=0.000    0.04s
+gen  129  center=   -96.40  pop mean=   -96.40 best=   -96.40  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  130  center=  -101.10  pop mean=  -101.10 best=  -101.10  sigma=0.000    0.05s
+gen  131  center=  -101.70  pop mean=  -101.70 best=  -101.70  sigma=0.000    0.05s
+gen  132  center=  -100.30  pop mean=  -100.30 best=  -100.30  sigma=0.000    0.04s
+gen  133  center=   -95.80  pop mean=   -95.80 best=   -95.80  sigma=0.000    0.04s
+gen  134  center=  -100.10  pop mean=  -100.10 best=  -100.10  sigma=0.000    0.04s
+gen  135  center=   -96.70  pop mean=   -96.70 best=   -96.70  sigma=0.000    0.04s
+gen  136  center=   -97.60  pop mean=   -97.60 best=   -97.60  sigma=0.000    0.04s
+gen  137  center=   -99.50  pop mean=   -99.50 best=   -99.50  sigma=0.000    0.04s
+gen  138  center=   -95.50  pop mean=   -95.50 best=   -95.50  sigma=0.000    0.04s
+gen  139  center=   -96.40  pop mean=   -96.40 best=   -96.40  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  140  center=  -100.80  pop mean=  -100.80 best=  -100.80  sigma=0.000    0.04s
+gen  141  center=  -102.10  pop mean=  -102.10 best=  -102.10  sigma=0.000    0.04s
+gen  142  center=   -98.70  pop mean=   -98.70 best=   -98.70  sigma=0.000    0.04s
+gen  143  center=   -99.80  pop mean=   -99.80 best=   -99.80  sigma=0.000    0.04s
+gen  144  center=   -97.40  pop mean=   -97.40 best=   -97.40  sigma=0.000    0.04s
+gen  145  center=  -100.20  pop mean=  -100.20 best=  -100.20  sigma=0.000    0.04s
+gen  146  center=   -97.30  pop mean=   -97.30 best=   -97.30  sigma=0.000    0.04s
+gen  147  center=  -102.70  pop mean=  -102.70 best=  -102.70  sigma=0.000    0.05s
+gen  148  center=  -100.50  pop mean=  -100.50 best=  -100.50  sigma=0.000    0.04s
+gen  149  center=   -99.70  pop mean=   -99.70 best=   -99.70  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  150  center=  -101.80  pop mean=  -101.80 best=  -101.80  sigma=0.000    0.04s
+gen  151  center=  -101.10  pop mean=  -101.10 best=  -101.10  sigma=0.000    0.04s
+gen  152  center=   -95.20  pop mean=   -95.20 best=   -95.20  sigma=0.000    0.04s
+gen  153  center=   -99.80  pop mean=   -99.80 best=   -99.80  sigma=0.000    0.04s
+gen  154  center=  -101.60  pop mean=  -101.60 best=  -101.60  sigma=0.000    0.04s
+gen  155  center=   -97.60  pop mean=   -97.60 best=   -97.60  sigma=0.000    0.04s
+gen  156  center=  -102.50  pop mean=  -102.50 best=  -102.50  sigma=0.000    0.04s
+gen  157  center=   -94.80  pop mean=   -94.80 best=   -94.80  sigma=0.000    0.04s
+gen  158  center=   -97.60  pop mean=   -97.60 best=   -97.60  sigma=0.000    0.04s
+gen  159  center=   -98.40  pop mean=   -98.40 best=   -98.40  sigma=0.000    0.08s  val center=-98.27 m0=-98.64
+gen  160  center=   -99.20  pop mean=   -99.20 best=   -99.20  sigma=0.000    0.04s
+gen  161  center=  -100.80  pop mean=  -100.80 best=  -100.80  sigma=0.000    0.04s
+gen  162  center=   -97.80  pop mean=   -97.80 best=   -97.80  sigma=0.000    0.04s
+gen  163  center=  -100.10  pop mean=  -100.10 best=  -100.10  sigma=0.000    0.04s
+gen  164  center=   -94.40  pop mean=   -94.40 best=   -94.40  sigma=0.000    0.04s
+gen  165  center=   -98.70  pop mean=   -98.70 best=   -98.70  sigma=0.000    0.04s
+gen  166  center=   -92.80  pop mean=   -92.80 best=   -92.80  sigma=0.000    0.04s
+gen  167  center=  -100.00  pop mean=  -100.00 best=  -100.00  sigma=0.000    0.04s
+gen  168  center=   -98.60  pop mean=   -98.60 best=   -98.60  sigma=0.000    0.04s
+gen  169  center=   -93.80  pop mean=   -93.80 best=   -93.80  sigma=0.000    0.08s  val center=-98.27 m0=-98.64
+gen  170  center=   -98.70  pop mean=   -98.70 best=   -98.70  sigma=0.000    0.04s
+gen  171  center=   -97.20  pop mean=   -97.20 best=   -97.20  sigma=0.000    0.04s
+gen  172  center=   -99.70  pop mean=   -99.70 best=   -99.70  sigma=0.000    0.04s
+gen  173  center=   -97.10  pop mean=   -97.10 best=   -97.10  sigma=0.000    0.04s
+gen  174  center=  -102.10  pop mean=  -102.10 best=  -102.10  sigma=0.000    0.04s
+gen  175  center=   -98.10  pop mean=   -98.10 best=   -98.10  sigma=0.000    0.04s
+gen  176  center=   -97.50  pop mean=   -97.50 best=   -97.50  sigma=0.000    0.04s
+gen  177  center=   -97.40  pop mean=   -97.40 best=   -97.40  sigma=0.000    0.04s
+gen  178  center=   -98.90  pop mean=   -98.90 best=   -98.90  sigma=0.000    0.04s
+gen  179  center=   -97.90  pop mean=   -97.90 best=   -97.90  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  180  center=  -103.20  pop mean=  -103.20 best=  -103.20  sigma=0.000    0.05s
+gen  181  center=  -100.30  pop mean=  -100.30 best=  -100.30  sigma=0.000    0.04s
+gen  182  center=   -98.90  pop mean=   -98.90 best=   -98.90  sigma=0.000    0.04s
+gen  183  center=   -98.60  pop mean=   -98.60 best=   -98.60  sigma=0.000    0.04s
+gen  184  center=  -101.60  pop mean=  -101.60 best=  -101.60  sigma=0.000    0.04s
+gen  185  center=   -99.40  pop mean=   -99.40 best=   -99.40  sigma=0.000    0.04s
+gen  186  center=  -100.30  pop mean=  -100.30 best=  -100.30  sigma=0.000    0.04s
+gen  187  center=  -101.30  pop mean=  -101.30 best=  -101.30  sigma=0.000    0.04s
+gen  188  center=   -97.20  pop mean=   -97.20 best=   -97.20  sigma=0.000    0.04s
+gen  189  center=  -100.10  pop mean=  -100.10 best=  -100.10  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  190  center=  -100.00  pop mean=  -100.00 best=  -100.00  sigma=0.000    0.04s
+gen  191  center=  -101.10  pop mean=  -101.10 best=  -101.10  sigma=0.000    0.04s
+gen  192  center=  -101.50  pop mean=  -101.50 best=  -101.50  sigma=0.000    0.05s
+gen  193  center=   -95.80  pop mean=   -95.80 best=   -95.80  sigma=0.000    0.04s
+gen  194  center=   -95.30  pop mean=   -95.30 best=   -95.30  sigma=0.000    0.04s
+gen  195  center=   -99.20  pop mean=   -99.20 best=   -99.20  sigma=0.000    0.04s
+gen  196  center=   -98.60  pop mean=   -98.60 best=   -98.60  sigma=0.000    0.04s
+gen  197  center=   -99.60  pop mean=   -99.60 best=   -99.60  sigma=0.000    0.04s
+gen  198  center=  -103.00  pop mean=  -103.00 best=  -103.00  sigma=0.000    0.04s
+gen  199  center=  -100.20  pop mean=  -100.20 best=  -100.20  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  200  center=  -100.10  pop mean=  -100.10 best=  -100.10  sigma=0.000    0.04s
+gen  201  center=   -99.80  pop mean=   -99.80 best=   -99.80  sigma=0.000    0.04s
+gen  202  center=   -96.60  pop mean=   -96.60 best=   -96.60  sigma=0.000    0.04s
+gen  203  center=   -96.80  pop mean=   -96.80 best=   -96.80  sigma=0.000    0.04s
+gen  204  center=   -95.40  pop mean=   -95.40 best=   -95.40  sigma=0.000    0.04s
+gen  205  center=   -99.70  pop mean=   -99.70 best=   -99.70  sigma=0.000    0.04s
+gen  206  center=   -95.50  pop mean=   -95.50 best=   -95.50  sigma=0.000    0.04s
+gen  207  center=  -100.60  pop mean=  -100.60 best=  -100.60  sigma=0.000    0.04s
+gen  208  center=  -101.50  pop mean=  -101.50 best=  -101.50  sigma=0.000    0.04s
+gen  209  center=   -96.50  pop mean=   -96.50 best=   -96.50  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  210  center=  -101.70  pop mean=  -101.70 best=  -101.70  sigma=0.000    0.04s
+gen  211  center=  -101.20  pop mean=  -101.20 best=  -101.20  sigma=0.000    0.04s
+gen  212  center=  -100.90  pop mean=  -100.90 best=  -100.90  sigma=0.000    0.04s
+gen  213  center=  -100.20  pop mean=  -100.20 best=  -100.20  sigma=0.000    0.04s
+gen  214  center=   -99.50  pop mean=   -99.50 best=   -99.50  sigma=0.000    0.04s
+gen  215  center=   -98.80  pop mean=   -98.80 best=   -98.80  sigma=0.000    0.04s
+gen  216  center=   -99.20  pop mean=   -99.20 best=   -99.20  sigma=0.000    0.04s
+gen  217  center=   -98.60  pop mean=   -98.60 best=   -98.60  sigma=0.000    0.04s
+gen  218  center=  -100.40  pop mean=  -100.40 best=  -100.40  sigma=0.000    0.04s
+gen  219  center=  -100.00  pop mean=  -100.00 best=  -100.00  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  220  center=   -98.20  pop mean=   -98.20 best=   -98.20  sigma=0.000    0.04s
+gen  221  center=   -97.70  pop mean=   -97.70 best=   -97.70  sigma=0.000    0.04s
+gen  222  center=   -98.20  pop mean=   -98.20 best=   -98.20  sigma=0.000    0.04s
+gen  223  center=   -98.90  pop mean=   -98.90 best=   -98.90  sigma=0.000    0.04s
+gen  224  center=   -97.70  pop mean=   -97.70 best=   -97.70  sigma=0.000    0.04s
+gen  225  center=   -99.20  pop mean=   -99.20 best=   -99.20  sigma=0.000    0.04s
+gen  226  center=   -96.70  pop mean=   -96.70 best=   -96.70  sigma=0.000    0.04s
+gen  227  center=  -101.00  pop mean=  -101.00 best=  -101.00  sigma=0.000    0.05s
+gen  228  center=  -100.00  pop mean=  -100.00 best=  -100.00  sigma=0.000    0.04s
+gen  229  center=  -102.50  pop mean=  -102.50 best=  -102.50  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  230  center=   -96.00  pop mean=   -96.00 best=   -96.00  sigma=0.000    0.04s
+gen  231  center=  -102.80  pop mean=  -102.80 best=  -102.80  sigma=0.000    0.05s
+gen  232  center=   -97.50  pop mean=   -97.50 best=   -97.50  sigma=0.000    0.04s
+gen  233  center=   -98.60  pop mean=   -98.60 best=   -98.60  sigma=0.000    0.04s
+gen  234  center=   -98.90  pop mean=   -98.90 best=   -98.90  sigma=0.000    0.04s
+gen  235  center=   -98.90  pop mean=   -98.90 best=   -98.90  sigma=0.000    0.04s
+gen  236  center=   -98.60  pop mean=   -98.60 best=   -98.60  sigma=0.000    0.04s
+gen  237  center=   -96.20  pop mean=   -96.20 best=   -96.20  sigma=0.000    0.04s
+gen  238  center=   -95.30  pop mean=   -95.30 best=   -95.30  sigma=0.000    0.04s
+gen  239  center=  -100.40  pop mean=  -100.40 best=  -100.40  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  240  center=   -98.50  pop mean=   -98.50 best=   -98.50  sigma=0.000    0.04s
+gen  241  center=   -99.90  pop mean=   -99.90 best=   -99.90  sigma=0.000    0.04s
+gen  242  center=   -96.80  pop mean=   -96.80 best=   -96.80  sigma=0.000    0.04s
+gen  243  center=   -98.60  pop mean=   -98.60 best=   -98.60  sigma=0.000    0.04s
+gen  244  center=   -98.40  pop mean=   -98.40 best=   -98.40  sigma=0.000    0.04s
+gen  245  center=   -99.00  pop mean=   -99.00 best=   -99.00  sigma=0.000    0.04s
+gen  246  center=  -100.70  pop mean=  -100.70 best=  -100.70  sigma=0.000    0.04s
+gen  247  center=   -97.50  pop mean=   -97.50 best=   -97.50  sigma=0.000    0.04s
+gen  248  center=   -99.20  pop mean=   -99.20 best=   -99.20  sigma=0.000    0.04s
+gen  249  center=  -102.20  pop mean=  -102.20 best=  -102.20  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  250  center=   -97.00  pop mean=   -97.00 best=   -97.00  sigma=0.000    0.04s
+gen  251  center=   -98.20  pop mean=   -98.20 best=   -98.20  sigma=0.000    0.04s
+gen  252  center=  -100.30  pop mean=  -100.30 best=  -100.30  sigma=0.000    0.04s
+gen  253  center=   -96.30  pop mean=   -96.30 best=   -96.30  sigma=0.000    0.04s
+gen  254  center=   -93.60  pop mean=   -93.60 best=   -93.60  sigma=0.000    0.04s
+gen  255  center=   -98.50  pop mean=   -98.50 best=   -98.50  sigma=0.000    0.04s
+gen  256  center=   -99.50  pop mean=   -99.50 best=   -99.50  sigma=0.000    0.04s
+gen  257  center=   -96.00  pop mean=   -96.00 best=   -96.00  sigma=0.000    0.04s
+gen  258  center=   -96.10  pop mean=   -96.10 best=   -96.10  sigma=0.000    0.04s
+gen  259  center=   -95.80  pop mean=   -95.80 best=   -95.80  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  260  center=   -96.60  pop mean=   -96.60 best=   -96.60  sigma=0.000    0.04s
+gen  261  center=   -93.80  pop mean=   -93.80 best=   -93.80  sigma=0.000    0.04s
+gen  262  center=  -100.00  pop mean=  -100.00 best=  -100.00  sigma=0.000    0.04s
+gen  263  center=  -100.20  pop mean=  -100.20 best=  -100.20  sigma=0.000    0.04s
+gen  264  center=   -96.20  pop mean=   -96.20 best=   -96.20  sigma=0.000    0.04s
+gen  265  center=   -97.30  pop mean=   -97.30 best=   -97.30  sigma=0.000    0.04s
+gen  266  center=   -97.30  pop mean=   -97.30 best=   -97.30  sigma=0.000    0.04s
+gen  267  center=   -97.40  pop mean=   -97.40 best=   -97.40  sigma=0.000    0.04s
+gen  268  center=  -101.00  pop mean=  -101.00 best=  -101.00  sigma=0.000    0.04s
+gen  269  center=   -96.00  pop mean=   -96.00 best=   -96.00  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  270  center=   -99.80  pop mean=   -99.80 best=   -99.80  sigma=0.000    0.04s
+gen  271  center=   -98.60  pop mean=   -98.60 best=   -98.60  sigma=0.000    0.05s
+gen  272  center=   -97.20  pop mean=   -97.20 best=   -97.20  sigma=0.000    0.05s
+gen  273  center=  -101.20  pop mean=  -101.20 best=  -101.20  sigma=0.000    0.05s
+gen  274  center=   -98.70  pop mean=   -98.70 best=   -98.70  sigma=0.000    0.05s
+gen  275  center=   -98.90  pop mean=   -98.90 best=   -98.90  sigma=0.000    0.05s
+gen  276  center=  -102.30  pop mean=  -102.30 best=  -102.30  sigma=0.000    0.05s
+gen  277  center=  -101.30  pop mean=  -101.30 best=  -101.30  sigma=0.000    0.05s
+gen  278  center=  -101.80  pop mean=  -101.80 best=  -101.80  sigma=0.000    0.05s
+gen  279  center=   -98.70  pop mean=   -98.70 best=   -98.70  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  280  center=   -95.10  pop mean=   -95.10 best=   -95.10  sigma=0.000    0.04s
+gen  281  center=   -98.50  pop mean=   -98.50 best=   -98.50  sigma=0.000    0.04s
+gen  282  center=   -94.40  pop mean=   -94.40 best=   -94.40  sigma=0.000    0.04s
+gen  283  center=  -100.90  pop mean=  -100.90 best=  -100.90  sigma=0.000    0.05s
+gen  284  center=   -94.90  pop mean=   -94.90 best=   -94.90  sigma=0.000    0.05s
+gen  285  center=  -101.40  pop mean=  -101.40 best=  -101.40  sigma=0.000    0.05s
+gen  286  center=   -95.20  pop mean=   -95.20 best=   -95.20  sigma=0.000    0.05s
+gen  287  center=  -100.40  pop mean=  -100.40 best=  -100.40  sigma=0.000    0.05s
+gen  288  center=   -96.40  pop mean=   -96.40 best=   -96.40  sigma=0.000    0.04s
+gen  289  center=  -101.00  pop mean=  -101.00 best=  -101.00  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  290  center=  -101.80  pop mean=  -101.80 best=  -101.80  sigma=0.000    0.05s
+gen  291  center=   -96.60  pop mean=   -96.60 best=   -96.60  sigma=0.000    0.04s
+gen  292  center=   -98.90  pop mean=   -98.90 best=   -98.90  sigma=0.000    0.04s
+gen  293  center=   -98.80  pop mean=   -98.80 best=   -98.80  sigma=0.000    0.04s
+gen  294  center=   -98.00  pop mean=   -98.00 best=   -98.00  sigma=0.000    0.04s
+gen  295  center=   -97.80  pop mean=   -97.80 best=   -97.80  sigma=0.000    0.04s
+gen  296  center=  -100.90  pop mean=  -100.90 best=  -100.90  sigma=0.000    0.04s
+gen  297  center=   -99.80  pop mean=   -99.80 best=   -99.80  sigma=0.000    0.04s
+gen  298  center=   -95.70  pop mean=   -95.70 best=   -95.70  sigma=0.000    0.04s
+gen  299  center=   -96.30  pop mean=   -96.30 best=   -96.30  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  300  center=  -100.20  pop mean=  -100.20 best=  -100.20  sigma=0.000    0.04s
+gen  301  center=  -100.90  pop mean=  -100.90 best=  -100.90  sigma=0.000    0.05s
+gen  302  center=   -96.60  pop mean=   -96.60 best=   -96.60  sigma=0.000    0.04s
+gen  303  center=   -98.30  pop mean=   -98.30 best=   -98.30  sigma=0.000    0.04s
+gen  304  center=   -98.30  pop mean=   -98.30 best=   -98.30  sigma=0.000    0.04s
+gen  305  center=   -99.40  pop mean=   -99.40 best=   -99.40  sigma=0.000    0.05s
+gen  306  center=   -98.90  pop mean=   -98.90 best=   -98.90  sigma=0.000    0.05s
+gen  307  center=  -100.60  pop mean=  -100.60 best=  -100.60  sigma=0.000    0.05s
+gen  308  center=   -98.20  pop mean=   -98.20 best=   -98.20  sigma=0.000    0.05s
+gen  309  center=  -100.70  pop mean=  -100.70 best=  -100.70  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  310  center=  -102.00  pop mean=  -102.00 best=  -102.00  sigma=0.000    0.04s
+gen  311  center=  -100.90  pop mean=  -100.90 best=  -100.90  sigma=0.000    0.05s
+gen  312  center=   -99.50  pop mean=   -99.50 best=   -99.50  sigma=0.000    0.04s
+gen  313  center=   -99.20  pop mean=   -99.20 best=   -99.20  sigma=0.000    0.04s
+gen  314  center=   -96.70  pop mean=   -96.70 best=   -96.70  sigma=0.000    0.04s
+gen  315  center=   -99.40  pop mean=   -99.40 best=   -99.40  sigma=0.000    0.04s
+gen  316  center=   -94.00  pop mean=   -94.00 best=   -94.00  sigma=0.000    0.04s
+gen  317  center=  -102.60  pop mean=  -102.60 best=  -102.60  sigma=0.000    0.05s
+gen  318  center=   -98.20  pop mean=   -98.20 best=   -98.20  sigma=0.000    0.04s
+gen  319  center=  -100.30  pop mean=  -100.30 best=  -100.30  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  320  center=   -99.60  pop mean=   -99.60 best=   -99.60  sigma=0.000    0.04s
+gen  321  center=  -102.10  pop mean=  -102.10 best=  -102.10  sigma=0.000    0.04s
+gen  322  center=  -100.80  pop mean=  -100.80 best=  -100.80  sigma=0.000    0.04s
+gen  323  center=   -97.30  pop mean=   -97.30 best=   -97.30  sigma=0.000    0.04s
+gen  324  center=   -99.00  pop mean=   -99.00 best=   -99.00  sigma=0.000    0.04s
+gen  325  center=   -97.50  pop mean=   -97.50 best=   -97.50  sigma=0.000    0.04s
+gen  326  center=   -95.90  pop mean=   -95.90 best=   -95.90  sigma=0.000    0.04s
+gen  327  center=   -99.60  pop mean=   -99.60 best=   -99.60  sigma=0.000    0.05s
+gen  328  center=   -99.20  pop mean=   -99.20 best=   -99.20  sigma=0.000    0.04s
+gen  329  center=   -98.00  pop mean=   -98.00 best=   -98.00  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  330  center=  -102.00  pop mean=  -102.00 best=  -102.00  sigma=0.000    0.04s
+gen  331  center=  -103.10  pop mean=  -103.10 best=  -103.10  sigma=0.000    0.04s
+gen  332  center=   -99.10  pop mean=   -99.10 best=   -99.10  sigma=0.000    0.04s
+gen  333  center=   -97.30  pop mean=   -97.30 best=   -97.30  sigma=0.000    0.04s
+gen  334  center=   -98.30  pop mean=   -98.30 best=   -98.30  sigma=0.000    0.04s
+gen  335  center=   -95.30  pop mean=   -95.30 best=   -95.30  sigma=0.000    0.04s
+gen  336  center=   -97.00  pop mean=   -97.00 best=   -97.00  sigma=0.000    0.04s
+gen  337  center=   -95.90  pop mean=   -95.90 best=   -95.90  sigma=0.000    0.04s
+gen  338  center=  -100.50  pop mean=  -100.50 best=  -100.50  sigma=0.000    0.04s
+gen  339  center=   -99.60  pop mean=   -99.60 best=   -99.60  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  340  center=  -101.40  pop mean=  -101.40 best=  -101.40  sigma=0.000    0.04s
+gen  341  center=   -99.30  pop mean=   -99.30 best=   -99.30  sigma=0.000    0.04s
+gen  342  center=   -96.70  pop mean=   -96.70 best=   -96.70  sigma=0.000    0.04s
+gen  343  center=   -98.80  pop mean=   -98.80 best=   -98.80  sigma=0.000    0.04s
+gen  344  center=  -101.90  pop mean=  -101.90 best=  -101.90  sigma=0.000    0.04s
+gen  345  center=  -101.50  pop mean=  -101.50 best=  -101.50  sigma=0.000    0.04s
+gen  346  center=  -100.10  pop mean=  -100.10 best=  -100.10  sigma=0.000    0.04s
+gen  347  center=   -97.10  pop mean=   -97.10 best=   -97.10  sigma=0.000    0.04s
+gen  348  center=   -97.50  pop mean=   -97.50 best=   -97.50  sigma=0.000    0.04s
+gen  349  center=   -94.20  pop mean=   -94.20 best=   -94.20  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  350  center=   -98.80  pop mean=   -98.80 best=   -98.80  sigma=0.000    0.04s
+gen  351  center=  -103.40  pop mean=  -103.40 best=  -103.40  sigma=0.000    0.04s
+gen  352  center=   -99.60  pop mean=   -99.60 best=   -99.60  sigma=0.000    0.04s
+gen  353  center=   -95.20  pop mean=   -95.20 best=   -95.20  sigma=0.000    0.04s
+gen  354  center=   -98.90  pop mean=   -98.90 best=   -98.90  sigma=0.000    0.04s
+gen  355  center=   -99.10  pop mean=   -99.10 best=   -99.10  sigma=0.000    0.04s
+gen  356  center=   -99.30  pop mean=   -99.30 best=   -99.30  sigma=0.000    0.04s
+gen  357  center=  -102.00  pop mean=  -102.00 best=  -102.00  sigma=0.000    0.04s
+gen  358  center=   -97.90  pop mean=   -97.90 best=   -97.90  sigma=0.000    0.04s
+gen  359  center=   -99.40  pop mean=   -99.40 best=   -99.40  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  360  center=   -91.60  pop mean=   -91.60 best=   -91.60  sigma=0.000    0.04s
+gen  361  center=  -100.80  pop mean=  -100.80 best=  -100.80  sigma=0.000    0.04s
+gen  362  center=   -96.60  pop mean=   -96.60 best=   -96.60  sigma=0.000    0.04s
+gen  363  center=  -101.70  pop mean=  -101.70 best=  -101.70  sigma=0.000    0.05s
+gen  364  center=   -95.20  pop mean=   -95.20 best=   -95.20  sigma=0.000    0.04s
+gen  365  center=   -99.20  pop mean=   -99.20 best=   -99.20  sigma=0.000    0.04s
+gen  366  center=   -99.50  pop mean=   -99.50 best=   -99.50  sigma=0.000    0.04s
+gen  367  center=   -96.40  pop mean=   -96.40 best=   -96.40  sigma=0.000    0.04s
+gen  368  center=   -93.10  pop mean=   -93.10 best=   -93.10  sigma=0.000    0.04s
+gen  369  center=  -100.10  pop mean=  -100.10 best=  -100.10  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  370  center=  -100.70  pop mean=  -100.70 best=  -100.70  sigma=0.000    0.04s
+gen  371  center=   -98.00  pop mean=   -98.00 best=   -98.00  sigma=0.000    0.04s
+gen  372  center=  -100.00  pop mean=  -100.00 best=  -100.00  sigma=0.000    0.04s
+gen  373  center=  -100.70  pop mean=  -100.70 best=  -100.70  sigma=0.000    0.04s
+gen  374  center=   -97.10  pop mean=   -97.10 best=   -97.10  sigma=0.000    0.04s
+gen  375  center=  -101.00  pop mean=  -101.00 best=  -101.00  sigma=0.000    0.04s
+gen  376  center=   -99.00  pop mean=   -99.00 best=   -99.00  sigma=0.000    0.04s
+gen  377  center=  -101.00  pop mean=  -101.00 best=  -101.00  sigma=0.000    0.04s
+gen  378  center=   -95.70  pop mean=   -95.70 best=   -95.70  sigma=0.000    0.04s
+gen  379  center=   -99.20  pop mean=   -99.20 best=   -99.20  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  380  center=   -99.80  pop mean=   -99.80 best=   -99.80  sigma=0.000    0.04s
+gen  381  center=   -97.40  pop mean=   -97.40 best=   -97.40  sigma=0.000    0.04s
+gen  382  center=  -100.80  pop mean=  -100.80 best=  -100.80  sigma=0.000    0.04s
+gen  383  center=   -97.40  pop mean=   -97.40 best=   -97.40  sigma=0.000    0.04s
+gen  384  center=   -96.90  pop mean=   -96.90 best=   -96.90  sigma=0.000    0.04s
+gen  385  center=   -98.00  pop mean=   -98.00 best=   -98.00  sigma=0.000    0.04s
+gen  386  center=   -97.70  pop mean=   -97.70 best=   -97.70  sigma=0.000    0.04s
+gen  387  center=   -96.90  pop mean=   -96.90 best=   -96.90  sigma=0.000    0.04s
+gen  388  center=   -99.60  pop mean=   -99.60 best=   -99.60  sigma=0.000    0.04s
+gen  389  center=   -98.90  pop mean=   -98.90 best=   -98.90  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  390  center=   -99.40  pop mean=   -99.40 best=   -99.40  sigma=0.000    0.04s
+gen  391  center=  -101.20  pop mean=  -101.20 best=  -101.20  sigma=0.000    0.04s
+gen  392  center=   -99.10  pop mean=   -99.10 best=   -99.10  sigma=0.000    0.04s
+gen  393  center=   -99.60  pop mean=   -99.60 best=   -99.60  sigma=0.000    0.04s
+gen  394  center=  -101.50  pop mean=  -101.50 best=  -101.50  sigma=0.000    0.05s
+gen  395  center=  -100.80  pop mean=  -100.80 best=  -100.80  sigma=0.000    0.04s
+gen  396  center=   -96.30  pop mean=   -96.30 best=   -96.30  sigma=0.000    0.04s
+gen  397  center=  -102.80  pop mean=  -102.80 best=  -102.80  sigma=0.000    0.04s
+gen  398  center=   -98.40  pop mean=   -98.40 best=   -98.40  sigma=0.000    0.04s
+gen  399  center=   -99.60  pop mean=   -99.60 best=   -99.60  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  400  center=   -96.20  pop mean=   -96.20 best=   -96.20  sigma=0.000    0.04s
+gen  401  center=  -101.60  pop mean=  -101.60 best=  -101.60  sigma=0.000    0.04s
+gen  402  center=   -97.80  pop mean=   -97.80 best=   -97.80  sigma=0.000    0.04s
+gen  403  center=  -100.60  pop mean=  -100.60 best=  -100.60  sigma=0.000    0.04s
+gen  404  center=  -100.20  pop mean=  -100.20 best=  -100.20  sigma=0.000    0.04s
+gen  405  center=   -98.10  pop mean=   -98.10 best=   -98.10  sigma=0.000    0.04s
+gen  406  center=  -102.20  pop mean=  -102.20 best=  -102.20  sigma=0.000    0.04s
+gen  407  center=   -98.50  pop mean=   -98.50 best=   -98.50  sigma=0.000    0.04s
+gen  408  center=   -93.80  pop mean=   -93.80 best=   -93.80  sigma=0.000    0.04s
+gen  409  center=   -97.70  pop mean=   -97.70 best=   -97.70  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  410  center=   -98.30  pop mean=   -98.30 best=   -98.30  sigma=0.000    0.04s
+gen  411  center=  -101.00  pop mean=  -101.00 best=  -101.00  sigma=0.000    0.05s
+gen  412  center=  -102.40  pop mean=  -102.40 best=  -102.40  sigma=0.000    0.04s
+gen  413  center=  -101.80  pop mean=  -101.80 best=  -101.80  sigma=0.000    0.05s
+gen  414  center=   -97.70  pop mean=   -97.70 best=   -97.70  sigma=0.000    0.06s
+gen  415  center=   -97.60  pop mean=   -97.60 best=   -97.60  sigma=0.000    0.06s
+gen  416  center=   -99.60  pop mean=   -99.60 best=   -99.60  sigma=0.000    0.04s
+gen  417  center=   -98.30  pop mean=   -98.30 best=   -98.30  sigma=0.000    0.04s
+gen  418  center=   -99.40  pop mean=   -99.40 best=   -99.40  sigma=0.000    0.04s
+gen  419  center=   -96.20  pop mean=   -96.20 best=   -96.20  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  420  center=  -102.30  pop mean=  -102.30 best=  -102.30  sigma=0.000    0.05s
+gen  421  center=   -98.70  pop mean=   -98.70 best=   -98.70  sigma=0.000    0.04s
+gen  422  center=  -103.20  pop mean=  -103.20 best=  -103.20  sigma=0.000    0.05s
+gen  423  center=   -98.90  pop mean=   -98.90 best=   -98.90  sigma=0.000    0.04s
+gen  424  center=  -100.30  pop mean=  -100.30 best=  -100.30  sigma=0.000    0.04s
+gen  425  center=  -101.50  pop mean=  -101.50 best=  -101.50  sigma=0.000    0.04s
+gen  426  center=   -97.50  pop mean=   -97.50 best=   -97.50  sigma=0.000    0.04s
+gen  427  center=  -101.00  pop mean=  -101.00 best=  -101.00  sigma=0.000    0.04s
+gen  428  center=  -100.90  pop mean=  -100.90 best=  -100.90  sigma=0.000    0.04s
+gen  429  center=  -103.10  pop mean=  -103.10 best=  -103.10  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  430  center=   -97.40  pop mean=   -97.40 best=   -97.40  sigma=0.000    0.04s
+gen  431  center=   -97.40  pop mean=   -97.40 best=   -97.40  sigma=0.000    0.04s
+gen  432  center=   -99.50  pop mean=   -99.50 best=   -99.50  sigma=0.000    0.05s
+gen  433  center=   -97.80  pop mean=   -97.80 best=   -97.80  sigma=0.000    0.04s
+gen  434  center=   -99.30  pop mean=   -99.30 best=   -99.30  sigma=0.000    0.05s
+gen  435  center=  -100.40  pop mean=  -100.40 best=  -100.40  sigma=0.000    0.05s
+gen  436  center=  -101.30  pop mean=  -101.30 best=  -101.30  sigma=0.000    0.05s
+gen  437  center=   -99.60  pop mean=   -99.60 best=   -99.60  sigma=0.000    0.05s
+gen  438  center=  -100.70  pop mean=  -100.70 best=  -100.70  sigma=0.000    0.05s
+gen  439  center=  -103.40  pop mean=  -103.40 best=  -103.40  sigma=0.000    0.10s  val center=-98.27 m0=-98.64
+gen  440  center=   -95.90  pop mean=   -95.90 best=   -95.90  sigma=0.000    0.04s
+gen  441  center=  -101.60  pop mean=  -101.60 best=  -101.60  sigma=0.000    0.05s
+gen  442  center=  -100.80  pop mean=  -100.80 best=  -100.80  sigma=0.000    0.04s
+gen  443  center=   -97.30  pop mean=   -97.30 best=   -97.30  sigma=0.000    0.04s
+gen  444  center=   -99.10  pop mean=   -99.10 best=   -99.10  sigma=0.000    0.04s
+gen  445  center=   -93.00  pop mean=   -93.00 best=   -93.00  sigma=0.000    0.04s
+gen  446  center=  -100.20  pop mean=  -100.20 best=  -100.20  sigma=0.000    0.04s
+gen  447  center=   -98.80  pop mean=   -98.80 best=   -98.80  sigma=0.000    0.04s
+gen  448  center=  -101.10  pop mean=  -101.10 best=  -101.10  sigma=0.000    0.04s
+gen  449  center=  -100.00  pop mean=  -100.00 best=  -100.00  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  450  center=   -97.70  pop mean=   -97.70 best=   -97.70  sigma=0.000    0.04s
+gen  451  center=   -98.60  pop mean=   -98.60 best=   -98.60  sigma=0.000    0.04s
+gen  452  center=   -99.20  pop mean=   -99.20 best=   -99.20  sigma=0.000    0.04s
+gen  453  center=   -99.60  pop mean=   -99.60 best=   -99.60  sigma=0.000    0.04s
+gen  454  center=   -98.90  pop mean=   -98.90 best=   -98.90  sigma=0.000    0.04s
+gen  455  center=  -101.10  pop mean=  -101.10 best=  -101.10  sigma=0.000    0.04s
+gen  456  center=  -101.70  pop mean=  -101.70 best=  -101.70  sigma=0.000    0.04s
+gen  457  center=   -92.90  pop mean=   -92.90 best=   -92.90  sigma=0.000    0.04s
+gen  458  center=   -97.10  pop mean=   -97.10 best=   -97.10  sigma=0.000    0.04s
+gen  459  center=   -96.70  pop mean=   -96.70 best=   -96.70  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  460  center=   -98.70  pop mean=   -98.70 best=   -98.70  sigma=0.000    0.04s
+gen  461  center=   -93.90  pop mean=   -93.90 best=   -93.90  sigma=0.000    0.04s
+gen  462  center=   -96.00  pop mean=   -96.00 best=   -96.00  sigma=0.000    0.04s
+gen  463  center=   -99.10  pop mean=   -99.10 best=   -99.10  sigma=0.000    0.04s
+gen  464  center=   -99.80  pop mean=   -99.80 best=   -99.80  sigma=0.000    0.05s
+gen  465  center=   -99.70  pop mean=   -99.70 best=   -99.70  sigma=0.000    0.05s
+gen  466  center=   -99.40  pop mean=   -99.40 best=   -99.40  sigma=0.000    0.05s
+gen  467  center=  -100.80  pop mean=  -100.80 best=  -100.80  sigma=0.000    0.04s
+gen  468  center=  -100.70  pop mean=  -100.70 best=  -100.70  sigma=0.000    0.04s
+gen  469  center=   -98.90  pop mean=   -98.90 best=   -98.90  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  470  center=   -99.00  pop mean=   -99.00 best=   -99.00  sigma=0.000    0.04s
+gen  471  center=  -100.80  pop mean=  -100.80 best=  -100.80  sigma=0.000    0.04s
+gen  472  center=  -102.80  pop mean=  -102.80 best=  -102.80  sigma=0.000    0.04s
+gen  473  center=   -97.00  pop mean=   -97.00 best=   -97.00  sigma=0.000    0.04s
+gen  474  center=  -101.30  pop mean=  -101.30 best=  -101.30  sigma=0.000    0.04s
+gen  475  center=  -100.30  pop mean=  -100.30 best=  -100.30  sigma=0.000    0.05s
+gen  476  center=   -99.20  pop mean=   -99.20 best=   -99.20  sigma=0.000    0.04s
+gen  477  center=  -101.00  pop mean=  -101.00 best=  -101.00  sigma=0.000    0.05s
+gen  478  center=  -100.40  pop mean=  -100.40 best=  -100.40  sigma=0.000    0.05s
+gen  479  center=   -97.10  pop mean=   -97.10 best=   -97.10  sigma=0.000    0.10s  val center=-98.27 m0=-98.64
+gen  480  center=   -99.70  pop mean=   -99.70 best=   -99.70  sigma=0.000    0.05s
+gen  481  center=   -97.90  pop mean=   -97.90 best=   -97.90  sigma=0.000    0.05s
+gen  482  center=   -98.30  pop mean=   -98.30 best=   -98.30  sigma=0.000    0.05s
+gen  483  center=  -100.70  pop mean=  -100.70 best=  -100.70  sigma=0.000    0.05s
+gen  484  center=  -101.50  pop mean=  -101.50 best=  -101.50  sigma=0.000    0.05s
+gen  485  center=   -95.00  pop mean=   -95.00 best=   -95.00  sigma=0.000    0.05s
+gen  486  center=   -97.60  pop mean=   -97.60 best=   -97.60  sigma=0.000    0.05s
+gen  487  center=  -101.10  pop mean=  -101.10 best=  -101.10  sigma=0.000    0.05s
+gen  488  center=  -101.60  pop mean=  -101.60 best=  -101.60  sigma=0.000    0.05s
+gen  489  center=  -100.90  pop mean=  -100.90 best=  -100.90  sigma=0.000    0.10s  val center=-98.27 m0=-98.64
+gen  490  center=  -100.60  pop mean=  -100.60 best=  -100.60  sigma=0.000    0.05s
+gen  491  center=   -95.90  pop mean=   -95.90 best=   -95.90  sigma=0.000    0.05s
+gen  492  center=   -97.20  pop mean=   -97.20 best=   -97.20  sigma=0.000    0.05s
+gen  493  center=   -99.10  pop mean=   -99.10 best=   -99.10  sigma=0.000    0.05s
+gen  494  center=   -99.40  pop mean=   -99.40 best=   -99.40  sigma=0.000    0.05s
+gen  495  center=  -101.80  pop mean=  -101.80 best=  -101.80  sigma=0.000    0.05s
+gen  496  center=   -95.80  pop mean=   -95.80 best=   -95.80  sigma=0.000    0.04s
+gen  497  center=  -100.50  pop mean=  -100.50 best=  -100.50  sigma=0.000    0.05s
+gen  498  center=  -100.60  pop mean=  -100.60 best=  -100.60  sigma=0.000    0.05s
+gen  499  center=   -94.70  pop mean=   -94.70 best=   -94.70  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  500  center=  -100.10  pop mean=  -100.10 best=  -100.10  sigma=0.000    0.04s
+gen  501  center=  -100.20  pop mean=  -100.20 best=  -100.20  sigma=0.000    0.05s
+gen  502  center=  -100.90  pop mean=  -100.90 best=  -100.90  sigma=0.000    0.05s
+gen  503  center=   -99.40  pop mean=   -99.40 best=   -99.40  sigma=0.000    0.05s
+gen  504  center=   -97.70  pop mean=   -97.70 best=   -97.70  sigma=0.000    0.04s
+gen  505  center=   -98.20  pop mean=   -98.20 best=   -98.20  sigma=0.000    0.04s
+gen  506  center=  -100.80  pop mean=  -100.80 best=  -100.80  sigma=0.000    0.05s
+gen  507  center=  -101.10  pop mean=  -101.10 best=  -101.10  sigma=0.000    0.05s
+gen  508  center=   -98.10  pop mean=   -98.10 best=   -98.10  sigma=0.000    0.05s
+gen  509  center=   -94.40  pop mean=   -94.40 best=   -94.40  sigma=0.000    0.10s  val center=-98.27 m0=-98.64
+gen  510  center=   -99.50  pop mean=   -99.50 best=   -99.50  sigma=0.000    0.04s
+gen  511  center=   -97.60  pop mean=   -97.60 best=   -97.60  sigma=0.000    0.04s
+gen  512  center=  -101.00  pop mean=  -101.00 best=  -101.00  sigma=0.000    0.04s
+gen  513  center=   -95.90  pop mean=   -95.90 best=   -95.90  sigma=0.000    0.04s
+gen  514  center=  -100.10  pop mean=  -100.10 best=  -100.10  sigma=0.000    0.04s
+gen  515  center=  -102.40  pop mean=  -102.40 best=  -102.40  sigma=0.000    0.05s
+gen  516  center=   -99.60  pop mean=   -99.60 best=   -99.60  sigma=0.000    0.05s
+gen  517  center=   -95.70  pop mean=   -95.70 best=   -95.70  sigma=0.000    0.05s
+gen  518  center=   -99.60  pop mean=   -99.60 best=   -99.60  sigma=0.000    0.05s
+gen  519  center=   -99.70  pop mean=   -99.70 best=   -99.70  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  520  center=   -96.40  pop mean=   -96.40 best=   -96.40  sigma=0.000    0.04s
+gen  521  center=   -99.70  pop mean=   -99.70 best=   -99.70  sigma=0.000    0.04s
+gen  522  center=   -96.20  pop mean=   -96.20 best=   -96.20  sigma=0.000    0.04s
+gen  523  center=  -100.50  pop mean=  -100.50 best=  -100.50  sigma=0.000    0.04s
+gen  524  center=  -103.00  pop mean=  -103.00 best=  -103.00  sigma=0.000    0.05s
+gen  525  center=   -98.00  pop mean=   -98.00 best=   -98.00  sigma=0.000    0.04s
+gen  526  center=   -99.40  pop mean=   -99.40 best=   -99.40  sigma=0.000    0.04s
+gen  527  center=   -97.40  pop mean=   -97.40 best=   -97.40  sigma=0.000    0.04s
+gen  528  center=   -95.00  pop mean=   -95.00 best=   -95.00  sigma=0.000    0.04s
+gen  529  center=   -94.60  pop mean=   -94.60 best=   -94.60  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  530  center=   -97.60  pop mean=   -97.60 best=   -97.60  sigma=0.000    0.04s
+gen  531  center=   -98.70  pop mean=   -98.70 best=   -98.70  sigma=0.000    0.04s
+gen  532  center=   -97.40  pop mean=   -97.40 best=   -97.40  sigma=0.000    0.04s
+gen  533  center=  -100.70  pop mean=  -100.70 best=  -100.70  sigma=0.000    0.04s
+gen  534  center=   -97.20  pop mean=   -97.20 best=   -97.20  sigma=0.000    0.04s
+gen  535  center=  -101.20  pop mean=  -101.20 best=  -101.20  sigma=0.000    0.04s
+gen  536  center=  -100.30  pop mean=  -100.30 best=  -100.30  sigma=0.000    0.04s
+gen  537  center=   -98.20  pop mean=   -98.20 best=   -98.20  sigma=0.000    0.04s
+gen  538  center=  -101.90  pop mean=  -101.90 best=  -101.90  sigma=0.000    0.05s
+gen  539  center=   -98.70  pop mean=   -98.70 best=   -98.70  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  540  center=   -95.40  pop mean=   -95.40 best=   -95.40  sigma=0.000    0.04s
+gen  541  center=   -94.90  pop mean=   -94.90 best=   -94.90  sigma=0.000    0.04s
+gen  542  center=  -100.80  pop mean=  -100.80 best=  -100.80  sigma=0.000    0.04s
+gen  543  center=   -96.30  pop mean=   -96.30 best=   -96.30  sigma=0.000    0.04s
+gen  544  center=   -99.50  pop mean=   -99.50 best=   -99.50  sigma=0.000    0.04s
+gen  545  center=   -97.80  pop mean=   -97.80 best=   -97.80  sigma=0.000    0.04s
+gen  546  center=   -96.20  pop mean=   -96.20 best=   -96.20  sigma=0.000    0.04s
+gen  547  center=   -99.30  pop mean=   -99.30 best=   -99.30  sigma=0.000    0.04s
+gen  548  center=  -100.00  pop mean=  -100.00 best=  -100.00  sigma=0.000    0.04s
+gen  549  center=  -103.10  pop mean=  -103.10 best=  -103.10  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  550  center=   -99.90  pop mean=   -99.90 best=   -99.90  sigma=0.000    0.04s
+gen  551  center=   -95.70  pop mean=   -95.70 best=   -95.70  sigma=0.000    0.04s
+gen  552  center=   -97.70  pop mean=   -97.70 best=   -97.70  sigma=0.000    0.05s
+gen  553  center=  -101.00  pop mean=  -101.00 best=  -101.00  sigma=0.000    0.05s
+gen  554  center=   -98.20  pop mean=   -98.20 best=   -98.20  sigma=0.000    0.05s
+gen  555  center=   -99.80  pop mean=   -99.80 best=   -99.80  sigma=0.000    0.05s
+gen  556  center=   -95.60  pop mean=   -95.60 best=   -95.60  sigma=0.000    0.05s
+gen  557  center=  -101.30  pop mean=  -101.30 best=  -101.30  sigma=0.000    0.05s
+gen  558  center=  -102.90  pop mean=  -102.90 best=  -102.90  sigma=0.000    0.05s
+gen  559  center=   -99.90  pop mean=   -99.90 best=   -99.90  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  560  center=  -103.40  pop mean=  -103.40 best=  -103.40  sigma=0.000    0.04s
+gen  561  center=   -97.70  pop mean=   -97.70 best=   -97.70  sigma=0.000    0.04s
+gen  562  center=  -102.00  pop mean=  -102.00 best=  -102.00  sigma=0.000    0.04s
+gen  563  center=   -97.40  pop mean=   -97.40 best=   -97.40  sigma=0.000    0.04s
+gen  564  center=   -98.70  pop mean=   -98.70 best=   -98.70  sigma=0.000    0.04s
+gen  565  center=  -100.10  pop mean=  -100.10 best=  -100.10  sigma=0.000    0.04s
+gen  566  center=   -99.70  pop mean=   -99.70 best=   -99.70  sigma=0.000    0.04s
+gen  567  center=   -98.50  pop mean=   -98.50 best=   -98.50  sigma=0.000    0.04s
+gen  568  center=   -97.50  pop mean=   -97.50 best=   -97.50  sigma=0.000    0.04s
+gen  569  center=   -97.70  pop mean=   -97.70 best=   -97.70  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  570  center=   -93.30  pop mean=   -93.30 best=   -93.30  sigma=0.000    0.04s
+gen  571  center=   -97.90  pop mean=   -97.90 best=   -97.90  sigma=0.000    0.04s
+gen  572  center=   -97.80  pop mean=   -97.80 best=   -97.80  sigma=0.000    0.04s
+gen  573  center=  -101.60  pop mean=  -101.60 best=  -101.60  sigma=0.000    0.04s
+gen  574  center=   -97.40  pop mean=   -97.40 best=   -97.40  sigma=0.000    0.04s
+gen  575  center=  -101.90  pop mean=  -101.90 best=  -101.90  sigma=0.000    0.04s
+gen  576  center=   -97.20  pop mean=   -97.20 best=   -97.20  sigma=0.000    0.04s
+gen  577  center=   -98.00  pop mean=   -98.00 best=   -98.00  sigma=0.000    0.04s
+gen  578  center=   -99.80  pop mean=   -99.80 best=   -99.80  sigma=0.000    0.04s
+gen  579  center=  -103.20  pop mean=  -103.20 best=  -103.20  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  580  center=   -98.90  pop mean=   -98.90 best=   -98.90  sigma=0.000    0.04s
+gen  581  center=   -98.00  pop mean=   -98.00 best=   -98.00  sigma=0.000    0.04s
+gen  582  center=   -99.00  pop mean=   -99.00 best=   -99.00  sigma=0.000    0.04s
+gen  583  center=  -102.90  pop mean=  -102.90 best=  -102.90  sigma=0.000    0.04s
+gen  584  center=  -101.40  pop mean=  -101.40 best=  -101.40  sigma=0.000    0.04s
+gen  585  center=   -96.20  pop mean=   -96.20 best=   -96.20  sigma=0.000    0.04s
+gen  586  center=   -98.20  pop mean=   -98.20 best=   -98.20  sigma=0.000    0.04s
+gen  587  center=   -96.60  pop mean=   -96.60 best=   -96.60  sigma=0.000    0.04s
+gen  588  center=  -100.80  pop mean=  -100.80 best=  -100.80  sigma=0.000    0.04s
+gen  589  center=  -101.90  pop mean=  -101.90 best=  -101.90  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  590  center=  -101.30  pop mean=  -101.30 best=  -101.30  sigma=0.000    0.05s
+gen  591  center=  -101.60  pop mean=  -101.60 best=  -101.60  sigma=0.000    0.04s
+gen  592  center=   -99.30  pop mean=   -99.30 best=   -99.30  sigma=0.000    0.04s
+gen  593  center=  -100.70  pop mean=  -100.70 best=  -100.70  sigma=0.000    0.05s
+gen  594  center=  -100.90  pop mean=  -100.90 best=  -100.90  sigma=0.000    0.05s
+gen  595  center=  -102.60  pop mean=  -102.60 best=  -102.60  sigma=0.000    0.05s
+gen  596  center=   -98.20  pop mean=   -98.20 best=   -98.20  sigma=0.000    0.05s
+gen  597  center=   -98.80  pop mean=   -98.80 best=   -98.80  sigma=0.000    0.04s
+gen  598  center=   -99.80  pop mean=   -99.80 best=   -99.80  sigma=0.000    0.04s
+gen  599  center=   -97.80  pop mean=   -97.80 best=   -97.80  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  600  center=   -98.30  pop mean=   -98.30 best=   -98.30  sigma=0.000    0.04s
+gen  601  center=   -99.00  pop mean=   -99.00 best=   -99.00  sigma=0.000    0.04s
+gen  602  center=   -99.70  pop mean=   -99.70 best=   -99.70  sigma=0.000    0.04s
+gen  603  center=   -98.80  pop mean=   -98.80 best=   -98.80  sigma=0.000    0.04s
+gen  604  center=   -97.00  pop mean=   -97.00 best=   -97.00  sigma=0.000    0.04s
+gen  605  center=   -97.10  pop mean=   -97.10 best=   -97.10  sigma=0.000    0.04s
+gen  606  center=  -101.50  pop mean=  -101.50 best=  -101.50  sigma=0.000    0.05s
+gen  607  center=   -97.50  pop mean=   -97.50 best=   -97.50  sigma=0.000    0.05s
+gen  608  center=   -96.60  pop mean=   -96.60 best=   -96.60  sigma=0.000    0.05s
+gen  609  center=   -99.90  pop mean=   -99.90 best=   -99.90  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  610  center=   -99.20  pop mean=   -99.20 best=   -99.20  sigma=0.000    0.04s
+gen  611  center=   -99.50  pop mean=   -99.50 best=   -99.50  sigma=0.000    0.04s
+gen  612  center=   -98.10  pop mean=   -98.10 best=   -98.10  sigma=0.000    0.04s
+gen  613  center=   -97.80  pop mean=   -97.80 best=   -97.80  sigma=0.000    0.04s
+gen  614  center=   -98.50  pop mean=   -98.50 best=   -98.50  sigma=0.000    0.04s
+gen  615  center=   -97.10  pop mean=   -97.10 best=   -97.10  sigma=0.000    0.04s
+gen  616  center=  -102.90  pop mean=  -102.90 best=  -102.90  sigma=0.000    0.04s
+gen  617  center=  -101.00  pop mean=  -101.00 best=  -101.00  sigma=0.000    0.04s
+gen  618  center=  -100.50  pop mean=  -100.50 best=  -100.50  sigma=0.000    0.04s
+gen  619  center=   -98.10  pop mean=   -98.10 best=   -98.10  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  620  center=  -100.20  pop mean=  -100.20 best=  -100.20  sigma=0.000    0.05s
+gen  621  center=   -93.70  pop mean=   -93.70 best=   -93.70  sigma=0.000    0.04s
+gen  622  center=   -97.20  pop mean=   -97.20 best=   -97.20  sigma=0.000    0.04s
+gen  623  center=  -100.10  pop mean=  -100.10 best=  -100.10  sigma=0.000    0.04s
+gen  624  center=   -98.10  pop mean=   -98.10 best=   -98.10  sigma=0.000    0.04s
+gen  625  center=   -94.20  pop mean=   -94.20 best=   -94.20  sigma=0.000    0.04s
+gen  626  center=  -101.30  pop mean=  -101.30 best=  -101.30  sigma=0.000    0.05s
+gen  627  center=  -100.70  pop mean=  -100.70 best=  -100.70  sigma=0.000    0.05s
+gen  628  center=   -95.90  pop mean=   -95.90 best=   -95.90  sigma=0.000    0.04s
+gen  629  center=   -98.90  pop mean=   -98.90 best=   -98.90  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  630  center=  -100.20  pop mean=  -100.20 best=  -100.20  sigma=0.000    0.04s
+gen  631  center=   -98.30  pop mean=   -98.30 best=   -98.30  sigma=0.000    0.04s
+gen  632  center=   -95.20  pop mean=   -95.20 best=   -95.20  sigma=0.000    0.04s
+gen  633  center=  -100.90  pop mean=  -100.90 best=  -100.90  sigma=0.000    0.04s
+gen  634  center=   -98.80  pop mean=   -98.80 best=   -98.80  sigma=0.000    0.05s
+gen  635  center=   -97.60  pop mean=   -97.60 best=   -97.60  sigma=0.000    0.05s
+gen  636  center=  -102.50  pop mean=  -102.50 best=  -102.50  sigma=0.000    0.05s
+gen  637  center=   -96.70  pop mean=   -96.70 best=   -96.70  sigma=0.000    0.05s
+gen  638  center=   -99.50  pop mean=   -99.50 best=   -99.50  sigma=0.000    0.05s
+gen  639  center=  -101.60  pop mean=  -101.60 best=  -101.60  sigma=0.000    0.12s  val center=-98.27 m0=-98.64
+gen  640  center=   -96.70  pop mean=   -96.70 best=   -96.70  sigma=0.000    0.06s
+gen  641  center=  -101.10  pop mean=  -101.10 best=  -101.10  sigma=0.000    0.07s
+gen  642  center=  -100.20  pop mean=  -100.20 best=  -100.20  sigma=0.000    0.06s
+gen  643  center=   -96.40  pop mean=   -96.40 best=   -96.40  sigma=0.000    0.06s
+gen  644  center=   -99.00  pop mean=   -99.00 best=   -99.00  sigma=0.000    0.08s
+gen  645  center=   -96.90  pop mean=   -96.90 best=   -96.90  sigma=0.000    0.06s
+gen  646  center=  -102.70  pop mean=  -102.70 best=  -102.70  sigma=0.000    0.06s
+gen  647  center=  -101.60  pop mean=  -101.60 best=  -101.60  sigma=0.000    0.07s
+gen  648  center=   -96.30  pop mean=   -96.30 best=   -96.30  sigma=0.000    0.05s
+gen  649  center=   -94.60  pop mean=   -94.60 best=   -94.60  sigma=0.000    0.11s  val center=-98.27 m0=-98.64
+gen  650  center=   -97.80  pop mean=   -97.80 best=   -97.80  sigma=0.000    0.05s
+gen  651  center=   -96.70  pop mean=   -96.70 best=   -96.70  sigma=0.000    0.04s
+gen  652  center=   -99.10  pop mean=   -99.10 best=   -99.10  sigma=0.000    0.04s
+gen  653  center=   -97.10  pop mean=   -97.10 best=   -97.10  sigma=0.000    0.04s
+gen  654  center=   -98.60  pop mean=   -98.60 best=   -98.60  sigma=0.000    0.05s
+gen  655  center=   -96.00  pop mean=   -96.00 best=   -96.00  sigma=0.000    0.04s
+gen  656  center=  -101.60  pop mean=  -101.60 best=  -101.60  sigma=0.000    0.04s
+gen  657  center=   -97.20  pop mean=   -97.20 best=   -97.20  sigma=0.000    0.04s
+gen  658  center=  -100.20  pop mean=  -100.20 best=  -100.20  sigma=0.000    0.05s
+gen  659  center=   -99.10  pop mean=   -99.10 best=   -99.10  sigma=0.000    0.10s  val center=-98.27 m0=-98.64
+gen  660  center=   -96.40  pop mean=   -96.40 best=   -96.40  sigma=0.000    0.05s
+gen  661  center=  -101.60  pop mean=  -101.60 best=  -101.60  sigma=0.000    0.05s
+gen  662  center=   -95.70  pop mean=   -95.70 best=   -95.70  sigma=0.000    0.04s
+gen  663  center=   -95.20  pop mean=   -95.20 best=   -95.20  sigma=0.000    0.04s
+gen  664  center=  -101.50  pop mean=  -101.50 best=  -101.50  sigma=0.000    0.05s
+gen  665  center=  -100.00  pop mean=  -100.00 best=  -100.00  sigma=0.000    0.05s
+gen  666  center=   -99.60  pop mean=   -99.60 best=   -99.60  sigma=0.000    0.04s
+gen  667  center=   -99.10  pop mean=   -99.10 best=   -99.10  sigma=0.000    0.04s
+gen  668  center=   -96.00  pop mean=   -96.00 best=   -96.00  sigma=0.000    0.05s
+gen  669  center=   -97.40  pop mean=   -97.40 best=   -97.40  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  670  center=  -100.20  pop mean=  -100.20 best=  -100.20  sigma=0.000    0.04s
+gen  671  center=  -100.60  pop mean=  -100.60 best=  -100.60  sigma=0.000    0.04s
+gen  672  center=   -98.70  pop mean=   -98.70 best=   -98.70  sigma=0.000    0.05s
+gen  673  center=   -99.20  pop mean=   -99.20 best=   -99.20  sigma=0.000    0.05s
+gen  674  center=   -97.60  pop mean=   -97.60 best=   -97.60  sigma=0.000    0.05s
+gen  675  center=   -97.10  pop mean=   -97.10 best=   -97.10  sigma=0.000    0.05s
+gen  676  center=  -102.20  pop mean=  -102.20 best=  -102.20  sigma=0.000    0.05s
+gen  677  center=  -101.20  pop mean=  -101.20 best=  -101.20  sigma=0.000    0.05s
+gen  678  center=   -97.00  pop mean=   -97.00 best=   -97.00  sigma=0.000    0.05s
+gen  679  center=   -97.10  pop mean=   -97.10 best=   -97.10  sigma=0.000    0.10s  val center=-98.27 m0=-98.64
+gen  680  center=   -97.60  pop mean=   -97.60 best=   -97.60  sigma=0.000    0.05s
+gen  681  center=   -98.10  pop mean=   -98.10 best=   -98.10  sigma=0.000    0.05s
+gen  682  center=  -101.20  pop mean=  -101.20 best=  -101.20  sigma=0.000    0.04s
+gen  683  center=   -98.30  pop mean=   -98.30 best=   -98.30  sigma=0.000    0.05s
+gen  684  center=   -98.80  pop mean=   -98.80 best=   -98.80  sigma=0.000    0.05s
+gen  685  center=   -96.10  pop mean=   -96.10 best=   -96.10  sigma=0.000    0.05s
+gen  686  center=   -98.00  pop mean=   -98.00 best=   -98.00  sigma=0.000    0.05s
+gen  687  center=  -101.50  pop mean=  -101.50 best=  -101.50  sigma=0.000    0.05s
+gen  688  center=   -97.90  pop mean=   -97.90 best=   -97.90  sigma=0.000    0.05s
+gen  689  center=   -97.60  pop mean=   -97.60 best=   -97.60  sigma=0.000    0.10s  val center=-98.27 m0=-98.64
+gen  690  center=   -98.10  pop mean=   -98.10 best=   -98.10  sigma=0.000    0.05s
+gen  691  center=   -97.00  pop mean=   -97.00 best=   -97.00  sigma=0.000    0.04s
+gen  692  center=   -97.20  pop mean=   -97.20 best=   -97.20  sigma=0.000    0.04s
+gen  693  center=  -101.50  pop mean=  -101.50 best=  -101.50  sigma=0.000    0.05s
+gen  694  center=   -99.40  pop mean=   -99.40 best=   -99.40  sigma=0.000    0.05s
+gen  695  center=  -100.90  pop mean=  -100.90 best=  -100.90  sigma=0.000    0.06s
+gen  696  center=   -99.60  pop mean=   -99.60 best=   -99.60  sigma=0.000    0.05s
+gen  697  center=   -99.30  pop mean=   -99.30 best=   -99.30  sigma=0.000    0.06s
+gen  698  center=  -100.10  pop mean=  -100.10 best=  -100.10  sigma=0.000    0.05s
+gen  699  center=   -95.70  pop mean=   -95.70 best=   -95.70  sigma=0.000    0.10s  val center=-98.27 m0=-98.64
+gen  700  center=   -96.80  pop mean=   -96.80 best=   -96.80  sigma=0.000    0.05s
+gen  701  center=  -100.80  pop mean=  -100.80 best=  -100.80  sigma=0.000    0.06s
+gen  702  center=   -97.20  pop mean=   -97.20 best=   -97.20  sigma=0.000    0.05s
+gen  703  center=   -99.40  pop mean=   -99.40 best=   -99.40  sigma=0.000    0.05s
+gen  704  center=   -99.80  pop mean=   -99.80 best=   -99.80  sigma=0.000    0.05s
+gen  705  center=  -100.80  pop mean=  -100.80 best=  -100.80  sigma=0.000    0.05s
+gen  706  center=  -101.60  pop mean=  -101.60 best=  -101.60  sigma=0.000    0.05s
+gen  707  center=   -99.40  pop mean=   -99.40 best=   -99.40  sigma=0.000    0.05s
+gen  708  center=   -97.50  pop mean=   -97.50 best=   -97.50  sigma=0.000    0.05s
+gen  709  center=   -97.70  pop mean=   -97.70 best=   -97.70  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  710  center=   -99.00  pop mean=   -99.00 best=   -99.00  sigma=0.000    0.04s
+gen  711  center=  -100.80  pop mean=  -100.80 best=  -100.80  sigma=0.000    0.05s
+gen  712  center=   -96.20  pop mean=   -96.20 best=   -96.20  sigma=0.000    0.04s
+gen  713  center=   -98.20  pop mean=   -98.20 best=   -98.20  sigma=0.000    0.05s
+gen  714  center=   -99.70  pop mean=   -99.70 best=   -99.70  sigma=0.000    0.04s
+gen  715  center=  -101.90  pop mean=  -101.90 best=  -101.90  sigma=0.000    0.05s
+gen  716  center=   -96.20  pop mean=   -96.20 best=   -96.20  sigma=0.000    0.04s
+gen  717  center=   -95.50  pop mean=   -95.50 best=   -95.50  sigma=0.000    0.05s
+gen  718  center=   -99.10  pop mean=   -99.10 best=   -99.10  sigma=0.000    0.06s
+gen  719  center=   -99.80  pop mean=   -99.80 best=   -99.80  sigma=0.000    0.11s  val center=-98.27 m0=-98.64
+gen  720  center=   -97.00  pop mean=   -97.00 best=   -97.00  sigma=0.000    0.05s
+gen  721  center=   -97.40  pop mean=   -97.40 best=   -97.40  sigma=0.000    0.05s
+gen  722  center=   -99.20  pop mean=   -99.20 best=   -99.20  sigma=0.000    0.05s
+gen  723  center=   -93.90  pop mean=   -93.90 best=   -93.90  sigma=0.000    0.04s
+gen  724  center=   -96.20  pop mean=   -96.20 best=   -96.20  sigma=0.000    0.05s
+gen  725  center=  -103.30  pop mean=  -103.30 best=  -103.30  sigma=0.000    0.05s
+gen  726  center=   -96.60  pop mean=   -96.60 best=   -96.60  sigma=0.000    0.04s
+gen  727  center=   -99.90  pop mean=   -99.90 best=   -99.90  sigma=0.000    0.05s
+gen  728  center=   -98.10  pop mean=   -98.10 best=   -98.10  sigma=0.000    0.05s
+gen  729  center=   -99.00  pop mean=   -99.00 best=   -99.00  sigma=0.000    0.10s  val center=-98.27 m0=-98.64
+gen  730  center=   -96.10  pop mean=   -96.10 best=   -96.10  sigma=0.000    0.04s
+gen  731  center=  -101.50  pop mean=  -101.50 best=  -101.50  sigma=0.000    0.05s
+gen  732  center=  -100.30  pop mean=  -100.30 best=  -100.30  sigma=0.000    0.05s
+gen  733  center=   -99.10  pop mean=   -99.10 best=   -99.10  sigma=0.000    0.05s
+gen  734  center=   -99.10  pop mean=   -99.10 best=   -99.10  sigma=0.000    0.04s
+gen  735  center=   -98.10  pop mean=   -98.10 best=   -98.10  sigma=0.000    0.04s
+gen  736  center=   -98.20  pop mean=   -98.20 best=   -98.20  sigma=0.000    0.04s
+gen  737  center=  -102.00  pop mean=  -102.00 best=  -102.00  sigma=0.000    0.05s
+gen  738  center=   -96.70  pop mean=   -96.70 best=   -96.70  sigma=0.000    0.05s
+gen  739  center=   -95.20  pop mean=   -95.20 best=   -95.20  sigma=0.000    0.10s  val center=-98.27 m0=-98.64
+gen  740  center=   -98.60  pop mean=   -98.60 best=   -98.60  sigma=0.000    0.04s
+gen  741  center=   -96.20  pop mean=   -96.20 best=   -96.20  sigma=0.000    0.05s
+gen  742  center=   -99.50  pop mean=   -99.50 best=   -99.50  sigma=0.000    0.05s
+gen  743  center=   -95.80  pop mean=   -95.80 best=   -95.80  sigma=0.000    0.05s
+gen  744  center=   -97.00  pop mean=   -97.00 best=   -97.00  sigma=0.000    0.05s
+gen  745  center=   -99.70  pop mean=   -99.70 best=   -99.70  sigma=0.000    0.05s
+gen  746  center=   -95.40  pop mean=   -95.40 best=   -95.40  sigma=0.000    0.05s
+gen  747  center=  -100.10  pop mean=  -100.10 best=  -100.10  sigma=0.000    0.05s
+gen  748  center=   -99.30  pop mean=   -99.30 best=   -99.30  sigma=0.000    0.05s
+gen  749  center=   -98.00  pop mean=   -98.00 best=   -98.00  sigma=0.000    0.10s  val center=-98.27 m0=-98.64
+gen  750  center=   -94.20  pop mean=   -94.20 best=   -94.20  sigma=0.000    0.04s
+gen  751  center=   -99.50  pop mean=   -99.50 best=   -99.50  sigma=0.000    0.06s
+gen  752  center=   -98.10  pop mean=   -98.10 best=   -98.10  sigma=0.000    0.05s
+gen  753  center=   -98.50  pop mean=   -98.50 best=   -98.50  sigma=0.000    0.05s
+gen  754  center=  -101.00  pop mean=  -101.00 best=  -101.00  sigma=0.000    0.05s
+gen  755  center=   -97.10  pop mean=   -97.10 best=   -97.10  sigma=0.000    0.05s
+gen  756  center=  -102.70  pop mean=  -102.70 best=  -102.70  sigma=0.000    0.06s
+gen  757  center=  -100.40  pop mean=  -100.40 best=  -100.40  sigma=0.000    0.05s
+gen  758  center=   -99.00  pop mean=   -99.00 best=   -99.00  sigma=0.000    0.05s
+gen  759  center=   -96.20  pop mean=   -96.20 best=   -96.20  sigma=0.000    0.10s  val center=-98.27 m0=-98.64
+gen  760  center=  -101.00  pop mean=  -101.00 best=  -101.00  sigma=0.000    0.06s
+gen  761  center=   -93.60  pop mean=   -93.60 best=   -93.60  sigma=0.000    0.05s
+gen  762  center=  -103.00  pop mean=  -103.00 best=  -103.00  sigma=0.000    0.05s
+gen  763  center=   -98.80  pop mean=   -98.80 best=   -98.80  sigma=0.000    0.04s
+gen  764  center=   -97.60  pop mean=   -97.60 best=   -97.60  sigma=0.000    0.05s
+gen  765  center=   -98.70  pop mean=   -98.70 best=   -98.70  sigma=0.000    0.05s
+gen  766  center=   -99.80  pop mean=   -99.80 best=   -99.80  sigma=0.000    0.05s
+gen  767  center=  -100.40  pop mean=  -100.40 best=  -100.40  sigma=0.000    0.05s
+gen  768  center=   -97.50  pop mean=   -97.50 best=   -97.50  sigma=0.000    0.05s
+gen  769  center=  -101.50  pop mean=  -101.50 best=  -101.50  sigma=0.000    0.10s  val center=-98.27 m0=-98.64
+gen  770  center=   -98.10  pop mean=   -98.10 best=   -98.10  sigma=0.000    0.05s
+gen  771  center=   -99.50  pop mean=   -99.50 best=   -99.50  sigma=0.000    0.05s
+gen  772  center=  -101.00  pop mean=  -101.00 best=  -101.00  sigma=0.000    0.05s
+gen  773  center=  -103.10  pop mean=  -103.10 best=  -103.10  sigma=0.000    0.05s
+gen  774  center=  -101.10  pop mean=  -101.10 best=  -101.10  sigma=0.000    0.05s
+gen  775  center=   -97.00  pop mean=   -97.00 best=   -97.00  sigma=0.000    0.05s
+gen  776  center=   -99.70  pop mean=   -99.70 best=   -99.70  sigma=0.000    0.05s
+gen  777  center=  -101.40  pop mean=  -101.40 best=  -101.40  sigma=0.000    0.05s
+gen  778  center=   -98.00  pop mean=   -98.00 best=   -98.00  sigma=0.000    0.05s
+gen  779  center=  -100.00  pop mean=  -100.00 best=  -100.00  sigma=0.000    0.10s  val center=-98.27 m0=-98.64
+gen  780  center=   -98.70  pop mean=   -98.70 best=   -98.70  sigma=0.000    0.05s
+gen  781  center=  -102.40  pop mean=  -102.40 best=  -102.40  sigma=0.000    0.05s
+gen  782  center=  -102.30  pop mean=  -102.30 best=  -102.30  sigma=0.000    0.05s
+gen  783  center=  -100.80  pop mean=  -100.80 best=  -100.80  sigma=0.000    0.06s
+gen  784  center=  -100.00  pop mean=  -100.00 best=  -100.00  sigma=0.000    0.05s
+gen  785  center=   -95.00  pop mean=   -95.00 best=   -95.00  sigma=0.000    0.05s
+gen  786  center=   -97.80  pop mean=   -97.80 best=   -97.80  sigma=0.000    0.05s
+gen  787  center=  -103.50  pop mean=  -103.50 best=  -103.50  sigma=0.000    0.05s
+gen  788  center=   -98.30  pop mean=   -98.30 best=   -98.30  sigma=0.000    0.05s
+gen  789  center=   -99.30  pop mean=   -99.30 best=   -99.30  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  790  center=  -100.90  pop mean=  -100.90 best=  -100.90  sigma=0.000    0.05s
+gen  791  center=   -93.30  pop mean=   -93.30 best=   -93.30  sigma=0.000    0.04s
+gen  792  center=  -100.60  pop mean=  -100.60 best=  -100.60  sigma=0.000    0.05s
+gen  793  center=   -93.60  pop mean=   -93.60 best=   -93.60  sigma=0.000    0.05s
+gen  794  center=   -98.70  pop mean=   -98.70 best=   -98.70  sigma=0.000    0.05s
+gen  795  center=  -100.50  pop mean=  -100.50 best=  -100.50  sigma=0.000    0.05s
+gen  796  center=   -95.70  pop mean=   -95.70 best=   -95.70  sigma=0.000    0.06s
+gen  797  center=   -98.40  pop mean=   -98.40 best=   -98.40  sigma=0.000    0.05s
+gen  798  center=  -101.30  pop mean=  -101.30 best=  -101.30  sigma=0.000    0.05s
+gen  799  center=  -102.20  pop mean=  -102.20 best=  -102.20  sigma=0.000    0.10s  val center=-98.27 m0=-98.64
+gen  800  center=   -94.60  pop mean=   -94.60 best=   -94.60  sigma=0.000    0.05s
+gen  801  center=   -99.20  pop mean=   -99.20 best=   -99.20  sigma=0.000    0.05s
+gen  802  center=   -94.00  pop mean=   -94.00 best=   -94.00  sigma=0.000    0.04s
+gen  803  center=  -102.30  pop mean=  -102.30 best=  -102.30  sigma=0.000    0.05s
+gen  804  center=   -96.70  pop mean=   -96.70 best=   -96.70  sigma=0.000    0.05s
+gen  805  center=   -98.00  pop mean=   -98.00 best=   -98.00  sigma=0.000    0.05s
+gen  806  center=   -97.30  pop mean=   -97.30 best=   -97.30  sigma=0.000    0.05s
+gen  807  center=  -102.60  pop mean=  -102.60 best=  -102.60  sigma=0.000    0.06s
+gen  808  center=   -99.10  pop mean=   -99.10 best=   -99.10  sigma=0.000    0.05s
+gen  809  center=   -97.10  pop mean=   -97.10 best=   -97.10  sigma=0.000    0.10s  val center=-98.27 m0=-98.64
+gen  810  center=  -100.70  pop mean=  -100.70 best=  -100.70  sigma=0.000    0.05s
+gen  811  center=  -100.20  pop mean=  -100.20 best=  -100.20  sigma=0.000    0.05s
+gen  812  center=  -101.70  pop mean=  -101.70 best=  -101.70  sigma=0.000    0.05s
+gen  813  center=  -101.20  pop mean=  -101.20 best=  -101.20  sigma=0.000    0.05s
+gen  814  center=   -99.70  pop mean=   -99.70 best=   -99.70  sigma=0.000    0.05s
+gen  815  center=   -94.10  pop mean=   -94.10 best=   -94.10  sigma=0.000    0.05s
+gen  816  center=  -101.10  pop mean=  -101.10 best=  -101.10  sigma=0.000    0.05s
+gen  817  center=  -101.00  pop mean=  -101.00 best=  -101.00  sigma=0.000    0.05s
+gen  818  center=   -98.70  pop mean=   -98.70 best=   -98.70  sigma=0.000    0.04s
+gen  819  center=   -98.70  pop mean=   -98.70 best=   -98.70  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  820  center=  -101.30  pop mean=  -101.30 best=  -101.30  sigma=0.000    0.04s
+gen  821  center=   -97.30  pop mean=   -97.30 best=   -97.30  sigma=0.000    0.04s
+gen  822  center=   -99.30  pop mean=   -99.30 best=   -99.30  sigma=0.000    0.04s
+gen  823  center=   -97.30  pop mean=   -97.30 best=   -97.30  sigma=0.000    0.04s
+gen  824  center=   -99.00  pop mean=   -99.00 best=   -99.00  sigma=0.000    0.04s
+gen  825  center=   -93.60  pop mean=   -93.60 best=   -93.60  sigma=0.000    0.04s
+gen  826  center=   -95.00  pop mean=   -95.00 best=   -95.00  sigma=0.000    0.04s
+gen  827  center=   -93.00  pop mean=   -93.00 best=   -93.00  sigma=0.000    0.04s
+gen  828  center=   -99.20  pop mean=   -99.20 best=   -99.20  sigma=0.000    0.04s
+gen  829  center=   -97.90  pop mean=   -97.90 best=   -97.90  sigma=0.000    0.10s  val center=-98.27 m0=-98.64
+gen  830  center=   -97.60  pop mean=   -97.60 best=   -97.60  sigma=0.000    0.04s
+gen  831  center=  -100.40  pop mean=  -100.40 best=  -100.40  sigma=0.000    0.04s
+gen  832  center=   -94.20  pop mean=   -94.20 best=   -94.20  sigma=0.000    0.04s
+gen  833  center=  -102.50  pop mean=  -102.50 best=  -102.50  sigma=0.000    0.04s
+gen  834  center=   -97.80  pop mean=   -97.80 best=   -97.80  sigma=0.000    0.04s
+gen  835  center=  -100.90  pop mean=  -100.90 best=  -100.90  sigma=0.000    0.05s
+gen  836  center=   -99.30  pop mean=   -99.30 best=   -99.30  sigma=0.000    0.05s
+gen  837  center=  -101.00  pop mean=  -101.00 best=  -101.00  sigma=0.000    0.05s
+gen  838  center=  -100.10  pop mean=  -100.10 best=  -100.10  sigma=0.000    0.04s
+gen  839  center=   -94.10  pop mean=   -94.10 best=   -94.10  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  840  center=  -101.70  pop mean=  -101.70 best=  -101.70  sigma=0.000    0.04s
+gen  841  center=   -97.80  pop mean=   -97.80 best=   -97.80  sigma=0.000    0.04s
+gen  842  center=  -102.40  pop mean=  -102.40 best=  -102.40  sigma=0.000    0.05s
+gen  843  center=  -100.40  pop mean=  -100.40 best=  -100.40  sigma=0.000    0.05s
+gen  844  center=  -101.90  pop mean=  -101.90 best=  -101.90  sigma=0.000    0.05s
+gen  845  center=  -100.60  pop mean=  -100.60 best=  -100.60  sigma=0.000    0.05s
+gen  846  center=   -98.90  pop mean=   -98.90 best=   -98.90  sigma=0.000    0.04s
+gen  847  center=  -100.60  pop mean=  -100.60 best=  -100.60  sigma=0.000    0.04s
+gen  848  center=   -97.00  pop mean=   -97.00 best=   -97.00  sigma=0.000    0.04s
+gen  849  center=   -94.00  pop mean=   -94.00 best=   -94.00  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  850  center=   -97.80  pop mean=   -97.80 best=   -97.80  sigma=0.000    0.04s
+gen  851  center=   -94.20  pop mean=   -94.20 best=   -94.20  sigma=0.000    0.04s
+gen  852  center=   -99.40  pop mean=   -99.40 best=   -99.40  sigma=0.000    0.04s
+gen  853  center=   -98.20  pop mean=   -98.20 best=   -98.20  sigma=0.000    0.04s
+gen  854  center=   -98.30  pop mean=   -98.30 best=   -98.30  sigma=0.000    0.04s
+gen  855  center=   -98.80  pop mean=   -98.80 best=   -98.80  sigma=0.000    0.04s
+gen  856  center=   -99.10  pop mean=   -99.10 best=   -99.10  sigma=0.000    0.04s
+gen  857  center=   -97.50  pop mean=   -97.50 best=   -97.50  sigma=0.000    0.04s
+gen  858  center=  -100.30  pop mean=  -100.30 best=  -100.30  sigma=0.000    0.05s
+gen  859  center=   -97.90  pop mean=   -97.90 best=   -97.90  sigma=0.000    0.10s  val center=-98.27 m0=-98.64
+gen  860  center=   -97.40  pop mean=   -97.40 best=   -97.40  sigma=0.000    0.05s
+gen  861  center=   -91.90  pop mean=   -91.90 best=   -91.90  sigma=0.000    0.04s
+gen  862  center=  -101.00  pop mean=  -101.00 best=  -101.00  sigma=0.000    0.04s
+gen  863  center=   -97.90  pop mean=   -97.90 best=   -97.90  sigma=0.000    0.04s
+gen  864  center=   -98.90  pop mean=   -98.90 best=   -98.90  sigma=0.000    0.04s
+gen  865  center=   -98.70  pop mean=   -98.70 best=   -98.70  sigma=0.000    0.04s
+gen  866  center=   -98.80  pop mean=   -98.80 best=   -98.80  sigma=0.000    0.05s
+gen  867  center=   -99.00  pop mean=   -99.00 best=   -99.00  sigma=0.000    0.05s
+gen  868  center=   -98.60  pop mean=   -98.60 best=   -98.60  sigma=0.000    0.04s
+gen  869  center=   -97.90  pop mean=   -97.90 best=   -97.90  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  870  center=   -98.90  pop mean=   -98.90 best=   -98.90  sigma=0.000    0.07s
+gen  871  center=   -98.70  pop mean=   -98.70 best=   -98.70  sigma=0.000    0.06s
+gen  872  center=   -99.00  pop mean=   -99.00 best=   -99.00  sigma=0.000    0.05s
+gen  873  center=   -99.00  pop mean=   -99.00 best=   -99.00  sigma=0.000    0.05s
+gen  874  center=  -101.90  pop mean=  -101.90 best=  -101.90  sigma=0.000    0.05s
+gen  875  center=   -98.10  pop mean=   -98.10 best=   -98.10  sigma=0.000    0.04s
+gen  876  center=   -98.10  pop mean=   -98.10 best=   -98.10  sigma=0.000    0.04s
+gen  877  center=  -100.30  pop mean=  -100.30 best=  -100.30  sigma=0.000    0.04s
+gen  878  center=   -97.40  pop mean=   -97.40 best=   -97.40  sigma=0.000    0.04s
+gen  879  center=   -97.80  pop mean=   -97.80 best=   -97.80  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  880  center=   -94.80  pop mean=   -94.80 best=   -94.80  sigma=0.000    0.04s
+gen  881  center=   -97.00  pop mean=   -97.00 best=   -97.00  sigma=0.000    0.04s
+gen  882  center=   -98.90  pop mean=   -98.90 best=   -98.90  sigma=0.000    0.04s
+gen  883  center=  -101.80  pop mean=  -101.80 best=  -101.80  sigma=0.000    0.04s
+gen  884  center=  -100.30  pop mean=  -100.30 best=  -100.30  sigma=0.000    0.04s
+gen  885  center=   -99.10  pop mean=   -99.10 best=   -99.10  sigma=0.000    0.04s
+gen  886  center=   -97.60  pop mean=   -97.60 best=   -97.60  sigma=0.000    0.04s
+gen  887  center=   -98.60  pop mean=   -98.60 best=   -98.60  sigma=0.000    0.04s
+gen  888  center=   -98.90  pop mean=   -98.90 best=   -98.90  sigma=0.000    0.04s
+gen  889  center=   -99.30  pop mean=   -99.30 best=   -99.30  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  890  center=   -96.90  pop mean=   -96.90 best=   -96.90  sigma=0.000    0.04s
+gen  891  center=  -100.30  pop mean=  -100.30 best=  -100.30  sigma=0.000    0.04s
+gen  892  center=  -101.10  pop mean=  -101.10 best=  -101.10  sigma=0.000    0.04s
+gen  893  center=   -96.30  pop mean=   -96.30 best=   -96.30  sigma=0.000    0.05s
+gen  894  center=   -99.40  pop mean=   -99.40 best=   -99.40  sigma=0.000    0.06s
+gen  895  center=   -99.80  pop mean=   -99.80 best=   -99.80  sigma=0.000    0.05s
+gen  896  center=   -99.20  pop mean=   -99.20 best=   -99.20  sigma=0.000    0.05s
+gen  897  center=   -97.10  pop mean=   -97.10 best=   -97.10  sigma=0.000    0.04s
+gen  898  center=   -98.40  pop mean=   -98.40 best=   -98.40  sigma=0.000    0.05s
+gen  899  center=   -95.30  pop mean=   -95.30 best=   -95.30  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  900  center=  -100.40  pop mean=  -100.40 best=  -100.40  sigma=0.000    0.05s
+gen  901  center=   -95.70  pop mean=   -95.70 best=   -95.70  sigma=0.000    0.04s
+gen  902  center=   -99.90  pop mean=   -99.90 best=   -99.90  sigma=0.000    0.04s
+gen  903  center=   -99.10  pop mean=   -99.10 best=   -99.10  sigma=0.000    0.04s
+gen  904  center=   -97.80  pop mean=   -97.80 best=   -97.80  sigma=0.000    0.04s
+gen  905  center=   -98.90  pop mean=   -98.90 best=   -98.90  sigma=0.000    0.04s
+gen  906  center=   -99.70  pop mean=   -99.70 best=   -99.70  sigma=0.000    0.04s
+gen  907  center=   -98.50  pop mean=   -98.50 best=   -98.50  sigma=0.000    0.04s
+gen  908  center=   -99.00  pop mean=   -99.00 best=   -99.00  sigma=0.000    0.04s
+gen  909  center=   -99.30  pop mean=   -99.30 best=   -99.30  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  910  center=  -101.80  pop mean=  -101.80 best=  -101.80  sigma=0.000    0.05s
+gen  911  center=   -94.40  pop mean=   -94.40 best=   -94.40  sigma=0.000    0.04s
+gen  912  center=   -94.30  pop mean=   -94.30 best=   -94.30  sigma=0.000    0.04s
+gen  913  center=   -95.40  pop mean=   -95.40 best=   -95.40  sigma=0.000    0.05s
+gen  914  center=   -99.80  pop mean=   -99.80 best=   -99.80  sigma=0.000    0.04s
+gen  915  center=   -98.40  pop mean=   -98.40 best=   -98.40  sigma=0.000    0.04s
+gen  916  center=   -96.30  pop mean=   -96.30 best=   -96.30  sigma=0.000    0.04s
+gen  917  center=   -97.30  pop mean=   -97.30 best=   -97.30  sigma=0.000    0.04s
+gen  918  center=  -102.70  pop mean=  -102.70 best=  -102.70  sigma=0.000    0.05s
+gen  919  center=   -98.10  pop mean=   -98.10 best=   -98.10  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  920  center=   -95.70  pop mean=   -95.70 best=   -95.70  sigma=0.000    0.04s
+gen  921  center=  -101.00  pop mean=  -101.00 best=  -101.00  sigma=0.000    0.04s
+gen  922  center=  -100.40  pop mean=  -100.40 best=  -100.40  sigma=0.000    0.04s
+gen  923  center=   -99.80  pop mean=   -99.80 best=   -99.80  sigma=0.000    0.04s
+gen  924  center=   -98.40  pop mean=   -98.40 best=   -98.40  sigma=0.000    0.04s
+gen  925  center=   -99.00  pop mean=   -99.00 best=   -99.00  sigma=0.000    0.04s
+gen  926  center=   -94.00  pop mean=   -94.00 best=   -94.00  sigma=0.000    0.04s
+gen  927  center=   -96.90  pop mean=   -96.90 best=   -96.90  sigma=0.000    0.05s
+gen  928  center=   -99.10  pop mean=   -99.10 best=   -99.10  sigma=0.000    0.05s
+gen  929  center=  -101.90  pop mean=  -101.90 best=  -101.90  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  930  center=   -96.80  pop mean=   -96.80 best=   -96.80  sigma=0.000    0.04s
+gen  931  center=   -98.60  pop mean=   -98.60 best=   -98.60  sigma=0.000    0.04s
+gen  932  center=   -99.50  pop mean=   -99.50 best=   -99.50  sigma=0.000    0.04s
+gen  933  center=   -99.70  pop mean=   -99.70 best=   -99.70  sigma=0.000    0.05s
+gen  934  center=   -97.00  pop mean=   -97.00 best=   -97.00  sigma=0.000    0.05s
+gen  935  center=  -101.30  pop mean=  -101.30 best=  -101.30  sigma=0.000    0.05s
+gen  936  center=   -99.20  pop mean=   -99.20 best=   -99.20  sigma=0.000    0.04s
+gen  937  center=   -98.00  pop mean=   -98.00 best=   -98.00  sigma=0.000    0.04s
+gen  938  center=  -103.30  pop mean=  -103.30 best=  -103.30  sigma=0.000    0.05s
+gen  939  center=  -100.80  pop mean=  -100.80 best=  -100.80  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  940  center=   -96.40  pop mean=   -96.40 best=   -96.40  sigma=0.000    0.04s
+gen  941  center=   -92.70  pop mean=   -92.70 best=   -92.70  sigma=0.000    0.04s
+gen  942  center=  -100.10  pop mean=  -100.10 best=  -100.10  sigma=0.000    0.04s
+gen  943  center=   -95.90  pop mean=   -95.90 best=   -95.90  sigma=0.000    0.04s
+gen  944  center=   -95.60  pop mean=   -95.60 best=   -95.60  sigma=0.000    0.04s
+gen  945  center=   -98.90  pop mean=   -98.90 best=   -98.90  sigma=0.000    0.04s
+gen  946  center=   -94.50  pop mean=   -94.50 best=   -94.50  sigma=0.000    0.05s
+gen  947  center=   -99.10  pop mean=   -99.10 best=   -99.10  sigma=0.000    0.05s
+gen  948  center=   -97.70  pop mean=   -97.70 best=   -97.70  sigma=0.000    0.04s
+gen  949  center=  -101.90  pop mean=  -101.90 best=  -101.90  sigma=0.000    0.10s  val center=-98.27 m0=-98.64
+gen  950  center=   -98.40  pop mean=   -98.40 best=   -98.40  sigma=0.000    0.05s
+gen  951  center=   -97.60  pop mean=   -97.60 best=   -97.60  sigma=0.000    0.04s
+gen  952  center=   -98.10  pop mean=   -98.10 best=   -98.10  sigma=0.000    0.04s
+gen  953  center=   -98.40  pop mean=   -98.40 best=   -98.40  sigma=0.000    0.04s
+gen  954  center=  -100.80  pop mean=  -100.80 best=  -100.80  sigma=0.000    0.05s
+gen  955  center=   -97.40  pop mean=   -97.40 best=   -97.40  sigma=0.000    0.04s
+gen  956  center=   -97.50  pop mean=   -97.50 best=   -97.50  sigma=0.000    0.04s
+gen  957  center=   -96.40  pop mean=   -96.40 best=   -96.40  sigma=0.000    0.04s
+gen  958  center=   -97.80  pop mean=   -97.80 best=   -97.80  sigma=0.000    0.04s
+gen  959  center=  -100.50  pop mean=  -100.50 best=  -100.50  sigma=0.000    0.10s  val center=-98.27 m0=-98.64
+gen  960  center=   -96.20  pop mean=   -96.20 best=   -96.20  sigma=0.000    0.04s
+gen  961  center=   -97.50  pop mean=   -97.50 best=   -97.50  sigma=0.000    0.04s
+gen  962  center=   -94.70  pop mean=   -94.70 best=   -94.70  sigma=0.000    0.04s
+gen  963  center=   -95.80  pop mean=   -95.80 best=   -95.80  sigma=0.000    0.04s
+gen  964  center=   -98.20  pop mean=   -98.20 best=   -98.20  sigma=0.000    0.04s
+gen  965  center=   -97.30  pop mean=   -97.30 best=   -97.30  sigma=0.000    0.04s
+gen  966  center=  -100.50  pop mean=  -100.50 best=  -100.50  sigma=0.000    0.04s
+gen  967  center=   -99.50  pop mean=   -99.50 best=   -99.50  sigma=0.000    0.05s
+gen  968  center=  -100.30  pop mean=  -100.30 best=  -100.30  sigma=0.000    0.04s
+gen  969  center=  -101.80  pop mean=  -101.80 best=  -101.80  sigma=0.000    0.10s  val center=-98.27 m0=-98.64
+gen  970  center=   -97.20  pop mean=   -97.20 best=   -97.20  sigma=0.000    0.05s
+gen  971  center=  -100.00  pop mean=  -100.00 best=  -100.00  sigma=0.000    0.05s
+gen  972  center=   -97.90  pop mean=   -97.90 best=   -97.90  sigma=0.000    0.05s
+gen  973  center=  -102.30  pop mean=  -102.30 best=  -102.30  sigma=0.000    0.05s
+gen  974  center=  -101.00  pop mean=  -101.00 best=  -101.00  sigma=0.000    0.04s
+gen  975  center=   -98.10  pop mean=   -98.10 best=   -98.10  sigma=0.000    0.05s
+gen  976  center=   -97.20  pop mean=   -97.20 best=   -97.20  sigma=0.000    0.04s
+gen  977  center=  -100.60  pop mean=  -100.60 best=  -100.60  sigma=0.000    0.05s
+gen  978  center=   -98.00  pop mean=   -98.00 best=   -98.00  sigma=0.000    0.04s
+gen  979  center=  -100.10  pop mean=  -100.10 best=  -100.10  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen  980  center=  -101.00  pop mean=  -101.00 best=  -101.00  sigma=0.000    0.04s
+gen  981  center=   -97.30  pop mean=   -97.30 best=   -97.30  sigma=0.000    0.04s
+gen  982  center=   -98.00  pop mean=   -98.00 best=   -98.00  sigma=0.000    0.04s
+gen  983  center=   -99.00  pop mean=   -99.00 best=   -99.00  sigma=0.000    0.05s
+gen  984  center=   -97.20  pop mean=   -97.20 best=   -97.20  sigma=0.000    0.04s
+gen  985  center=   -98.60  pop mean=   -98.60 best=   -98.60  sigma=0.000    0.04s
+gen  986  center=  -102.60  pop mean=  -102.60 best=  -102.60  sigma=0.000    0.05s
+gen  987  center=   -97.80  pop mean=   -97.80 best=   -97.80  sigma=0.000    0.04s
+gen  988  center=   -96.90  pop mean=   -96.90 best=   -96.90  sigma=0.000    0.04s
+gen  989  center=   -98.60  pop mean=   -98.60 best=   -98.60  sigma=0.000    0.11s  val center=-98.27 m0=-98.64
+gen  990  center=  -101.90  pop mean=  -101.90 best=  -101.90  sigma=0.000    0.05s
+gen  991  center=   -97.80  pop mean=   -97.80 best=   -97.80  sigma=0.000    0.05s
+gen  992  center=   -97.40  pop mean=   -97.40 best=   -97.40  sigma=0.000    0.07s
+gen  993  center=   -98.50  pop mean=   -98.50 best=   -98.50  sigma=0.000    0.08s
+gen  994  center=   -96.10  pop mean=   -96.10 best=   -96.10  sigma=0.000    0.09s
+gen  995  center=   -96.30  pop mean=   -96.30 best=   -96.30  sigma=0.000    0.06s
+gen  996  center=  -101.20  pop mean=  -101.20 best=  -101.20  sigma=0.000    0.05s
+gen  997  center=   -93.30  pop mean=   -93.30 best=   -93.30  sigma=0.000    0.04s
+gen  998  center=  -103.00  pop mean=  -103.00 best=  -103.00  sigma=0.000    0.05s
+gen  999  center=   -99.50  pop mean=   -99.50 best=   -99.50  sigma=0.000    0.10s  val center=-98.27 m0=-98.64
+gen 1000  center=  -100.80  pop mean=  -100.80 best=  -100.80  sigma=0.000    0.05s
+gen 1001  center=   -95.70  pop mean=   -95.70 best=   -95.70  sigma=0.000    0.05s
+gen 1002  center=   -94.50  pop mean=   -94.50 best=   -94.50  sigma=0.000    0.04s
+gen 1003  center=   -98.50  pop mean=   -98.50 best=   -98.50  sigma=0.000    0.04s
+gen 1004  center=  -100.60  pop mean=  -100.60 best=  -100.60  sigma=0.000    0.05s
+gen 1005  center=   -94.90  pop mean=   -94.90 best=   -94.90  sigma=0.000    0.04s
+gen 1006  center=   -99.10  pop mean=   -99.10 best=   -99.10  sigma=0.000    0.05s
+gen 1007  center=   -97.20  pop mean=   -97.20 best=   -97.20  sigma=0.000    0.04s
+gen 1008  center=  -101.40  pop mean=  -101.40 best=  -101.40  sigma=0.000    0.05s
+gen 1009  center=   -98.90  pop mean=   -98.90 best=   -98.90  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen 1010  center=   -99.40  pop mean=   -99.40 best=   -99.40  sigma=0.000    0.04s
+gen 1011  center=   -97.50  pop mean=   -97.50 best=   -97.50  sigma=0.000    0.04s
+gen 1012  center=   -95.40  pop mean=   -95.40 best=   -95.40  sigma=0.000    0.04s
+gen 1013  center=   -98.50  pop mean=   -98.50 best=   -98.50  sigma=0.000    0.04s
+gen 1014  center=   -98.00  pop mean=   -98.00 best=   -98.00  sigma=0.000    0.04s
+gen 1015  center=   -98.30  pop mean=   -98.30 best=   -98.30  sigma=0.000    0.05s
+gen 1016  center=   -94.70  pop mean=   -94.70 best=   -94.70  sigma=0.000    0.05s
+gen 1017  center=  -100.90  pop mean=  -100.90 best=  -100.90  sigma=0.000    0.05s
+gen 1018  center=  -100.60  pop mean=  -100.60 best=  -100.60  sigma=0.000    0.06s
+gen 1019  center=   -99.60  pop mean=   -99.60 best=   -99.60  sigma=0.000    0.12s  val center=-98.27 m0=-98.64
+gen 1020  center=   -96.00  pop mean=   -96.00 best=   -96.00  sigma=0.000    0.06s
+gen 1021  center=   -92.30  pop mean=   -92.30 best=   -92.30  sigma=0.000    0.05s
+gen 1022  center=   -98.60  pop mean=   -98.60 best=   -98.60  sigma=0.000    0.05s
+gen 1023  center=  -100.20  pop mean=  -100.20 best=  -100.20  sigma=0.000    0.05s
+gen 1024  center=   -95.40  pop mean=   -95.40 best=   -95.40  sigma=0.000    0.05s
+gen 1025  center=  -100.00  pop mean=  -100.00 best=  -100.00  sigma=0.000    0.05s
+gen 1026  center=   -97.40  pop mean=   -97.40 best=   -97.40  sigma=0.000    0.05s
+gen 1027  center=   -98.20  pop mean=   -98.20 best=   -98.20  sigma=0.000    0.05s
+gen 1028  center=  -101.20  pop mean=  -101.20 best=  -101.20  sigma=0.000    0.05s
+gen 1029  center=  -100.10  pop mean=  -100.10 best=  -100.10  sigma=0.000    0.10s  val center=-98.27 m0=-98.64
+gen 1030  center=   -99.70  pop mean=   -99.70 best=   -99.70  sigma=0.000    0.05s
+gen 1031  center=   -99.50  pop mean=   -99.50 best=   -99.50  sigma=0.000    0.05s
+gen 1032  center=   -98.30  pop mean=   -98.30 best=   -98.30  sigma=0.000    0.05s
+gen 1033  center=   -97.40  pop mean=   -97.40 best=   -97.40  sigma=0.000    0.05s
+gen 1034  center=  -100.90  pop mean=  -100.90 best=  -100.90  sigma=0.000    0.04s
+gen 1035  center=  -101.40  pop mean=  -101.40 best=  -101.40  sigma=0.000    0.04s
+gen 1036  center=   -99.50  pop mean=   -99.50 best=   -99.50  sigma=0.000    0.04s
+gen 1037  center=   -98.20  pop mean=   -98.20 best=   -98.20  sigma=0.000    0.04s
+gen 1038  center=  -102.60  pop mean=  -102.60 best=  -102.60  sigma=0.000    0.04s
+gen 1039  center=   -97.70  pop mean=   -97.70 best=   -97.70  sigma=0.000    0.10s  val center=-98.27 m0=-98.64
+gen 1040  center=   -98.10  pop mean=   -98.10 best=   -98.10  sigma=0.000    0.05s
+gen 1041  center=   -95.60  pop mean=   -95.60 best=   -95.60  sigma=0.000    0.04s
+gen 1042  center=   -98.60  pop mean=   -98.60 best=   -98.60  sigma=0.000    0.05s
+gen 1043  center=  -100.10  pop mean=  -100.10 best=  -100.10  sigma=0.000    0.05s
+gen 1044  center=  -100.10  pop mean=  -100.10 best=  -100.10  sigma=0.000    0.04s
+gen 1045  center=   -93.80  pop mean=   -93.80 best=   -93.80  sigma=0.000    0.04s
+gen 1046  center=   -97.20  pop mean=   -97.20 best=   -97.20  sigma=0.000    0.04s
+gen 1047  center=   -97.50  pop mean=   -97.50 best=   -97.50  sigma=0.000    0.04s
+gen 1048  center=  -100.20  pop mean=  -100.20 best=  -100.20  sigma=0.000    0.04s
+gen 1049  center=   -96.40  pop mean=   -96.40 best=   -96.40  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen 1050  center=  -100.40  pop mean=  -100.40 best=  -100.40  sigma=0.000    0.04s
+gen 1051  center=   -97.40  pop mean=   -97.40 best=   -97.40  sigma=0.000    0.04s
+gen 1052  center=  -102.30  pop mean=  -102.30 best=  -102.30  sigma=0.000    0.05s
+gen 1053  center=  -101.20  pop mean=  -101.20 best=  -101.20  sigma=0.000    0.05s
+gen 1054  center=  -100.40  pop mean=  -100.40 best=  -100.40  sigma=0.000    0.05s
+gen 1055  center=   -94.00  pop mean=   -94.00 best=   -94.00  sigma=0.000    0.05s
+gen 1056  center=   -98.40  pop mean=   -98.40 best=   -98.40  sigma=0.000    0.05s
+gen 1057  center=  -100.70  pop mean=  -100.70 best=  -100.70  sigma=0.000    0.06s
+gen 1058  center=  -100.20  pop mean=  -100.20 best=  -100.20  sigma=0.000    0.05s
+gen 1059  center=   -99.40  pop mean=   -99.40 best=   -99.40  sigma=0.000    0.10s  val center=-98.27 m0=-98.64
+gen 1060  center=   -99.10  pop mean=   -99.10 best=   -99.10  sigma=0.000    0.06s
+gen 1061  center=   -98.00  pop mean=   -98.00 best=   -98.00  sigma=0.000    0.05s
+gen 1062  center=   -98.90  pop mean=   -98.90 best=   -98.90  sigma=0.000    0.04s
+gen 1063  center=   -97.50  pop mean=   -97.50 best=   -97.50  sigma=0.000    0.04s
+gen 1064  center=   -97.30  pop mean=   -97.30 best=   -97.30  sigma=0.000    0.05s
+gen 1065  center=   -94.50  pop mean=   -94.50 best=   -94.50  sigma=0.000    0.04s
+gen 1066  center=   -99.90  pop mean=   -99.90 best=   -99.90  sigma=0.000    0.05s
+gen 1067  center=   -97.80  pop mean=   -97.80 best=   -97.80  sigma=0.000    0.05s
+gen 1068  center=   -95.50  pop mean=   -95.50 best=   -95.50  sigma=0.000    0.05s
+gen 1069  center=   -98.30  pop mean=   -98.30 best=   -98.30  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen 1070  center=   -93.00  pop mean=   -93.00 best=   -93.00  sigma=0.000    0.05s
+gen 1071  center=  -100.20  pop mean=  -100.20 best=  -100.20  sigma=0.000    0.05s
+gen 1072  center=   -93.50  pop mean=   -93.50 best=   -93.50  sigma=0.000    0.05s
+gen 1073  center=   -96.30  pop mean=   -96.30 best=   -96.30  sigma=0.000    0.05s
+gen 1074  center=   -95.80  pop mean=   -95.80 best=   -95.80  sigma=0.000    0.05s
+gen 1075  center=   -98.50  pop mean=   -98.50 best=   -98.50  sigma=0.000    0.04s
+gen 1076  center=   -99.50  pop mean=   -99.50 best=   -99.50  sigma=0.000    0.04s
+gen 1077  center=   -94.90  pop mean=   -94.90 best=   -94.90  sigma=0.000    0.04s
+gen 1078  center=  -100.20  pop mean=  -100.20 best=  -100.20  sigma=0.000    0.04s
+gen 1079  center=   -94.00  pop mean=   -94.00 best=   -94.00  sigma=0.000    0.10s  val center=-98.27 m0=-98.64
+gen 1080  center=   -99.30  pop mean=   -99.30 best=   -99.30  sigma=0.000    0.05s
+gen 1081  center=  -101.40  pop mean=  -101.40 best=  -101.40  sigma=0.000    0.05s
+gen 1082  center=   -98.00  pop mean=   -98.00 best=   -98.00  sigma=0.000    0.05s
+gen 1083  center=   -98.10  pop mean=   -98.10 best=   -98.10  sigma=0.000    0.05s
+gen 1084  center=   -99.70  pop mean=   -99.70 best=   -99.70  sigma=0.000    0.04s
+gen 1085  center=   -93.90  pop mean=   -93.90 best=   -93.90  sigma=0.000    0.04s
+gen 1086  center=  -102.30  pop mean=  -102.30 best=  -102.30  sigma=0.000    0.05s
+gen 1087  center=   -97.90  pop mean=   -97.90 best=   -97.90  sigma=0.000    0.05s
+gen 1088  center=   -94.60  pop mean=   -94.60 best=   -94.60  sigma=0.000    0.05s
+gen 1089  center=   -97.00  pop mean=   -97.00 best=   -97.00  sigma=0.000    0.11s  val center=-98.27 m0=-98.64
+gen 1090  center=   -94.00  pop mean=   -94.00 best=   -94.00  sigma=0.000    0.05s
+gen 1091  center=   -97.90  pop mean=   -97.90 best=   -97.90  sigma=0.000    0.05s
+gen 1092  center=   -95.40  pop mean=   -95.40 best=   -95.40  sigma=0.000    0.05s
+gen 1093  center=   -97.60  pop mean=   -97.60 best=   -97.60  sigma=0.000    0.05s
+gen 1094  center=   -97.40  pop mean=   -97.40 best=   -97.40  sigma=0.000    0.05s
+gen 1095  center=  -103.20  pop mean=  -103.20 best=  -103.20  sigma=0.000    0.05s
+gen 1096  center=   -97.30  pop mean=   -97.30 best=   -97.30  sigma=0.000    0.05s
+gen 1097  center=   -97.20  pop mean=   -97.20 best=   -97.20  sigma=0.000    0.05s
+gen 1098  center=  -100.50  pop mean=  -100.50 best=  -100.50  sigma=0.000    0.05s
+gen 1099  center=   -97.30  pop mean=   -97.30 best=   -97.30  sigma=0.000    0.10s  val center=-98.27 m0=-98.64
+gen 1100  center=   -99.90  pop mean=   -99.90 best=   -99.90  sigma=0.000    0.05s
+gen 1101  center=   -99.10  pop mean=   -99.10 best=   -99.10  sigma=0.000    0.05s
+gen 1102  center=  -101.60  pop mean=  -101.60 best=  -101.60  sigma=0.000    0.05s
+gen 1103  center=  -102.00  pop mean=  -102.00 best=  -102.00  sigma=0.000    0.05s
+gen 1104  center=   -99.90  pop mean=   -99.90 best=   -99.90  sigma=0.000    0.04s
+gen 1105  center=  -101.70  pop mean=  -101.70 best=  -101.70  sigma=0.000    0.05s
+gen 1106  center=   -97.40  pop mean=   -97.40 best=   -97.40  sigma=0.000    0.04s
+gen 1107  center=  -100.70  pop mean=  -100.70 best=  -100.70  sigma=0.000    0.05s
+gen 1108  center=   -98.30  pop mean=   -98.30 best=   -98.30  sigma=0.000    0.05s
+gen 1109  center=   -99.50  pop mean=   -99.50 best=   -99.50  sigma=0.000    0.09s  val center=-98.27 m0=-98.64
+gen 1110  center=  -100.00  pop mean=  -100.00 best=  -100.00  sigma=0.000    0.05s
+gen 1111  center=   -98.20  pop mean=   -98.20 best=   -98.20  sigma=0.000    0.04s
+
+=== held-out (500 episodes, original reward) ===
+  M0_shared    mean=   -98.83  sd=    7.54
+  M1_final     mean=   -98.48  sd=    7.43
+  M1_bestval   mean=   -98.48  sd=    7.43
+  M1_final_vs_M0     diff=   +0.35  95% CI [+0.30, +0.40]  better/worse=0.32/0.00
+  M1_bestval_vs_M0   diff=   +0.35  95% CI [+0.30, +0.40]  better/worse=0.32/0.00
+
+throughput: 4181.7 episodes/s on 16 threads; 200160 tuning episodes in 57.2s; results in /mnt/c/Users/User/Desktop/Trabajo_Titulo_Source-wann-cpp/finetuning/results_pilot/m1/disc_mc/slres_rep0

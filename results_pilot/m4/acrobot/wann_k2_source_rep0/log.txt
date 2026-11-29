@@ -1,0 +1,20 @@
+[M4] task=acrobot grid=wann U=[0.5, 1.0, 1.5, 2.0, 2.5, 3.0] k=2 grouping=source samples=3 candidates=96 group sizes=[[27, 50], [44, 33], [36, 41]] threads=16
+screening: 96 x 200 episodes in 8.9s; best diag=-77.95  best non-diag=-76.53
+  confirm  diag  u=[2.5, 2.5]  screen=   -77.95  confirm=   -79.32
+  confirm  diag  u=[3.0, 3.0]  screen=   -78.17  confirm=   -79.42
+  confirm  g2    u=[3.0, 2.0]  screen=   -76.53  confirm=   -79.80
+  confirm  g2    u=[2.5, 2.0]  screen=   -76.69  confirm=   -79.93
+  confirm  g0    u=[3.0, 2.0]  screen=   -77.25  confirm=   -79.65
+  confirm  g2    u=[3.0, 2.5]  screen=   -77.25  confirm=   -79.74
+  confirm  g1    u=[3.0, 1.5]  screen=   -77.27  confirm=   -79.21
+  confirm  M0       u=[2.5]  confirm=   -79.32
+
+M4 selected: grouping 1 u=[3.0, 1.5]
+held-out (500 episodes, original reward):
+  M0        mean=   -78.28  sd=   18.92
+  M4        mean=   -79.23  sd=   18.93
+  best_diag mean=   -78.28  sd=   18.92
+  M4_vs_M0         diff=   -0.94  95% CI [-2.26, +0.37]
+  M4_vs_best_diag  diff=   -0.94  95% CI [-2.26, +0.37]
+  best_diag_vs_M0  diff=   +0.00  95% CI [+0.00, +0.00]
+episodes: screen 19200, confirm 2400, hold 1500; 11.1s total; results in /mnt/c/Users/User/Desktop/Trabajo_Titulo_Source-wann-cpp/finetuning/results_pilot/m4/acrobot/wann_k2_source_rep0
