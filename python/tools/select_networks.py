@@ -108,6 +108,13 @@ def main():
             raw[task]["rank"] = best
             raw[task]["seeds"] = ranks[best]["seeds"]
             raw[task]["selection"] = f"configs/selection/{task}.json"
+            # The single-network fields (used when no --net-seed is given) must belong to the same family.
+            # If they point into another run_key, replace them with the best seed of the selected rank.
+            if f"full_p3_{rk}/" not in raw[task].get("net", ""):
+                top = max((x for x in rows if x["rank"] == best), key=lambda x: x["mean"])
+                p = network_paths(rk, best, top["seed"], entry)
+                raw[task].update({"net": p["net"], "override": p["override"], "wi": p["wi"]})
+                print(f"  single-network fields now point to rank {best} seed {top['seed']} of {rk}")
             REG_PATH.write_text(json.dumps(raw, indent=2) + "\n")
             print(f"  wrote {REG_PATH.name}: {task} rank {best}, seeds {ranks[best]['seeds']}")
 

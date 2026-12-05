@@ -70,6 +70,28 @@ def resolve_network(task: str, net_seed: int | None = None, registry: dict | Non
     return {**reg, **network_paths(reg["run_key"], reg["rank"], net_seed, reg), "net_seed": int(net_seed)}
 
 
+def check_shared_weight(task: str, reg: dict, srv) -> None:
+    """Guard against a mismatched og-wann-cpp build. The server maps the network's .wi index to a
+    weight through the task's compiled WEIGHT_VALS. If that list differs from the one the selection
+    was run with (2026-12-01: mullo's acrobot list was {0.5,1,2,3,5,8} instead of {0.5,...,3}), the
+    network silently runs at the wrong shared weight. configs/selection/<task>.csv records the weight
+    each (rank, seed) had at selection; refuse to run if the server disagrees."""
+    import csv
+    p = FT_ROOT / "configs" / "selection" / f"{task}.csv"
+    if not p.exists() or "rank" not in reg or "net_seed" not in reg:
+        return
+    for row in csv.DictReader(p.open()):
+        if int(row["rank"]) == int(reg["rank"]) and int(row["seed"]) == int(reg["net_seed"]):
+            expected = float(row["shared_weight"])
+            if abs(float(srv.shared_weight) - expected) > 1e-9:
+                raise RuntimeError(
+                    f"{task} rank {reg['rank']} seed {reg['net_seed']}: the server gives shared weight "
+                    f"{srv.shared_weight} (.wi index {reg.get('wi')}, WEIGHT_VALS {srv.weight_vals.tolist()}), "
+                    f"but network selection used {expected}. The og-wann-cpp sources this build was "
+                    f"compiled from differ from the selection's; check Snn*Task.cpp WEIGHT_VALS and rebuild.")
+            return
+
+
 DEFAULT_THREADS = 8
 
 
@@ -127,7 +149,14 @@ class EvalServer:
     def from_registry(cls, task: str, threads: int | None = None, registry: dict | None = None,
                       net_seed: int | None = None):
         reg = resolve_network(task, net_seed, registry)
-        return cls(task, reg["net"], reg["base"], reg.get("override"), reg.get("wi"), threads)
+        srv = cls(task, reg["net"], reg["base"], reg.get("override"), reg.get("wi"), threads)
+        if net_seed is not None:
+            try:
+                check_shared_weight(task, reg, srv)
+            except Exception:
+                srv.close()
+                raise
+        return srv
 
     # ------------------------------------------------------------------ core
     def _request(self, header: str, payload: list[str], n_cand: int, n_eps: int):

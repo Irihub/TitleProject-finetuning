@@ -5,7 +5,7 @@
  "eps_per_network": 200,
  "base_seed": 1400000000,
  "reward": "original",
- "date": "2026-11-29",
+ "date": "2026-12-02",
  "ranks": {
   "0": {
    "n_seeds": 11,
@@ -68,5 +68,5 @@
    ]
   }
  },
- "episodes_per_s_per_thread": 18.09614217544981
+ "episodes_per_s_per_thread": 14.70373367837458
 }

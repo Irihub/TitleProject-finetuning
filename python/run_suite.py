@@ -7,7 +7,7 @@ runs in results/ never skip a configuration because a pilot already produced it.
 
 Order (each phase is one or more run_batch.py calls; resumable, finished runs are skipped):
   1. Stage A   M1   engines cmaes, slres, slres_paired            per task
-  2. Stage A   M4   grid wann (k = 2, source grouping)
+  2. Stage A   M4   grid wann (k = 3, source grouping)
   3. Stage B   for each target (odin, spinnaker2):
                M3   quantize each M1 result (RTN vs behaviour matching)
                M2   engines cmawm, oneplus                         per task
@@ -127,7 +127,7 @@ def main():
             batch(f"Stage A | M1 ({M1_ENGINES}) | {t}", "m1", [t], tune_extra(t),
                   engines=M1_ENGINES, sigma=M1_SIGMA.get(t))
     if "m4a" in phases:
-        batch("Stage A | M4 (wann grid, k=2)", "m4", tasks, m4_extra, grids="wann")
+        batch("Stage A | M4 (wann grid)", "m4", tasks, m4_extra, grids="wann")
     for tg in targets:
         if "m3" in phases:
             batch(f"Stage B {tg} | M3 vs RTN of each M1 result", "m3", tasks,
@@ -139,7 +139,7 @@ def main():
                       tune_extra(t) + ["--confirm-eps", cfg["confirm_eps"]], engines=M2_ENGINES, target=tg,
                       sigma=M2_SIGMA_ODIN.get(t, 1.0) * L0[tg] / 4)
         if "m4hw" in phases:
-            batch(f"Stage B {tg} | M4-HW (k=2)", "m4", tasks, m4_extra, grids="hw", target=tg)
+            batch(f"Stage B {tg} | M4-HW", "m4", tasks, m4_extra, grids="hw", target=tg)
 
     if "report" in phases and not a.dry_run:
         print(f"\n===== [{time.strftime('%H:%M:%S')}] report", flush=True)

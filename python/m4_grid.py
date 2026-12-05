@@ -11,7 +11,10 @@ searched exhaustively over a value set U:
                 trained weight 8.0 is the top of WEIGHT_VALS, so the optimum may lie above it)
   --grid hw     U = hardware levels {1..2^b-1} * delta,          (stage B, M4-HW, e.g. ODIN 3-bit)
                 delta = w_shared / --l0, so level l0 is exactly the trained weight
-                (--include-zero also allows level 0, i.e. switching a whole group off)
+                (--include-zero also allows level 0, i.e. switching a whole group off;
+                --level-step s keeps every s-th level, e.g. SpiNNaker 2 coarse grid
+                --bits 4 --l0 8 --level-step 2 -> levels {2,4,...,14}, 7^3 tuples
+                instead of 15^3; L0 must be a multiple of s so the trained weight stays)
 
 Grouping (--grouping):
   source   all outgoing synapses of a presynaptic neuron share a group (neurons
@@ -35,8 +38,8 @@ Selection protocol:
      by all methods (paired).
 
 Examples (from finetuning/):
-  python3 python/m4_grid.py --task disc_mc --grid wann --k 2 --rep 0
-  python3 python/m4_grid.py --task car --grid hw --bits 3 --l0 4 --k 2 --rep 0
+  python3 python/m4_grid.py --task disc_mc --grid wann --k 3 --rep 0
+  python3 python/m4_grid.py --task car --grid hw --bits 3 --l0 4 --k 3 --rep 0
 
 Outputs in results/m4/<task>/<grid>_k<k>_<grouping>_rep<rep>/:
   summary.json, screen.csv (one row per candidate), weights_m4.json, groupings.json
@@ -92,12 +95,14 @@ def main():
     ap.add_argument("--task", required=True, choices=["car", "disc_mc", "acrobot"])
     ap.add_argument("--grid", default="wann", choices=["wann", "hw", "custom"])
     ap.add_argument("--values", default=None, help="custom grid: comma-separated weight values")
-    ap.add_argument("--k", type=int, default=2, help="number of weight groups")
+    ap.add_argument("--k", type=int, default=3, help="number of weight groups (proposal: 3)")
     ap.add_argument("--grouping", default="source", choices=["source", "edge"])
     ap.add_argument("--samples", type=int, default=3, help="random groupings tried (Gadikar: 2-5)")
     ap.add_argument("--bits", type=int, default=3, help="hw grid: magnitude bits")
     ap.add_argument("--l0", type=int, default=4, help="hw grid: level that equals the trained shared weight")
     ap.add_argument("--include-zero", action="store_true", help="hw grid: allow level 0 (group off)")
+    ap.add_argument("--level-step", type=int, default=1,
+                    help="hw grid: keep every s-th level (coarse grid; SpiNNaker 2 uses 2). L0 must be a multiple of s")
     ap.add_argument("--screen-eps", type=int, default=20)
     ap.add_argument("--top", type=int, default=5, help="non-diagonal candidates sent to confirmation")
     ap.add_argument("--confirm-eps", type=int, default=100)
@@ -115,7 +120,10 @@ def main():
     args = ap.parse_args()
     args.seed_set = seeds.resolve_args(args)
 
-    gname = {"hw": f"hw{args.bits}b", "custom": "custom"}.get(args.grid, "wann")
+    if args.level_step < 1 or args.l0 % args.level_step:
+        ap.error("--level-step must be >= 1 and divide --l0 (the trained weight must stay on the grid)")
+    gname = {"hw": f"hw{args.bits}b" + (f"s{args.level_step}" if args.level_step > 1 else ""),
+             "custom": "custom"}.get(args.grid, "wann")
     tag = f"{gname}_k{args.k}_{args.grouping}"
     out = Path(args.out) if args.out else FT_ROOT / "results" / "m4" / args.task / (f"net{args.net_seed:02d}" if args.net_seed is not None else "") / f"{tag}_rep{args.rep}"
     out.mkdir(parents=True, exist_ok=True)
@@ -133,7 +141,7 @@ def main():
             U, delta = np.array([float(v) for v in args.values.split(",")]), None
         else:
             delta = quant.delta_l0(w0, args.l0)
-            lv = np.arange(0 if args.include_zero else 1, quant.n_levels(args.bits))
+            lv = np.arange(0 if args.include_zero else args.level_step, quant.n_levels(args.bits), args.level_step)
             U = lv * delta
         rng = np.random.default_rng(1_000_003 + args.rep)
         groupings = [draw_grouping(rng, srv.conns, args.k, args.grouping) for _ in range(args.samples)]

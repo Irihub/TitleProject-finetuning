@@ -1,28 +1,50 @@
 #!/usr/bin/env python3
-"""Tables and figures for one results root (the pilot suite, or the full runs).
+"""Tables and figures for one results root, with the statistics of the proposal (Evaluación de la solución).
 
-Reads every <results>/m{1,2,3,4}/<task>/<run>/summary.json (+ holdout_returns.npz, trace.csv) and
-writes <results>/report/:
-  report.md              all tables, in Markdown
-  timing.csv             one row per run: measured cost and the estimated cost of the full protocol
-  holdout.csv            every held-out entry (method x task x stage/target), diff vs M0 with CIs
-  comparisons.csv        the planned comparisons of the proposal's evaluation section
-  fig_holdout_<task>     forest plot: held-out diff vs M0 with 95 % CI, all methods and stages
-  fig_convergence_<task> validation gain vs M0 along the tuning budget (M1, M2)
-  fig_sigma              M1 step size along the budget (the SLR-ES collapse check)
-  fig_timing             estimated hours of the full protocol, per method and task
+Inputs (any mix):
+  <results>/m{1,2,3,4}/<task>/<run>/summary.json            single network (pilots)
+  <results>/m{1,2,3,4}/<task>/net<SS>/<run>/summary.json     run_batch.py --net-seeds (definitive runs)
+  --optuna: <results>/<study>/best.json -> runs/<hash>/net<SS>_rep<r>/   (the best trial of every study)
+Each run also has holdout_returns.npz (per-episode returns on the fixed hold-out seeds) and trace.csv.
 
-Statistics. Every method is evaluated on the same fixed hold-out seeds, so all comparisons are
-paired per episode. With several repetitions, the per-episode difference is first averaged over
-the repetitions both sides share. CIs are percentile bootstrap (default 10,000 resamples). In
-each block of comparisons (one task x stage/target), the "Bonf." column says whether the
-Bonferroni-adjusted CI (level 1 - 0.05/m, m = comparisons in the block) excludes 0.
-Across repetitions (unit = the mean hold-out return of one repetition) the report adds an exact
-two-sided rank test: Wilcoxon signed-rank when both sides come from the same repetition (RTN vs
-M3, cost of the hardware) or one side is the fixed baseline M0, Mann-Whitney otherwise. "Sig."
-means p < 0.05/m; "n too small" means no data could reach 0.05/m with that many repetitions.
+Statistical design (network x repetition). Repetitions are nested in networks, so the UNIT OF ANALYSIS
+IS THE NETWORK: a method's value on a network is the mean, over its repetitions, of the mean hold-out
+return; all methods run on the same networks, so comparisons are paired by network. Per block
+(task x stage/hardware) the treatments are the baselines (M0 = original shared weight; on hardware also
+the best uniform level) and the primary methods. Then:
+  1. Friedman test, networks as blocks (Monte Carlo permutation p, exact under H0 for any n).
+  2. If Friedman p < alpha: every pair, exact two-sided Wilcoxon signed-rank on the per-network
+     differences, Holm correction over the pairs of the block. "Sig." = Holm-rejected AND Friedman p < alpha.
+  3. Every difference gets a 95 % CI by hierarchical bootstrap (networks, then repetitions inside each
+     network; Davison & Hinkley 1997), --n-boot replicates. Pairs from the same runs (M2 vs best uniform
+     level, RTN vs M3) resample their repetitions jointly.
+  4. Non-significant pairs: TOST equivalence (Schuirmann 1987), two one-sided exact Wilcoxon tests on the
+     per-network differences divided by |M0| of that network, margin --margin (default 2.5 %).
+  5. Conclusion per block: best = highest mean among the methods; hypothesis part 1 = some method is
+     significantly better than every baseline; part 2 = some pair of methods differs significantly.
+     Recommended = among the methods that beat every baseline and are equivalent to the best of them
+     (or are that best), the one with the lowest cost in episodes to converge.
+Cost in episodes to converge: M1/M2 = tuning episodes when the best-validation checkpoint was found;
+M4 = screening + confirmation episodes; RTN = cost of its M1 source; M3 = that + its calibration and
+validation episodes; best uniform level = levels x validation episodes; M0 = 0.
+Secondary checkpoints (M1/M2 final, RTN with max scale, best shared weight of the M4 grid) are described
+but not tested. With a single network the tests need >= 2 networks and only descriptions are given.
 
-  python3 python/report.py --results results_pilot [--full-budget 200000 --full-reps 5]
+Outputs in <out> (default <results>/report/):
+  report.md                 all tables, in Markdown
+  conclusions.csv           one row per block: Friedman, hypothesis parts, best and recommended method
+  holdout.csv               one row per treatment and block: means, between/within-network SD, diff vs M0
+  pairwise.csv              every pair of a block: diff, CI, Wilcoxon p, Holm p, Sig., TOST p, equivalent
+  per_network.csv           per network and treatment: repetitions, mean, M0
+  timing.csv                one row per run: measured cost and estimated cost of the full protocol
+  fig_holdout_<task>        forest plot: diff vs M0 with hierarchical 95 % CI, dots = networks
+  fig_convergence_<task>    validation gain vs M0 along the tuning budget (M1, M2; median and runs)
+  fig_sigma                 M1 step size along the budget (the SLR-ES collapse check)
+  fig_timing                estimated hours of the full protocol, per configuration and task
+
+  python3 python/report.py --results results_pilot
+  python3 python/report.py --results results --full-reps 10 --full-nets 11
+  python3 python/report.py --results results_optuna --optuna --out results_optuna/report
 """
 from __future__ import annotations
 
@@ -31,7 +53,8 @@ import csv
 import json
 import re
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
+from itertools import combinations
 from pathlib import Path
 
 import numpy as np
@@ -44,14 +67,17 @@ from matplotlib.lines import Line2D  # noqa: E402
 HERE = Path(__file__).resolve().parent
 FT_ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
-from ftlib.stats import mann_whitney_exact, wilcoxon_exact  # noqa: E402
+from ftlib.stats import friedman, hier_boot_diff, holm, tost_wilcoxon, wilcoxon_exact  # noqa: E402
 
 TASKS = ["car", "disc_mc", "acrobot"]
 TASK_LABEL = {"car": "Racing car", "disc_mc": "Mountain Car", "acrobot": "Acrobot"}
 BITS_TARGET = {3: "odin", 4: "spinnaker2"}
-TARGETS = ["odin", "spinnaker2"]
+BLOCKS = ["A", "odin", "spinnaker2"]
 BLOCK_LABEL = {"A": "Stage A (full precision)", "odin": "Stage B: ODIN (levels 0..7)",
                "spinnaker2": "Stage B: SpiNNaker 2 (levels 0..15)"}
+BASE, METH, SEC = "baseline", "method", "secondary"
+M0_LABEL = "M0 (original shared weight)"
+UNIFORM_LABEL = "Best uniform level"
 
 # Reference palette (dataviz skill, light mode). Colour follows the entity, never its rank.
 INK, INK2, MUTED, GRID, SURF = "#0b0b0b", "#52514e", "#8a8984", "#e6e5e1", "#fcfcfb"
@@ -71,207 +97,274 @@ plt.rcParams.update({
 
 
 # ---------------------------------------------------------------------------- loading
-def load_runs(res: Path) -> list[dict]:
+def find_run_dirs(res: Path, optuna: bool) -> list[Path]:
+    if optuna:
+        dirs = []
+        for bj in sorted(res.glob("*/best.json")):
+            rd = json.loads(bj.read_text()).get("runs_dir")
+            if rd:
+                dirs += sorted(p.parent for p in (bj.parent / "runs" / Path(rd).name).glob("*/summary.json"))
+        return dirs
+    found = {p.parent for pat in ("m[1-4]/*/*/summary.json", "m[1-4]/*/net*/*/summary.json")
+             for p in res.glob(pat)}
+    return sorted(found)
+
+
+def read_trace(p: Path):
+    if not p.exists():
+        return None
+    with open(p) as f:
+        rows = list(csv.DictReader(f))
+    return rows or None
+
+
+def m3_source_engine(s: dict, name: str) -> str:
+    src = str(s.get("args", {}).get("source", s.get("source", "")))
+    for pat in (r"/m1_(.+?)_(?:car|disc_mc|acrobot)/", r"/m1/[^/]+/(?:net\d+/)?([^/]+?)_rep\d+/"):
+        m = re.search(pat, src)
+        if m:
+            eng = m.group(1)
+            break
+    else:
+        m = re.match(r"(.+?)_rep\d+-", name)
+        eng = m.group(1) if m else name
+    return eng + (" final" if "weights_final" in src else "")
+
+
+def converge_episodes(r) -> float | None:
+    """Tuning episodes spent when the best-validation checkpoint was found (M1, M2)."""
+    s = r["s"]
+    gen = (s.get("best_val") or {}).get("gen")
+    tr = read_trace(r["dir"] / "trace.csv")
+    if gen is not None and tr:
+        rows = [x for x in tr if int(x["gen"]) <= int(gen)]
+        if rows:
+            return float(rows[-1]["tune_episodes"])
+    return float(s["tune_episodes"]) if "tune_episodes" in s else None
+
+
+def load_runs(dirs: list[Path]) -> list[dict]:
     runs = []
-    for sp in sorted(res.glob("m[1-4]/*/*/summary.json")):
-        d = sp.parent
-        s = json.loads(sp.read_text())
+    for d in dirs:
+        s = json.loads((d / "summary.json").read_text())
+        args = s.get("args", {})
+        meth = {"M1": "m1", "M2": "m2", "M3": "m3", "M4": "m4", "M4-HW": "m4"}.get(s.get("method"))
+        if meth is None:
+            meth = next((p for p in d.parts if re.fullmatch(r"m[1-4]", p)), None)
+        task = s.get("task") or args.get("task")
+        net = s.get("net_seed", args.get("net_seed"))
+        if net is None:
+            m = re.search(r"net(\d+)", d.as_posix())
+            net = int(m.group(1)) if m else 0
         npz = d / "holdout_returns.npz"
         H = {k: v for k, v in np.load(npz).items()} if npz.exists() else None
-        meth, task, name = d.parent.parent.name, d.parent.name, d.name
-        r = {"dir": d, "method": meth, "task": task, "name": name, "rep": int(s.get("rep", 0)), "s": s, "H": H}
-        args = s.get("args", {})
+        r = {"dir": d, "method": meth, "task": task, "net": int(net), "rep": int(s.get("rep", args.get("rep", 0))),
+             "name": d.name, "s": s, "H": H}
         if meth == "m1":
-            r.update(block="A", variant=args["engine"])
+            r.update(block="A", variant=args.get("engine", s.get("engine")))
         elif meth == "m2":
             r.update(block=BITS_TARGET.get(args["bits"], f"{args['bits']}b"), variant=args["engine"])
         elif meth == "m3":
-            m = re.match(r"(.+?)_rep\d+-", name)
-            r.update(block=BITS_TARGET.get(args["bits"], f"{args['bits']}b"), variant=m.group(1) if m else name)
+            r.update(block=BITS_TARGET.get(args["bits"], f"{args['bits']}b"), variant=m3_source_engine(s, d.name))
         else:
             hw = args.get("grid") == "hw"
-            r.update(block=BITS_TARGET.get(args["bits"], f"{args['bits']}b") if hw else "A",
-                     variant=args.get("grid"))
+            r.update(block=BITS_TARGET.get(args["bits"], f"{args['bits']}b") if hw else "A", variant=args.get("grid"))
         runs.append(r)
+    # cost in episodes to converge (see the module docstring)
+    m1cost = {}
+    for r in runs:
+        s, args = r["s"], r["s"].get("args", {})
+        if r["method"] in ("m1", "m2"):
+            r["cost"] = converge_episodes(r)
+            if r["method"] == "m1":
+                m1cost[(r["task"], r["net"], r["rep"], r["variant"])] = r["cost"]
+            n_lv = len(s.get("uniform_val_means") or [])
+            r["cost_uniform"] = n_lv * args.get("val_eps", 0) if n_lv else None
+        elif r["method"] == "m4":
+            ep = s.get("episodes", {})
+            r["cost"] = float(ep.get("screen", 0) + ep.get("confirm", 0)) if ep else None
+    for r in runs:
+        if r["method"] == "m3":
+            args = r["s"].get("args", {})
+            src = m1cost.get((r["task"], r["net"], r["rep"], r["variant"].replace(" final", "")))
+            r["cost_rtn"] = src
+            r["cost"] = None if src is None else src + args.get("calib_eps", 0) + args.get("val_eps", 0)
     return runs
 
 
 def holdout_entries(runs):
-    """(task, block, label, family, primary) -> {rep: per-episode returns}; plus the M0 reference."""
+    """E[(task, block, label, family, role)][(net, rep)] = (mean hold-out return, run id, cost);
+    m0[(task, net)] = per-episode returns of the original network."""
     E = defaultdict(dict)
     m0 = {}
     for r in runs:
-        H, t, b, v, rep = r["H"], r["task"], r["block"], r["variant"], r["rep"]
+        H, t, b, v = r["H"], r["task"], r["block"], r["variant"]
         if H is None:
             continue
         ref = H.get("M0_shared", H.get("M0"))
         if ref is not None:
-            if t in m0 and len(m0[t]) == len(ref) and not np.array_equal(m0[t], ref):
-                print(f"WARNING: M0 hold-out returns differ between runs of {t} ({r['dir']})")
-            if t not in m0 or len(ref) > len(m0[t]):
-                m0[t] = ref
+            key = (t, r["net"])
+            if key in m0 and len(m0[key]) == len(ref) and not np.allclose(m0[key], ref):
+                print(f"WARNING: M0 hold-out returns differ between runs of {t} net {r['net']} ({r['dir']})")
+            if key not in m0 or len(ref) > len(m0[key]):
+                m0[key] = ref
+        rid = str(r["dir"])
 
-        def add(label, family, key, primary=True):
-            if key in H:
-                E[(t, b, label, family, primary)].setdefault(rep, H[key])
+        def add(label, family, k, role=METH, cost=None):
+            if k in H:
+                E[(t, b, label, family, role)].setdefault((r["net"], r["rep"]), (float(np.mean(H[k])), rid, cost))
 
         if r["method"] == "m1":
-            add(f"M1 {v} (best-val)", "M1", "M1_bestval")
-            add(f"M1 {v} (final)", "M1", "M1_final", primary=False)
+            add(f"M1 {v} (best-val)", "M1", "M1_bestval", cost=r["cost"])
+            add(f"M1 {v} (final)", "M1", "M1_final", SEC, r["s"].get("tune_episodes"))
         elif r["method"] == "m2":
-            add(f"M2 {v} (best-val)", "M2", "M2_bestval")
-            add(f"M2 {v} (final)", "M2", "M2_final", primary=False)
-            add("Best uniform level", "Baseline", "best_uniform")
+            add(f"M2 {v} (best-val)", "M2", "M2_bestval", cost=r["cost"])
+            add(f"M2 {v} (final)", "M2", "M2_final", SEC, r["s"].get("tune_episodes"))
+            add(UNIFORM_LABEL, "Baseline", "best_uniform", BASE, r.get("cost_uniform"))
         elif r["method"] == "m3":
-            add(f"RTN of M1 {v}", "RTN", "RTN")
-            add(f"M3 of M1 {v}", "M3", "M3")
-            add(f"RTN (max scale) of M1 {v}", "RTN", "RTN_max", primary=False)
+            add(f"RTN of M1 {v}", "RTN", "RTN", cost=r.get("cost_rtn"))
+            add(f"M3 of M1 {v}", "M3", "M3", cost=r["cost"])
+            add(f"RTN (max scale) of M1 {v}", "RTN", "RTN_max", SEC, r.get("cost_rtn"))
         elif r["variant"] == "hw":
-            add("M4-HW k=2", "M4", "M4")
+            step = r["s"].get("args", {}).get("level_step", 1)
+            add("M4-HW" + (f" (every {step}nd level)" if step == 2 else f" (every {step}th level)" if step > 2 else ""),
+                "M4", "M4", cost=r["cost"])
+            add("Best uniform level (M4-HW grid)", "Baseline", "best_diag", SEC, r["cost"])
         else:
-            add("M4 k=2 (wann grid)", "M4", "M4")
-            add("Best shared weight (wann grid)", "Baseline", "best_diag")
+            add("M4 (wann grid)", "M4", "M4", cost=r["cost"])
+            add("Best shared weight (wann grid)", "Baseline", "best_diag", SEC, r["cost"])
     return E, m0
 
 
 # ---------------------------------------------------------------------------- statistics
-def boot_ci(d: np.ndarray, levels, n_boot: int, seed: int = 12345):
-    rng = np.random.default_rng(seed)
-    means = d[rng.integers(0, len(d), size=(n_boot, len(d)))].mean(axis=1)
-    return [(float(np.percentile(means, 50 * (1 - lv))), float(np.percentile(means, 50 * (1 + lv))))
-            for lv in levels]
+FAM_ORDER = list(FAMILY_COLOR)
 
 
-def paired(A: dict, B: dict | np.ndarray):
-    """Average over shared reps of the per-episode difference A_r - B_r (B may be a fixed array)."""
-    reps = sorted(A) if isinstance(B, np.ndarray) else sorted(set(A) & set(B))
-    if not reps:
-        return None, []
-    n = min(len(A[r]) for r in reps)
-    if isinstance(B, np.ndarray):
-        n = min(n, len(B))
-        D = np.stack([A[r][:n] - B[:n] for r in reps])
+def treatments(E, m0, task, block):
+    """All treatments of a block, baselines first. data: {net: {rep: (mean, run id, cost)}}."""
+    out = []
+    keys = [k for k in E if k[0] == task and k[1] == block]
+    if not keys:
+        return out
+    nets_m0 = {n for (t, n) in m0 if t == task}
+    out.append({"label": M0_LABEL, "family": "Baseline", "role": BASE,
+                "data": {n: {-1: (float(np.mean(m0[(task, n)])), "M0", 0.0)} for n in sorted(nets_m0)}})
+    role_rank = {BASE: 0, METH: 1, SEC: 2}
+    for k in sorted(keys, key=lambda k: (role_rank[k[4]], FAM_ORDER.index(k[3]), k[2])):
+        data = defaultdict(dict)
+        for (n, rep), v in E[k].items():
+            data[n][rep] = v
+        out.append({"label": k[2], "family": k[3], "role": k[4], "data": dict(data)})
+    return out
+
+
+def net_mean(tr, n):
+    return float(np.mean([v[0] for v in tr["data"][n].values()]))
+
+
+def boot_groups(ta, tb, nets):
+    G = []
+    for n in nets:
+        A, B = ta["data"][n], tb["data"][n]
+        ra, rb = sorted(A), sorted(B)
+        paired = ra == rb and all(A[r][1] == B[r][1] for r in ra)
+        G.append((np.array([A[r][0] for r in ra]), np.array([B[r][0] for r in rb]), paired))
+    return G
+
+
+def analyse_block(task, block, T, m0, a):
+    tested = [t for t in T if t["role"] != SEC]
+    nets = sorted(set.intersection(*(set(t["data"]) for t in tested)))
+    m0n = {n: float(np.mean(m0[(task, n)])) for n in nets}
+    out = {"task": task, "block": block, "nets": nets, "n_nets": len(nets), "rows": [], "pairs": []}
+    # Friedman over the tested treatments
+    X = np.array([[net_mean(t, n) for t in tested] for n in nets]) if nets else np.zeros((0, len(tested)))
+    fr = friedman(X, n_perm=a.n_perm) if len(nets) >= 2 else {"stat": None, "p": None, "p_chi2": None}
+    out["friedman"] = fr
+    gate = fr.get("p") is not None and fr["p"] < a.alpha
+    out["gate"] = gate
+    ranks = fr.get("mean_ranks") or [None] * len(tested)
+    # one row per treatment (tested and secondary), with diff vs M0
+    for t in T:
+        tn = [n for n in nets if n in t["data"]]
+        reps = [len(t["data"][n]) for n in tn]
+        within = [np.std([v[0] for v in t["data"][n].values()], ddof=1) for n in tn if len(t["data"][n]) > 1]
+        costs = [v[2] for n in tn for v in t["data"][n].values() if v[2] is not None]
+        means = [net_mean(t, n) for n in tn]
+        row = {"task": task, "block": block, "label": t["label"], "family": t["family"], "role": t["role"],
+               "n_nets": len(tn), "reps_min": min(reps) if reps else 0, "reps_max": max(reps) if reps else 0,
+               "mean": float(np.mean(means)) if means else None,
+               "sd_between": float(np.std(means, ddof=1)) if len(means) > 1 else None,
+               "sd_within": float(np.mean(within)) if within else None,
+               "cost": float(np.mean(costs)) if costs else None,
+               "mean_rank": ranks[tested.index(t)] if t in tested else None,
+               "per_net_diff": {n: net_mean(t, n) - m0n[n] for n in tn}}
+        if t["label"] != M0_LABEL and tn:
+            hb = hier_boot_diff(boot_groups(t, T[0], tn), n_boot=a.n_boot)
+            row["diff"] = hb["diff"]
+            if len(tn) > 1 or max(reps) > 1:             # no CI from a single network with a single repetition
+                row.update(ci_lo=hb["ci"][0], ci_hi=hb["ci"][1])
+        out["rows"].append(row)
+    # every pair of tested treatments: B = the earlier one (baselines come first), diff = A - B
+    pairs = []
+    for i, j in combinations(range(len(tested)), 2):
+        tb, ta = tested[i], tested[j]
+        d = X[:, j] - X[:, i] if nets else np.zeros(0)
+        w = wilcoxon_exact(d) if len(nets) >= 2 else {"p": None, "min_p": None}
+        hb = hier_boot_diff(boot_groups(ta, tb, nets), n_boot=a.n_boot) if nets else None
+        pr = {"task": task, "block": block, "a": ta["label"], "b": tb["label"], "a_role": ta["role"],
+              "b_role": tb["role"], "n_nets": len(nets), "diff": hb["diff"] if hb else None,
+              "ci_lo": hb["ci"][0] if hb else None, "ci_hi": hb["ci"][1] if hb else None,
+              "p": w["p"], "min_p": w["min_p"]}
+        pairs.append(pr)
+    adj, rej = holm([p["p"] for p in pairs], a.alpha)
+    for pr, pa, rj in zip(pairs, adj, rej):
+        pr.update(p_holm=pa, sig=bool(rj and gate))
+        pr["tost_p"] = pr["equivalent"] = None
+        if not pr["sig"] and len(nets) >= 2 and all(abs(m0n[n]) > 1e-12 for n in nets):
+            ia, ib = [t["label"] for t in tested].index(pr["a"]), [t["label"] for t in tested].index(pr["b"])
+            rel = (X[:, ia] - X[:, ib]) / np.array([abs(m0n[n]) for n in nets])
+            tt = tost_wilcoxon(rel, a.margin, a.alpha)
+            pr.update(tost_p=tt["p_tost"], equivalent=tt["equivalent"])
+    out["pairs"] = pairs
+    m = len([p for p in pairs if p["p"] is not None])
+    out["m"] = m
+    out["reachable"] = bool(len(nets) >= 2 and m and 2.0 / 2 ** len(nets) < a.alpha / m)
+    out.update(conclude(out, tested))
+    return out
+
+
+def conclude(blk, tested):
+    """Hypothesis parts, best and recommended method of a block (proposal: Evaluación, Conclusiones)."""
+    P = {(p["a"], p["b"]): p for p in blk["pairs"]}
+    P.update({(p["b"], p["a"]): {**p, "diff": None if p["diff"] is None else -p["diff"]} for p in blk["pairs"]})
+    rows = {r["label"]: r for r in blk["rows"]}
+    bases = [t["label"] for t in tested if t["role"] == BASE]
+    meths = [t["label"] for t in tested if t["role"] == METH]
+    if not meths or blk["n_nets"] < 2:
+        return {"best": max(meths, key=lambda l: rows[l]["mean"] or -np.inf) if meths else None,
+                "part1": None, "part2": None, "recommended": None,
+                "verdict": "needs >= 2 networks" if meths else "no methods"}
+    best = max(meths, key=lambda l: rows[l]["mean"])
+
+    def beats(l):
+        return all(P[(l, b)]["sig"] and P[(l, b)]["diff"] > 0 for b in bases)
+
+    beaters = [l for l in meths if beats(l)]
+    part1 = bool(beaters)
+    part2 = any(P[(x, y)]["sig"] for x, y in combinations(meths, 2))
+    rec = None
+    if part1:
+        top = max(beaters, key=lambda l: rows[l]["mean"])
+        cands = [l for l in beaters if l == top or (not P[(l, top)]["sig"] and P[(l, top)]["equivalent"])]
+        rec = min(cands, key=lambda l: (rows[l]["cost"] if rows[l]["cost"] is not None else np.inf, -rows[l]["mean"]))
+    if not part1:
+        verdict = "no evidence: no method beats every baseline; use the network without tuning"
+    elif part2:
+        verdict = "supported: a method beats every baseline and the choice of method matters"
     else:
-        n = min(n, min(len(B[r]) for r in reps))
-        D = np.stack([A[r][:n] - B[r][:n] for r in reps])
-    return D, reps
-
-
-# Comparisons whose two sides come from the same repetition r (same network being quantized, or the
-# same groupings), so the repetitions are paired.
-PAIRED_KINDS = {"1 Quantization", "4 Cost of the hardware"}
-
-
-def rep_means(A: dict, reps=None) -> np.ndarray:
-    return np.array([A[r].mean() for r in (reps if reps is not None else sorted(A))])
-
-
-def add_rep_test(row: dict, t: dict, m: int):
-    """Store a rank test in a row: test, p, min_p, and significance at 0.05/m."""
-    alpha = 0.05 / m
-    row.update(test=t["test"], p=t["p"], min_p=t["min_p"], n_used=t["n_used"],
-               p_sig=None if t["p"] is None else bool(t["p"] < alpha),
-               n_too_small=t["min_p"] is None or t["min_p"] >= alpha)
-
-
-def summarise_block(rows, n_boot):
-    """rows: list of dicts with key 'D' (reps x episodes). Adds stats in place (Bonferroni over the block)."""
-    m = max(1, sum(1 for r in rows if r["D"] is not None))
-    for r in rows:
-        D = r.pop("D")
-        if D is None:
-            continue
-        d = D.mean(axis=0)
-        (lo, hi), (blo, bhi) = boot_ci(d, [0.95, 1 - 0.05 / m], n_boot)
-        r.update(diff=float(d.mean()), ci_lo=lo, ci_hi=hi, bonf_lo=blo, bonf_hi=bhi, m=m,
-                 bonf_sig=bool(blo > 0 or bhi < 0), n_eps=len(d), reps=D.shape[0],
-                 rep_sd=float(D.mean(axis=1).std(ddof=1)) if D.shape[0] > 1 else None,
-                 frac_better=float(np.mean(d > 0)), frac_worse=float(np.mean(d < 0)))
-    return rows
-
-
-def holdout_table(E, m0, n_boot):
-    out = []
-    for task in TASKS:
-        if task not in m0:
-            continue
-        for block in ["A"] + TARGETS:
-            keys = [k for k in E if k[0] == task and k[1] == block]
-            keys.sort(key=lambda k: (not k[4], list(FAMILY_COLOR).index(k[3]), k[2]))
-            rows = []
-            for k in keys:
-                D, reps = paired(E[k], m0[task])
-                means = [float(E[k][r].mean()) for r in reps]
-                rows.append({"task": task, "block": block, "label": k[2], "family": k[3], "primary": k[4],
-                             "mean": float(np.mean(means)), "sd": float(np.mean([E[k][r].std(ddof=1) for r in reps])),
-                             "D": D, "rt": wilcoxon_exact(D.mean(axis=1))})
-            # Bonferroni over the primary rows of the block; non-primary rows get the same m
-            prim = summarise_block([r for r in rows if r["primary"]], n_boot)
-            m = prim[0]["m"] if prim and "m" in prim[0] else 1
-            for r in rows:
-                if not r["primary"]:
-                    D = r.pop("D")
-                    d = D.mean(axis=0)
-                    (lo, hi), (blo, bhi) = boot_ci(d, [0.95, 1 - 0.05 / m], n_boot)
-                    r.update(diff=float(d.mean()), ci_lo=lo, ci_hi=hi, bonf_lo=blo, bonf_hi=bhi, m=m,
-                             bonf_sig=bool(blo > 0 or bhi < 0), n_eps=len(d), reps=D.shape[0], rep_sd=None,
-                             frac_better=float(np.mean(d > 0)), frac_worse=float(np.mean(d < 0)))
-            for r in rows:
-                add_rep_test(r, r.pop("rt"), m)
-            if rows:
-                out.append({"task": task, "block": block, "m0_mean": float(m0[task].mean()),
-                            "m0_sd": float(m0[task].std(ddof=1)), "rows": rows})
-    return out
-
-
-def planned_comparisons(E, n_boot):
-    """The comparisons listed in the proposal's evaluation section (04_solucion.tex)."""
-    def get(task, block, label):
-        for k, v in E.items():
-            if k[0] == task and k[1] == block and k[2] == label:
-                return v
-        return None
-
-    m1_engines = sorted({k[2].split()[1] for k in E if k[3] == "M1"})
-    m2_engines = sorted({k[2].split()[1] for k in E if k[3] == "M2"})
-    out = []
-    for task in TASKS:
-        blocks = {"A": [], "odin": [], "spinnaker2": []}
-        for e in m1_engines:
-            blocks["A"].append(("Per-connection vs few shared weights", f"M1 {e} (best-val)", "M4 k=2 (wann grid)",
-                                ("A", "A")))
-        for e in m1_engines:
-            if e != "cmaes":
-                blocks["A"].append(("M1 engine", f"M1 {e} (best-val)", "M1 cmaes (best-val)", ("A", "A")))
-        for tg in TARGETS:
-            for e in m1_engines:
-                blocks[tg].append(("1 Quantization", f"M3 of M1 {e}", f"RTN of M1 {e}", (tg, tg)))
-            for e in m1_engines:
-                blocks[tg].append(("2 When to quantize", "M2 cmawm (best-val)", f"M3 of M1 {e}", (tg, tg)))
-            if "oneplus" in m2_engines:
-                blocks[tg].append(("M2 engine", "M2 oneplus (best-val)", "M2 cmawm (best-val)", (tg, tg)))
-            blocks[tg].append(("3 Parameters under HW", "M4-HW k=2", "M2 cmawm (best-val)", (tg, tg)))
-            for e in m1_engines:
-                blocks[tg].append(("4 Cost of the hardware", f"M3 of M1 {e}", f"M1 {e} (best-val)", (tg, "A")))
-            blocks[tg].append(("4 Cost of the hardware", "M4-HW k=2", "M4 k=2 (wann grid)", (tg, "A")))
-        for block, comps in blocks.items():
-            rows = []
-            for kind, la, lb, (ba, bb) in comps:
-                A, B = get(task, ba, la), get(task, bb, lb)
-                if A is None or B is None:
-                    continue
-                D, reps = paired(A, B)
-                if D is None:
-                    continue
-                rt = (wilcoxon_exact(rep_means(A, reps) - rep_means(B, reps)) if kind in PAIRED_KINDS
-                      else mann_whitney_exact(rep_means(A), rep_means(B)))
-                rows.append({"task": task, "block": block, "kind": kind, "a": la, "b": lb, "D": D, "rt": rt})
-            if rows:
-                summarise_block(rows, n_boot)
-                for r in rows:
-                    add_rep_test(r, r.pop("rt"), r["m"])
-                out.append({"task": task, "block": block, "rows": rows})
-    return out
+        verdict = "partially supported: methods beat the baselines but do not differ significantly"
+    return {"best": best, "part1": part1, "part2": part2, "recommended": rec, "verdict": verdict}
 
 
 # ---------------------------------------------------------------------------- timing
@@ -282,7 +375,7 @@ def run_label(r):
     return name + tg
 
 
-def timing_table(runs, res: Path, full_budget: int, full_reps: int):
+def timing_table(runs, res: Path, full_budget: int):
     par = {}
     tc = res / "batch_timing.csv"
     if tc.exists():
@@ -301,13 +394,15 @@ def timing_table(runs, res: Path, full_budget: int, full_reps: int):
             te = None
             est = wt
             eps = sum(s["episodes"].values()) if r["method"] == "m4" else None
-        rel = r["dir"].relative_to(res).as_posix()
-        rows.append({"task": r["task"], "method": r["method"].upper(), "label": run_label(r), "rep": r["rep"],
-                     "tune_episodes": te, "episodes_total": eps, "wall_s": wt,
-                     "threads": s.get("server_threads"),
+        try:
+            rel = r["dir"].relative_to(res).as_posix()
+        except ValueError:
+            rel = r["dir"].as_posix()
+        rows.append({"task": r["task"], "method": r["method"].upper(), "label": run_label(r), "net": r["net"],
+                     "rep": r["rep"], "tune_episodes": te, "cost_converge": r.get("cost"), "episodes_total": eps,
+                     "wall_s": wt, "threads": s.get("server_threads"),
                      "episodes_per_s": s.get("server_episodes_per_second"),
-                     "est_full_run_s": est, "est_full_reps_h": est * full_reps / 3600,
-                     "parallel": par.get(rel, 1), "dir": rel})
+                     "est_full_run_s": est, "parallel": par.get(rel, 1), "dir": rel})
     return rows
 
 
@@ -318,60 +413,78 @@ def save(fig, out: Path, name: str):
     plt.close(fig)
 
 
-def fig_holdout(tables, out: Path):
+def fig_holdout(blocks, out: Path):
     for task in TASKS:
-        blocks = [b for b in tables if b["task"] == task]
-        if not blocks:
+        bl = [b for b in blocks if b["task"] == task]
+        if not bl:
             continue
-        labels, ys, y, heads = [], [], 0, []
-        pts = []
-        for b in blocks:
-            rows = [r for r in b["rows"] if r["primary"] and "diff" in r]
+        labels, ys, y, heads, pts = [], [], 0, [], []
+        for b in bl:
+            rows = [r for r in b["rows"] if r["role"] != SEC and "diff" in r]
             if not rows:
                 continue
-            heads.append((y, BLOCK_LABEL.get(b["block"], b["block"])))
+            heads.append((y, BLOCK_LABEL.get(b["block"], b["block"]) + f"  ({b['n_nets']} networks)"))
             y += 1
+            sig = {p["a"] for p in b["pairs"] if p["b"] == M0_LABEL and p["sig"] and p["diff"] > 0}
+            sig |= {p["a"] for p in b["pairs"] if p["b"] == M0_LABEL and p["sig"] and p["diff"] < 0}
             for r in rows:
-                pts.append((y, r))
+                pts.append((y, r, r["label"] in sig))
                 labels.append(r["label"])
                 ys.append(y)
                 y += 1
             y += 0.6
         if not pts:
             continue
-        fig, ax = plt.subplots(figsize=(7.2, 0.27 * y + 1.0))
+        fig, ax = plt.subplots(figsize=(7.4, 0.3 * y + 1.0))
         ax.axvline(0, color=MUTED, lw=1, ls="--", zorder=1)
-        for yy, r in pts:
+        jit = np.random.default_rng(0)
+        for yy, r, sig in pts:
             c = FAMILY_COLOR[r["family"]]
-            ax.plot([r["ci_lo"], r["ci_hi"]], [yy, yy], color=c, lw=2, solid_capstyle="round", zorder=2)
-            sig = r["bonf_sig"]
-            ax.plot(r["diff"], yy, "o", ms=6.5, mew=1.5, zorder=3,
-                    mfc=c if sig else SURF, mec=SURF if sig else c)
+            dn = np.array(list(r["per_net_diff"].values()))
+            ax.plot(dn, yy + jit.uniform(-0.18, 0.18, len(dn)), "o", ms=2.6, color=c, alpha=0.35, mew=0, zorder=2)
+            if "ci_lo" in r:
+                ax.plot([r["ci_lo"], r["ci_hi"]], [yy, yy], color=c, lw=2.2, solid_capstyle="round", zorder=3)
+            ax.plot(r["diff"], yy, "o", ms=7, mew=1.5, zorder=4, mfc=c if sig else SURF, mec=SURF if sig else c)
         for yy, h in heads:
             ax.text(0.0, yy, h, transform=ax.get_yaxis_transform(), ha="left", va="center",
                     fontsize=9, fontweight="bold", color=INK)
         ax.set_yticks(ys, labels)
         ax.set_ylim(y - 0.4, -0.8)
         ax.grid(axis="y", visible=False)
-        ax.set_xlabel("held-out return difference vs M0 (shared weight), 95 % CI")
-        b0 = blocks[0]
-        ax.set_title(f"{TASK_LABEL[task]}: every method vs the original network "
-                     f"(M0 = {b0['m0_mean']:.1f}, {pts[0][1]['n_eps']} episodes)", loc="left")
-        fams = [f for f in FAMILY_COLOR if any(r["family"] == f for _, r in pts)]
+        ax.set_xlabel("held-out return − M0 (mean over networks; 95 % CI: hierarchical bootstrap)")
+        ax.set_title(f"{TASK_LABEL[task]}: every method vs the original network", loc="left")
+        fams = [f for f in FAMILY_COLOR if any(r["family"] == f for _, r, _ in pts)]
         h = [Line2D([], [], color=FAMILY_COLOR[f], marker="o", lw=2, ms=6, mec=SURF) for f in fams]
         h += [Line2D([], [], color=MUTED, marker="o", lw=0, ms=6, mfc=MUTED, mec=SURF),
-              Line2D([], [], color=MUTED, marker="o", lw=0, ms=6, mfc=SURF, mec=MUTED)]
-        ax.legend(h, fams + ["Bonferroni: CI excludes 0", "Bonferroni: not significant"],
+              Line2D([], [], color=MUTED, marker="o", lw=0, ms=6, mfc=SURF, mec=MUTED),
+              Line2D([], [], color=MUTED, marker="o", lw=0, ms=3, alpha=0.5, mew=0)]
+        ax.legend(h, fams + ["differs from M0 (Holm, Friedman gate)", "not significant", "one network"],
                   loc="upper left", bbox_to_anchor=(1.01, 1), borderaxespad=0)
         save(fig, out, f"fig_holdout_{task}")
 
 
-def read_trace(p: Path):
-    if not p.exists():
-        return None
-    with open(p) as f:
-        rows = list(csv.DictReader(f))
-    return rows or None
+def _curves(rs, ycol, base=None):
+    cs = []
+    for r in rs:
+        tr = read_trace(r["dir"] / "trace.csv")
+        if not tr:
+            continue
+        p = [(float(x["tune_episodes"]), float(x[ycol]) - (float(x[base]) if base else 0.0))
+             for x in tr if x.get(ycol) not in ("", None) and (base is None or x.get(base) not in ("", None))]
+        if p:
+            cs.append(np.array(p))
+    return cs
+
+
+def _median_curve(cs, log=False):
+    if not cs:
+        return None, None
+    xmax = min(c[-1, 0] for c in cs)
+    grid = np.linspace(min(c[0, 0] for c in cs), xmax, 60)
+    Y = np.array([np.interp(grid, c[:, 0], np.log(np.maximum(c[:, 1], 1e-12)) if log else c[:, 1],
+                            left=np.nan, right=np.nan) for c in cs])
+    med = np.nanmedian(Y, axis=0)
+    return grid, (np.exp(med) if log else med)
 
 
 def fig_convergence(runs, out: Path):
@@ -385,22 +498,15 @@ def fig_convergence(runs, out: Path):
         fig, axes = plt.subplots(1, len(panels), figsize=(3.6 * len(panels), 3.0), squeeze=False)
         for ax, (block, meth, title) in zip(axes[0], panels):
             ax.axhline(0, color=MUTED, lw=1, ls="--")
-            seen = set()
-            for r in sorted((r for r in runs if r["task"] == task and r["block"] == block and r["method"] == meth),
-                            key=lambda r: (r["variant"], r["rep"])):
-                tr = read_trace(r["dir"] / "trace.csv")
-                if not tr:
-                    continue
-                pts = [(float(x["tune_episodes"]), float(x["val_center"]) - float(x["val_m0"]))
-                       for x in tr if x.get("val_center") not in ("", None)]
-                if not pts:
-                    continue
-                xs, ys = zip(*pts)
-                v = r["variant"]
-                ax.plot(np.array(xs) / 1000, ys, color=ENGINE_COLOR.get(v, INK2),
-                        lw=1.6 if r["rep"] == 0 else 1.0, alpha=1 if r["rep"] == 0 else 0.6,
-                        label=v if v not in seen else None)
-                seen.add(v)
+            sel = [r for r in runs if r["task"] == task and r["block"] == block and r["method"] == meth]
+            for v in sorted({r["variant"] for r in sel}):
+                cs = _curves([r for r in sel if r["variant"] == v], "val_center", "val_m0")
+                c = ENGINE_COLOR.get(v, INK2)
+                for cc in cs:
+                    ax.plot(cc[:, 0] / 1000, cc[:, 1], color=c, lw=0.6, alpha=0.15 if len(cs) > 5 else 0.5)
+                gx, gy = _median_curve(cs)
+                if gx is not None:
+                    ax.plot(gx / 1000, gy, color=c, lw=2, label=f"{v} (median of {len(cs)})")
             ax.set_title(title, loc="left")
             ax.set_xlabel("tuning episodes (thousands)")
             ax.legend(loc="best")
@@ -417,18 +523,16 @@ def fig_sigma(runs, out: Path):
         return
     fig, axes = plt.subplots(1, len(tasks), figsize=(3.6 * len(tasks), 2.9), squeeze=False)
     for ax, task in zip(axes[0], tasks):
-        seen = set()
-        for r in sorted((r for r in runs if r["task"] == task and r["method"] == "m1"),
-                        key=lambda r: (r["variant"], r["rep"])):
-            tr = read_trace(r["dir"] / "trace.csv")
-            if not tr:
-                continue
-            xs = np.array([float(x["tune_episodes"]) for x in tr]) / 1000
-            sg = np.array([float(x["sigma"]) for x in tr])
-            v = r["variant"]
-            ax.plot(xs, np.maximum(sg, 1e-12), color=ENGINE_COLOR.get(v, INK2),
-                    lw=1.6 if r["rep"] == 0 else 1.0, label=v if v not in seen else None)
-            seen.add(v)
+        sel = [r for r in runs if r["task"] == task and r["method"] == "m1"]
+        for v in sorted({r["variant"] for r in sel}):
+            cs = _curves([r for r in sel if r["variant"] == v], "sigma")
+            c = ENGINE_COLOR.get(v, INK2)
+            for cc in cs:
+                ax.plot(cc[:, 0] / 1000, np.maximum(cc[:, 1], 1e-12), color=c, lw=0.6,
+                        alpha=0.15 if len(cs) > 5 else 0.5)
+            gx, gy = _median_curve(cs, log=True)
+            if gx is not None:
+                ax.plot(gx / 1000, gy, color=c, lw=2, label=f"{v} (median of {len(cs)})")
         ax.set_yscale("log")
         ax.set_title(TASK_LABEL[task], loc="left")
         ax.set_xlabel("tuning episodes (thousands)")
@@ -438,18 +542,15 @@ def fig_sigma(runs, out: Path):
     save(fig, out, "fig_sigma")
 
 
-def fig_timing(trows, out: Path, full_reps: int, full_budget: int):
-    tasks = [t for t in TASKS if any(r["task"] == t for r in trows)]
+def fig_timing(cfg_rows, out: Path, full_nets: int, full_reps: int, full_budget: int):
+    tasks = [t for t in TASKS if any(r["task"] == t for r in cfg_rows)]
     if not tasks:
         return
     fig, axes = plt.subplots(1, len(tasks), figsize=(3.7 * len(tasks), 4.2), squeeze=False)
     for ax, task in zip(axes[0], tasks):
-        agg = defaultdict(list)
-        for r in trows:
-            if r["task"] == task:
-                agg[r["label"]].append(r["est_full_run_s"])
-        labels = sorted(agg, key=lambda l: l)
-        vals = [np.mean(agg[l]) * full_reps / 3600 for l in labels]
+        rows = sorted((r for r in cfg_rows if r["task"] == task), key=lambda r: r["label"])
+        labels = [r["label"] for r in rows]
+        vals = [r["full_s"] / 3600 for r in rows]
         yy = np.arange(len(labels))
         ax.barh(yy, vals, height=0.62, color="#2a78d6", edgecolor=SURF, linewidth=1)
         for y_, v in zip(yy, vals):
@@ -460,8 +561,8 @@ def fig_timing(trows, out: Path, full_reps: int, full_budget: int):
         ax.grid(axis="y", visible=False)
         ax.set_xlim(0, max(vals) * 1.35 if vals else 1)
         ax.set_title(TASK_LABEL[task], loc="left")
-        ax.set_xlabel(f"hours for {full_reps} reps")
-    fig.suptitle(f"Estimated cost of the full protocol on this PC "
+        ax.set_xlabel(f"hours for {full_nets} networks × {full_reps} reps")
+    fig.suptitle(f"Estimated machine time of the full protocol, runs one after another "
                  f"(M1/M2 extrapolated to {full_budget // 1000}k tuning episodes)",
                  x=0.01, ha="left", fontsize=10, color=INK)
     fig.tight_layout()
@@ -469,20 +570,27 @@ def fig_timing(trows, out: Path, full_reps: int, full_budget: int):
 
 
 # ---------------------------------------------------------------------------- markdown / csv
-def fmt(x, nd=1):
-    return "" if x is None or (isinstance(x, float) and np.isnan(x)) else f"{x:.{nd}f}"
+def fmt(x, nd=1, sign=False):
+    if x is None or (isinstance(x, float) and np.isnan(x)):
+        return "–"
+    return f"{x:+.{nd}f}" if sign else f"{x:.{nd}f}"
 
 
-def test_cells(r):
-    if r.get("p") is None:
-        return f"{r['test']} | – | needs ≥ 2 reps"
-    sig = "n too small" if r["n_too_small"] else ("yes" if r["p_sig"] else "no")
-    return f"{r['test']} | {r['p']:.4f} | {sig}"
+def fp(p):
+    return "–" if p is None else (f"{p:.4f}" if p >= 1e-4 else f"{p:.1e}")
+
+
+def yn(x):
+    return "–" if x is None else ("yes" if x else "no")
 
 
 def hms(s):
     s = float(s)
     return f"{s / 3600:.2f} h" if s >= 3600 else (f"{s / 60:.1f} min" if s >= 60 else f"{s:.0f} s")
+
+
+def keps(x):
+    return "–" if x is None else (f"{x / 1000:.1f}k" if x >= 1000 else f"{x:.0f}")
 
 
 def write_csv(path, rows, cols):
@@ -495,150 +603,218 @@ def write_csv(path, rows, cols):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--results", default="results_pilot", help="results root under finetuning/")
+    ap.add_argument("--results", default="results_pilot", help="results root (relative to finetuning/ or absolute)")
+    ap.add_argument("--optuna", action="store_true", help="results root is an Optuna root: use every study's best trial")
+    ap.add_argument("--out", default=None, help="output folder (default <results>/report)")
+    ap.add_argument("--alpha", type=float, default=0.05)
+    ap.add_argument("--margin", type=float, default=0.025, help="equivalence margin, fraction of |M0| (TOST)")
+    ap.add_argument("--n-boot", type=int, default=10_000, help="hierarchical bootstrap replicates")
+    ap.add_argument("--n-perm", type=int, default=20_000, help="Friedman permutations")
     ap.add_argument("--full-budget", type=int, default=200_000, help="tuning episodes of a full M1/M2 run")
-    ap.add_argument("--full-reps", type=int, default=5)
-    ap.add_argument("--n-boot", type=int, default=10_000)
+    ap.add_argument("--full-nets", type=int, default=11, help="networks per task in the full protocol")
+    ap.add_argument("--full-reps", type=int, default=10, help="repetitions per network in the full protocol")
     a = ap.parse_args()
 
     res = FT_ROOT / a.results
-    out = res / "report"
+    out = Path(a.out) if a.out else res / "report"
+    if not out.is_absolute():
+        out = FT_ROOT / out
     out.mkdir(parents=True, exist_ok=True)
-    runs = load_runs(res)
+    runs = load_runs(find_run_dirs(res, a.optuna))
     if not runs:
         raise SystemExit(f"no summary.json under {res}")
     E, m0 = holdout_entries(runs)
-    tables = holdout_table(E, m0, a.n_boot)
-    comps = planned_comparisons(E, a.n_boot)
-    trows = timing_table(runs, res, a.full_budget, a.full_reps)
+    blocks = []
+    for task in TASKS:
+        for block in BLOCKS:
+            T = treatments(E, m0, task, block)
+            if T:
+                blocks.append(analyse_block(task, block, T, m0, a))
+    trows = timing_table(runs, res, a.full_budget)
 
-    fig_holdout(tables, out)
+    # timing per configuration
+    cfg = defaultdict(list)
+    for r in trows:
+        cfg[(r["task"], r["label"], r["method"])].append(r)
+    cfg_rows = []
+    for (t, lab, meth), rs in sorted(cfg.items(), key=lambda kv: (TASKS.index(kv[0][0]) if kv[0][0] in TASKS else 9, kv[0][1])):
+        per = float(np.mean([r["est_full_run_s"] / r["parallel"] for r in rs]))
+        ce = [r["cost_converge"] for r in rs if r["cost_converge"] is not None]
+        cfg_rows.append({"task": t, "label": lab, "method": meth, "runs": len(rs),
+                         "nets": len({r["net"] for r in rs}), "tune_eps": np.mean([r["tune_episodes"] for r in rs])
+                         if rs[0]["tune_episodes"] is not None else None,
+                         "converge": float(np.mean(ce)) if ce else None,
+                         "measured_s": float(np.mean([r["wall_s"] for r in rs])), "run_full_s": per,
+                         "full_s": per * a.full_nets * a.full_reps,
+                         "threads": rs[0]["threads"], "eps_per_s": float(np.mean([r["episodes_per_s"] or 0 for r in rs]))})
+
+    fig_holdout(blocks, out)
     fig_convergence(runs, out)
     fig_sigma(runs, out)
-    fig_timing(trows, out, a.full_reps, a.full_budget)
+    fig_timing(cfg_rows, out, a.full_nets, a.full_reps, a.full_budget)
 
-    hcols = ["task", "block", "label", "family", "primary", "mean", "sd", "diff", "ci_lo", "ci_hi",
-             "bonf_lo", "bonf_hi", "m", "bonf_sig", "frac_better", "frac_worse", "n_eps", "reps", "rep_sd",
-             "test", "p", "min_p", "n_used", "p_sig", "n_too_small"]
-    write_csv(out / "holdout.csv", [r for b in tables for r in b["rows"]], hcols)
-    write_csv(out / "comparisons.csv", [r for b in comps for r in b["rows"]],
-              ["task", "block", "kind", "a", "b", "diff", "ci_lo", "ci_hi", "bonf_lo", "bonf_hi", "m",
-               "bonf_sig", "frac_better", "frac_worse", "n_eps", "reps", "rep_sd",
-               "test", "p", "min_p", "n_used", "p_sig", "n_too_small"])
-    tcols = ["task", "method", "label", "rep", "tune_episodes", "episodes_total", "wall_s", "threads",
-             "episodes_per_s", "est_full_run_s", "est_full_reps_h", "parallel", "dir"]
-    write_csv(out / "timing.csv", trows, tcols)
+    # ---------------- CSVs
+    write_csv(out / "conclusions.csv",
+              [{**{k: b[k] for k in ("task", "block", "n_nets", "m", "reachable", "best", "part1", "part2",
+                                     "recommended", "verdict")},
+                "friedman_stat": b["friedman"].get("stat"), "friedman_p": b["friedman"].get("p"),
+                "friedman_p_chi2": b["friedman"].get("p_chi2")} for b in blocks],
+              ["task", "block", "n_nets", "friedman_stat", "friedman_p", "friedman_p_chi2", "m", "reachable",
+               "best", "part1", "part2", "recommended", "verdict"])
+    write_csv(out / "holdout.csv", [r for b in blocks for r in b["rows"]],
+              ["task", "block", "label", "family", "role", "n_nets", "reps_min", "reps_max", "mean", "sd_between",
+               "sd_within", "diff", "ci_lo", "ci_hi", "mean_rank", "cost"])
+    write_csv(out / "pairwise.csv", [p for b in blocks for p in b["pairs"]],
+              ["task", "block", "a", "b", "a_role", "b_role", "n_nets", "diff", "ci_lo", "ci_hi", "p", "min_p",
+               "p_holm", "sig", "tost_p", "equivalent"])
+    pn = []
+    T_all = {(t, b): treatments(E, m0, t, b) for t in TASKS for b in BLOCKS}
+    for (t, b), T in T_all.items():
+        for tr in T:
+            for n, reps in sorted(tr["data"].items()):
+                pn.append({"task": t, "block": b, "label": tr["label"], "role": tr["role"], "net": n,
+                           "n_reps": len(reps), "mean": float(np.mean([v[0] for v in reps.values()])),
+                           "sd_reps": float(np.std([v[0] for v in reps.values()], ddof=1)) if len(reps) > 1 else None,
+                           "m0": float(np.mean(m0[(t, n)])) if (t, n) in m0 else None})
+    write_csv(out / "per_network.csv", pn, ["task", "block", "label", "role", "net", "n_reps", "mean", "sd_reps", "m0"])
+    write_csv(out / "timing.csv", trows, ["task", "method", "label", "net", "rep", "tune_episodes", "cost_converge",
+                                          "episodes_total", "wall_s", "threads", "episodes_per_s", "est_full_run_s",
+                                          "parallel", "dir"])
 
-    L = [f"# Fine-tuning report: `{a.results}`", ""]
-    L += [f"{len(runs)} runs. All held-out numbers use the same fixed hold-out seeds (paired). "
-          f"CIs: percentile bootstrap, {a.n_boot} resamples. **Bonf.** = the Bonferroni-adjusted CI "
-          f"(1 − 0.05/m, m = comparisons in that block) excludes 0; it describes the networks obtained, not the "
-          f"variation between repetitions. **Test / p / Sig.** = exact two-sided rank test across repetitions "
-          f"(Wilcoxon if paired by repetition or against the fixed M0, Mann–Whitney otherwise), significant if "
-          f"p < 0.05/m. 'n too small' = that threshold is unreachable with this number of repetitions. With one "
-          f"repetition per method these are pilot numbers, not results.", ""]
+    # ---------------- Markdown
+    n_nets = {t: len({r["net"] for r in runs if r["task"] == t}) for t in TASKS}
+    L = [f"# Fine-tuning report: `{a.results}`" + (" (best Optuna trial of every study)" if a.optuna else ""), ""]
+    L += [f"{len(runs)} runs; networks per task: " + ", ".join(f"{TASK_LABEL[t]} {n}" for t, n in n_nets.items() if n)
+          + ".", "",
+          "**Design.** Unit of analysis = the network (mean of its repetitions); comparisons are paired by network. "
+          f"Per block (task × stage/hardware): Friedman test with networks as blocks ({a.n_perm:,} permutations); if "
+          f"p < {a.alpha}, every pair with the exact two-sided Wilcoxon signed-rank test on the per-network "
+          f"differences, Holm-corrected within the block (**Sig.** = Holm-rejected and Friedman p < {a.alpha}). "
+          f"95 % CIs: hierarchical bootstrap, networks then repetitions, {a.n_boot:,} replicates. Pairs that do not "
+          f"differ: TOST equivalence with margin ±{a.margin:.1%} of |M0| (exact one-sided Wilcoxon tests). "
+          f"Baselines: M0 and, on hardware, the best uniform level. *Italic* rows are secondary checkpoints, not "
+          f"tested. Cost = episodes to converge (see `report.py`).", ""]
 
-    # timing
-    L += ["## 1. Time", "",
-          f"Measured on this PC. *Full run* extrapolates M1/M2 linearly to {a.full_budget:,} tuning episodes "
-          f"(the validation cost scales with it; the hold-out does not). M3 and M4 have no budget, so their "
-          f"full run equals the measured one.", ""]
-    L += ["| Task | Run | Rep | Tuning eps | Threads | Episodes/s | Measured | Full run | "
-          f"× {a.full_reps} reps |", "|---|---|---|---|---|---|---|---|---|"]
-    for r in sorted(trows, key=lambda r: (TASKS.index(r["task"]) if r["task"] in TASKS else 9, r["label"], r["rep"])):
-        L.append(f"| {TASK_LABEL.get(r['task'], r['task'])} | {r['label']} | {r['rep']} | "
-                 f"{r['tune_episodes'] or ''} | {r['threads'] or ''} | {fmt(r['episodes_per_s'], 0)} | "
-                 f"{hms(r['wall_s'])} | {hms(r['est_full_run_s'])} | {hms(r['est_full_run_s'] * a.full_reps)} |")
-    measured = sum(r["wall_s"] / r["parallel"] for r in trows)
-    reps_seen = defaultdict(set)
-    for r in trows:
-        reps_seen[(r["task"], r["label"])].add(r["rep"])
-    per_cfg = defaultdict(list)
-    for r in trows:
-        per_cfg[(r["task"], r["label"], r["method"])].append(r["est_full_run_s"] / r["parallel"])
-    full = sum(np.mean(v) * a.full_reps for v in per_cfg.values())
-    by_m = defaultdict(float)
-    by_t = defaultdict(float)
-    for (t, _, m), v in per_cfg.items():
-        by_m[m] += np.mean(v) * a.full_reps
-        by_t[t] += np.mean(v) * a.full_reps
-    L += ["", f"- Machine time of this suite: **{hms(measured)}**.",
-          f"- Estimated machine time of the full protocol ({len(per_cfg)} configurations × {a.full_reps} reps, "
-          f"same settings, runs one after another): **{hms(full)}**.",
-          "  - by method: " + ", ".join(f"{m} {hms(v)}" for m, v in sorted(by_m.items())),
-          "  - by task: " + ", ".join(f"{TASK_LABEL.get(t, t)} {hms(v)}" for t, v in by_t.items()),
-          "", "![timing](fig_timing.png)", ""]
+    # 1. conclusions
+    L += ["## 1. Conclusions per task and hardware", "",
+          "| Task | Block | Networks | Friedman p | Best method | Beats every baseline | Methods differ | "
+          "Recommended | Verdict |", "|---|---|---|---|---|---|---|---|---|"]
+    for b in blocks:
+        L.append(f"| {TASK_LABEL.get(b['task'], b['task'])} | {BLOCK_LABEL.get(b['block'], b['block'])} | "
+                 f"{b['n_nets']} | {fp(b['friedman'].get('p'))} | {b['best'] or '–'} | {yn(b['part1'])} | "
+                 f"{yn(b['part2'])} | {b['recommended'] or '–'} | {b['verdict']} |")
+    L += ["", "*Beats every baseline* = hypothesis part 1; *Methods differ* = part 2. Recommended = cheapest "
+          "method (episodes to converge) among those that beat every baseline and are equivalent to the best of "
+          "them.", ""]
 
-    # hold-out
-    L += ["## 2. Held-out return of every method", "",
-          "Δ = method − M0 on the same episodes. Rows in *italics* are secondary checkpoints "
-          "(not counted in m).", ""]
+    # 2. per task
+    L += ["## 2. Held-out return, per task and block", ""]
     for task in TASKS:
-        tb = [b for b in tables if b["task"] == task]
+        tb = [b for b in blocks if b["task"] == task]
         if not tb:
             continue
         w0 = next((r["s"].get("shared_weight") for r in runs if r["task"] == task), None)
-        L += [f"### {TASK_LABEL[task]}", "", f"M0 (the original network, shared weight {w0}): "
-              f"mean {tb[0]['m0_mean']:.2f}, SD {tb[0]['m0_sd']:.2f}.", ""]
+        L += [f"### {TASK_LABEL[task]}", "", f"Original shared weight: {w0}.", ""]
         for b in tb:
-            L += [f"**{BLOCK_LABEL.get(b['block'], b['block'])}** (m = {b['rows'][0].get('m', '')})", "",
-                  "| Method | Mean | SD | Δ vs M0 | 95 % CI | Bonf. | better / worse eps | reps | Test | p | Sig. |",
-                  "|---|---|---|---|---|---|---|---|---|---|---|"]
+            fr = b["friedman"]
+            L += [f"#### {BLOCK_LABEL.get(b['block'], b['block'])}", "",
+                  f"Networks: {b['n_nets']} ({', '.join(str(n) for n in b['nets'])}). "
+                  + (f"Friedman χ² = {fr['stat']:.2f}, permutation p = {fp(fr['p'])} (χ² approx. "
+                     f"{fp(fr['p_chi2'])}). Pairs: m = {b['m']}." if fr.get("stat") is not None
+                     else "Friedman: needs ≥ 2 networks.")
+                  + ("" if b["reachable"] or b["n_nets"] < 2 else
+                     f" **With {b['n_nets']} networks no pair can reach the Holm threshold.**"), "",
+                  "| Treatment | Mean | SD between nets | SD within net | reps/net | Δ vs M0 | 95 % CI | "
+                  "Mean rank | Cost (eps) |", "|---|---|---|---|---|---|---|---|---|"]
             for r in b["rows"]:
-                if "diff" not in r:
-                    continue
-                name = r["label"] if r["primary"] else f"*{r['label']}*"
-                L.append(f"| {name} | {r['mean']:.2f} | {r['sd']:.1f} | {r['diff']:+.2f} | "
-                         f"[{r['ci_lo']:+.2f}, {r['ci_hi']:+.2f}] | {'yes' if r['bonf_sig'] else 'no'} | "
-                         f"{r['frac_better']:.2f} / {r['frac_worse']:.2f} | {r['reps']} | {test_cells(r)} |")
+                name = r["label"] if r["role"] != SEC else f"*{r['label']}*"
+                if r["role"] == BASE:
+                    name += " (baseline)"
+                reps = f"{r['reps_min']}" if r["reps_min"] == r["reps_max"] else f"{r['reps_min']}–{r['reps_max']}"
+                ci = f"[{fmt(r.get('ci_lo'), 2, True)}, {fmt(r.get('ci_hi'), 2, True)}]" if "ci_lo" in r else "–"
+                L.append(f"| {name} | {fmt(r['mean'], 2)} | {fmt(r['sd_between'], 2)} | {fmt(r['sd_within'], 2)} | "
+                         f"{reps if r['label'] != M0_LABEL else '–'} | {fmt(r.get('diff'), 2, True)} | {ci} | "
+                         f"{fmt(r['mean_rank'], 2)} | {keps(r['cost'])} |")
+            L += ["", "| A | B | Δ (A − B) | 95 % CI | Wilcoxon p | Holm p | Sig. | TOST p | Equivalent |",
+                  "|---|---|---|---|---|---|---|---|---|"]
+            for p in b["pairs"]:
+                L.append(f"| {p['a']} | {p['b']} | {fmt(p['diff'], 2, True)} | "
+                         f"[{fmt(p['ci_lo'], 2, True)}, {fmt(p['ci_hi'], 2, True)}] | {fp(p['p'])} | "
+                         f"{fp(p['p_holm'])} | {yn(p['sig']) if p['p'] is not None else '–'} | {fp(p['tost_p'])} | "
+                         f"{yn(p['equivalent'])} |")
             L.append("")
         L += [f"![holdout {task}](fig_holdout_{task}.png)", "",
               f"![convergence {task}](fig_convergence_{task}.png)", ""]
 
-    # planned comparisons
-    L += ["## 3. Planned comparisons (proposal, Evaluación de la solución)", "",
-          "Δ = A − B, paired per episode. 1–4 are the stage-B comparisons numbered as in the proposal.", ""]
-    for task in TASKS:
-        cb = [b for b in comps if b["task"] == task]
-        if not cb:
-            continue
-        L += [f"### {TASK_LABEL[task]}", ""]
-        for b in cb:
-            L += [f"**{BLOCK_LABEL.get(b['block'], b['block'])}** (m = {b['rows'][0].get('m', '')})", "",
-                  "| Comparison | A | B | Δ (A − B) | 95 % CI | Bonf. | Test | p | Sig. |", "|---|---|---|---|---|---|---|---|---|"]
-            for r in b["rows"]:
-                L.append(f"| {r['kind']} | {r['a']} | {r['b']} | {r['diff']:+.2f} | "
-                         f"[{r['ci_lo']:+.2f}, {r['ci_hi']:+.2f}] | {'yes' if r['bonf_sig'] else 'no'} | {test_cells(r)} |")
-            L.append("")
+    # 3. timing
+    L += ["## 3. Time", "",
+          f"Means per configuration. *Full run* extrapolates M1/M2 linearly to {a.full_budget:,} tuning episodes "
+          f"(the validation cost scales with it; the hold-out does not); M3 and M4 have no budget. *Full protocol* "
+          f"= full run × {a.full_nets} networks × {a.full_reps} repetitions, one after another.", "",
+          "| Task | Configuration | Runs | Nets | Tuning eps | Eps to converge | Threads | Episodes/s | Measured | "
+          "Full run | Full protocol |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for r in cfg_rows:
+        L.append(f"| {TASK_LABEL.get(r['task'], r['task'])} | {r['label']} | {r['runs']} | {r['nets']} | "
+                 f"{keps(r['tune_eps'])} | {keps(r['converge'])} | {r['threads'] or ''} | {fmt(r['eps_per_s'], 0)} | "
+                 f"{hms(r['measured_s'])} | {hms(r['run_full_s'])} | {hms(r['full_s'])} |")
+    measured = sum(r["wall_s"] / r["parallel"] for r in trows)
+    by_m, by_t = defaultdict(float), defaultdict(float)
+    for r in cfg_rows:
+        by_m[r["method"]] += r["full_s"]
+        by_t[r["task"]] += r["full_s"]
+    L += ["", f"- Machine time of these runs: **{hms(measured)}**.",
+          f"- Estimated machine time of the full protocol ({len(cfg_rows)} configurations): "
+          f"**{hms(sum(by_m.values()))}**.",
+          "  - by method: " + ", ".join(f"{m} {hms(v)}" for m, v in sorted(by_m.items())),
+          "  - by task: " + ", ".join(f"{TASK_LABEL.get(t, t)} {hms(v)}" for t, v in by_t.items()),
+          "", "![timing](fig_timing.png)", ""]
 
-    # secondary metrics
-    L += ["## 4. Secondary metrics", "", "**M3 behaviour on the validation recording** "
-          "(fraction of steps with a different action; for car use the L1 columns, its actions are continuous).", "",
-          "| Task | Target | Source | RTN mismatch | M3 mismatch | RTN count L1/step | M3 count L1/step | "
-          "levels changed vs RTN | Δ (w0/Δ) |", "|---|---|---|---|---|---|---|---|---|"]
-    for r in sorted((r for r in runs if r["method"] == "m3"), key=lambda r: (r["task"], r["block"], r["variant"])):
-        bv = r["s"]["behaviour"]["validation"]
-        L.append(f"| {TASK_LABEL.get(r['task'], r['task'])} | {r['block']} | M1 {r['variant']} | "
-                 f"{bv['RTN']['action_mismatch_frac']:.3f} | {bv['M3']['action_mismatch_frac']:.3f} | "
-                 f"{bv['RTN']['count_l1_per_step']:.2f} | {bv['M3']['count_l1_per_step']:.2f} | "
-                 f"{r['s']['levels_changed_vs_rtn']} | {r['s']['w0_over_delta']:.2f} |")
-    L += ["", "**M2 final networks**", "", "| Task | Target | Engine | synapses changed vs M0 | at level 0 (off) | "
-          "n_conn | best uniform level |", "|---|---|---|---|---|---|---|"]
-    for r in sorted((r for r in runs if r["method"] == "m2"), key=lambda r: (r["task"], r["block"], r["variant"])):
-        s = r["s"]
-        L.append(f"| {TASK_LABEL.get(r['task'], r['task'])} | {r['block']} | {r['variant']} | "
-                 f"{s['final_changed_vs_m0']} | {s['final_zero']} | {s['n_conn']} | {s['best_uniform_level']} |")
-    L += ["", "**M4 selections**", "", "| Task | Grid | Selected | Tuple | Levels | Candidates |",
-          "|---|---|---|---|---|---|"]
-    for r in sorted((r for r in runs if r["method"] == "m4"), key=lambda r: (r["task"], r["block"])):
-        sel = r["s"]["selected_m4"]
-        L.append(f"| {TASK_LABEL.get(r['task'], r['task'])} | {r['variant']} {'' if r['block'] == 'A' else r['block']} | "
-                 f"{'diagonal (no grouping gain)' if sel['diagonal'] else 'grouping ' + str(sel['grouping'])} | "
-                 f"{[round(u, 4) for u in sel['tuple']]} | {sel['levels'] or ''} | {r['s']['n_candidates']} |")
+    # 4. secondary metrics (means over runs)
+    def grp(meth):
+        g = defaultdict(list)
+        for r in runs:
+            if r["method"] == meth:
+                g[(r["task"], r["block"], r["variant"])].append(r)
+        return sorted(g.items())
+
+    L += ["## 4. Secondary metrics (means over networks and repetitions)", "",
+          "**M3 behaviour on the validation recording** (fraction of steps with a different action; for car use "
+          "the L1 columns, its actions are continuous).", "",
+          "| Task | Target | Source | Runs | RTN mismatch | M3 mismatch | RTN count L1/step | M3 count L1/step | "
+          "levels changed vs RTN | w0/Δ |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for (t, b, v), rs in grp("m3"):
+        bv = [r["s"].get("behaviour", {}).get("validation", {}) for r in rs]
+        mean = lambda f: float(np.mean([f(x) for x in bv]))  # noqa: E731
+        try:
+            L.append(f"| {TASK_LABEL.get(t, t)} | {b} | M1 {v} | {len(rs)} | "
+                     f"{mean(lambda x: x['RTN']['action_mismatch_frac']):.3f} | "
+                     f"{mean(lambda x: x['M3']['action_mismatch_frac']):.3f} | "
+                     f"{mean(lambda x: x['RTN']['count_l1_per_step']):.2f} | "
+                     f"{mean(lambda x: x['M3']['count_l1_per_step']):.2f} | "
+                     f"{np.mean([r['s']['levels_changed_vs_rtn'] for r in rs]):.1f} | "
+                     f"{np.mean([r['s']['w0_over_delta'] for r in rs]):.2f} |")
+        except (KeyError, TypeError):
+            L.append(f"| {TASK_LABEL.get(t, t)} | {b} | M1 {v} | {len(rs)} | (missing behaviour data) ||||||")
+    L += ["", "**M2 final networks**", "", "| Task | Target | Engine | Runs | synapses changed vs M0 | at level 0 (off) | "
+          "n_conn | most frequent best uniform level |", "|---|---|---|---|---|---|---|---|"]
+    for (t, b, v), rs in grp("m2"):
+        s = [r["s"] for r in rs]
+        lv = Counter(x.get("best_uniform_level") for x in s).most_common(1)[0]
+        L.append(f"| {TASK_LABEL.get(t, t)} | {b} | {v} | {len(rs)} | "
+                 f"{np.mean([x['final_changed_vs_m0'] for x in s]):.1f} | {np.mean([x['final_zero'] for x in s]):.1f} | "
+                 f"{s[0]['n_conn']} | {lv[0]} ({lv[1]}/{len(s)}) |")
+    L += ["", "**M4 selections**", "", "| Task | Grid | Runs | diagonal (no grouping gain) | most frequent tuple | "
+          "candidates |", "|---|---|---|---|---|---|"]
+    for (t, b, v), rs in grp("m4"):
+        sel = [r["s"]["selected_m4"] for r in rs]
+        tup = Counter(str([round(u, 4) for u in x["tuple"]]) for x in sel).most_common(1)[0]
+        L.append(f"| {TASK_LABEL.get(t, t)} | {v} {'' if b == 'A' else b} | {len(rs)} | "
+                 f"{sum(bool(x['diagonal']) for x in sel)}/{len(sel)} | {tup[0]} ({tup[1]}/{len(sel)}) | "
+                 f"{np.mean([r['s']['n_candidates'] for r in rs]):.0f} |")
     L += ["", "![sigma](fig_sigma.png)", ""]
 
     (out / "report.md").write_text("\n".join(L), encoding="utf-8")
-    print(f"report: {out / 'report.md'}  ({len(runs)} runs; figures and CSVs in {out})")
+    print(f"report: {out / 'report.md'}  ({len(runs)} runs, {len(blocks)} blocks; figures and CSVs in {out})")
 
 
 if __name__ == "__main__":

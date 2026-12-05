@@ -222,9 +222,11 @@ int main(int argc, char* argv[]) {
             h << (k ? "," : "") << '[' << conns[k].src << ',' << conns[k].dst << ','
               << (conns[k].exc ? 1 : 0) << ']';
         h << "],\"weight_vals\":[";
-        for (int k = 0; k < Task::N_WEIGHTS; ++k) h << (k ? "," : "") << fmt(Task::WEIGHT_VALS[k]);
+        // task.weightVal(k): the config's alg_weight_vals if set, else the compiled WEIGHT_VALS
+        // (og-wann-cpp 2026-11-26; e.g. the *_w3 runs use a non-compiled table).
+        for (int k = 0; k < Task::N_WEIGHTS; ++k) h << (k ? "," : "") << fmt(task.weightVal(k));
         h << "],\"wi\":" << wi << ",\"shared_weight\":"
-          << (wi >= 0 ? fmt(Task::WEIGHT_VALS[wi]) : std::string("null"))
+          << (wi >= 0 ? fmt(task.weightVal(wi)) : std::string("null"))
           << ",\"threads\":" << omp_get_max_threads()
           << ",\"window_ms\":" << fmt(task.windowMs_)
           << ",\"reset_between_steps\":" << (task.resetBetweenSteps_ ? "true" : "false")

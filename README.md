@@ -20,7 +20,9 @@ All new code for the title project lives here. `../og-wann-cpp` and `../snn-simu
 | `python/m3_quantize.py` | **M3**: behaviour-matching quantization of an M1 result, compared against round-to-nearest (RTN) |
 | `python/m4_grid.py` | **M4 / M4-HW**: post-hoc multi-weight WANN (k weight groups, exhaustive tuple grid) |
 | `python/ftlib/quant.py` | Emulated hardware grids (b-bit levels × Δ, RTN, floor/ceil); shared with M2 / M4-HW |
-| `python/ftlib/stats.py` | Paired bootstrap summary |
+| `python/ftlib/stats.py` | Statistics without scipy: exact Wilcoxon (two- and one-sided), Friedman (permutation p), Holm, hierarchical bootstrap, TOST equivalence |
+| `python/report.py` | Tables, figures and the network-level statistics of the proposal for one results root |
+| `python/tools/power_analysis.py` | Simulated power of the per-network Wilcoxon test: repetitions per network needed |
 | `python/tools/plateau_probe.py` | Measures how often perturbed networks give bit-identical episodes (used to choose σ0) |
 | `results/` | Run outputs (`results/m1/<task>/<engine>_rep<r>/`, `results/m3/<task>/<source>_<bits>b_rep<r>/`) |
 
@@ -71,6 +73,8 @@ There are two targets, and each fixes the weight grid. The sign is always the co
 
 `run_batch.py --target odin|spinnaker2` sets these flags for M2, M3 and M4. The bits appear in the output folder names, so results for the two targets don't collide.
 
+M4-HW on SpiNNaker 2 uses a **coarse grid**: only the even levels {2, 4, …, 14} (`--level-step 2`, folder suffix `s2`, e.g. `hw4bs2_k3_source_rep0`). With k = 3 that is 7³ = 343 tuples, the same as ODIN, instead of 15³ = 3,375. The trained weight (L0 = 8) stays on the grid. `run_batch.py --target spinnaker2` and `optuna_tune.py` apply it automatically; `--m4-level-step 1` restores the full grid.
+
 This emulates the **weight grid only**. The other differences between each chip and our simulator are not modelled yet: synapse dynamics, neuron numerics, and reset (HARDWARE_PORTING §3c G-S2.1–G-S2.4).
 
 ## Run M2 (stage B: search directly on hardware levels)
@@ -120,9 +124,9 @@ Recorder check: each `record_<task>.inc` is a copy of that task's `runEpisode()`
 ## Run M4 (multi-weight grid; stage A with `--grid wann`, stage B with `--grid hw`)
 
 ```bash
-python3 python/m4_grid.py --task car --grid hw --bits 3 --l0 4 --k 2 --rep 0 \
+python3 python/m4_grid.py --task car --grid hw --bits 3 --l0 4 --k 3 --rep 0 \
     --screen-eps 200 --confirm-eps 300 --hold-eps 500
-python3 python/run_batch.py --method m4 --tasks car,disc_mc,acrobot --m4-grids wann,hw --m4-k 2 \
+python3 python/run_batch.py --method m4 --tasks car,disc_mc,acrobot --m4-grids wann,hw --m4-k 3 \
     --reps 0-4 --parallel 4 --threads 8 -- --screen-eps 200 --confirm-eps 300 --hold-eps 500
 ```
 
@@ -145,7 +149,7 @@ The topology stays frozen. The connections are split into k groups, and synapse 
 4. Paired hold-out of M0, M4 and best_diag.
 
 **Cost:**
-- Candidates = |U| + samples × (|U|^k − |U|). For k = 2 that is 96 (wann) or 133 (hw).
+- Candidates = |U| + samples × (|U|^k − |U|). For k = 3 (the proposal, since 2026-11-30) that is 6 + samples × 210 (wann), 7 + samples × 336 (ODIN hw) or 15 + samples × 3360 (SpiNNaker2 hw); k = 2 gave 96 (wann) or 133 (ODIN hw) with 3 samples.
 - For k = 3 with the hw grid: 1,015 candidates. On car with a 200-episode screen that is ≈ 203k episodes, ≈ 30 min.
 
 **M0** needs no code of its own. It is the `M0_shared` row of every hold-out table, i.e. the network with its shared weight, evaluated on the same seeds. An optional "M0+" (re-tuning the single scalar continuously) is a 1-D sweep over `SW`.
@@ -163,7 +167,7 @@ python3 python/tools/select_networks.py --tasks disc_mc --run-key <new_run_key> 
 - Outputs: `configs/selection/<task>.{csv,json}`. With `--write` it also stores `run_key`, `rank` and `seeds` in `configs/networks.json`. The old `net`/`override`/`wi` keys stay as the single default network.
 - Every method script takes `--net-seed S`, and its default output becomes `results/<m>/<task>/netSS/...`.
 - `run_batch.py --net-seeds all` runs tasks × engines × networks × reps.
-- `report.py` does not read the `netSS/` layout yet.
+- `report.py` and `tools/power_analysis.py` read both layouts (`<run>/` and `netSS/<run>/`), and with `--optuna` the best trial of every Optuna study.
 
 **Seed sets.** Every method script takes `--seed-set final|pilot|optuna`; `--pilot` is the same as `--seed-set pilot`. Optuna trials use their own tuning and objective ranges (`ftlib/seeds.py`), so the definitive tuning and hold-out seeds stay untouched.
 
@@ -171,7 +175,7 @@ python3 python/tools/select_networks.py --tasks disc_mc --run-key <new_run_key> 
 - A study is one method variant on one task (and one target for stage B).
 - A trial is one hyper-parameter set, run on every network of the selected rank × 10 repetitions with small budgets. For car that is 5k tuning episodes; for Mountain Car and Acrobot, 20k.
 - The objective is mean(method − M0) over those runs, on 100 objective episodes per candidate.
-- Only each method's knobs are searched; see the file header. What defines the method in the proposal stays fixed (M4: k = 2, source grouping; M3: floor/ceil).
+- Only each method's knobs are searched; see the file header. What defines the method in the proposal stays fixed (M4: k = 3, source grouping; M3: floor/ceil).
 
 ```bash
 python3 python/optuna_tune.py --estimate                                    # hours per study for P x T threads
@@ -197,19 +201,33 @@ It writes to `results_pilot/`, not `results/`, so the real runs never skip a con
 ```bash
 python3 python/run_suite.py --smoke      # tiny budgets into results_smoke/, checks the pipeline (~5 min)
 python3 python/run_suite.py              # the pilot suite (~2-2.5 h on the user PC, 16 threads)
-python3 python/report.py --results results_pilot --full-budget 200000 --full-reps 5   # rebuild the report
+python3 python/report.py --results results_pilot                     # rebuild the report
+python3 python/report.py --results results --full-nets 11 --full-reps 10
+python3 python/report.py --results results_optuna --optuna --out results_optuna/report   # best Optuna trials
+python3 python/tools/power_analysis.py --results results_optuna --optuna  # repetitions per network
 ```
 
-`report.py` writes `<results>/report/`:
+`report.py` writes `<results>/report/` (or `--out`):
 - `report.md`
-- `timing.csv`, `holdout.csv`, `comparisons.csv`
+- `conclusions.csv`, `holdout.csv`, `pairwise.csv`, `per_network.csv`, `timing.csv`
 - PNG + PDF figures:
-  - a forest plot of every method vs M0 per task;
-  - validation-gain curves;
+  - a forest plot of every method vs M0 per task (hierarchical CIs, one dot per network);
+  - validation-gain curves (every run plus the median);
   - M1 σ traces;
-  - the estimated cost of the full protocol.
+  - the estimated cost of the full protocol (networks × repetitions).
 
-Every method script now also saves `holdout_returns.npz`, the per-episode hold-out returns. All methods share the hold-out seeds, so the report can compare any two methods paired per episode. CIs use the bootstrap with 10,000 resamples. Bonferroni is applied within each block (one task × stage/target). With ≥ 2 repetitions the report also gives exact two-sided rank tests across repetitions (`ftlib/stats.py`): Wilcoxon when paired by repetition or against the fixed M0, Mann–Whitney otherwise. "n too small" means 0.05/m cannot be reached with that many repetitions.
+**Statistics (proposal, Evaluación de la solución; 2026-12-03).** Every method script saves `holdout_returns.npz`, the per-episode hold-out returns on the shared hold-out seeds. The unit of analysis is the network: a method's value on a network is the mean of its repetitions, and all comparisons are paired by network. A block is one task × stage/hardware. Its treatments are the baselines (M0; on hardware also the best uniform level) and the primary methods. For each block the report runs:
+1. A Friedman test with networks as blocks. The p-value comes from permutation, so it stays valid with few networks.
+2. If Friedman p < 0.05: every pair is compared with the exact two-sided Wilcoxon signed-rank test on the per-network differences, with Holm correction within the block.
+3. A 95 % CI for every difference, by hierarchical bootstrap (networks, then repetitions; 10,000 replicates).
+4. For pairs that do not differ: TOST equivalence with a margin of ±2.5 % of |M0|.
+5. A conclusion row:
+   - best method;
+   - "beats every baseline" (hypothesis, part 1);
+   - "methods differ" (part 2);
+   - recommended method: the cheapest in episodes to converge among the methods equivalent to the best.
+
+Secondary checkpoints (final instead of best-validation, RTN with max scale, best shared weight of the M4 grid) are shown but not tested. With a single network only descriptions are given. `tools/power_analysis.py` simulates the same Wilcoxon test with 11 networks at α/m (m = 6 in stage A, 15 in stage B). The model is in its header. It reports the power per pair for r = 1..20 repetitions per network and the ceiling for r → ∞, which is limited by the heterogeneity between networks. It also reports the r beyond which more repetitions barely help, and the minimum detectable effect.
 
 `run_batch.py --results <root>` picks the results root. Every batch appends one row per finished run to `<root>/batch_timing.csv`.
 

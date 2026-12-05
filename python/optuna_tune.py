@@ -8,20 +8,21 @@ Trial objective = mean over those runs of mean(method - M0) on the trial's evalu
 (OPT_EVAL seeds, ftlib/seeds.py). Trials never touch the definitive tuning or hold-out seeds.
 
 Studies (--studies, comma-separated; 'all' = every one, in this order):
-  m1:cmaes  m1:slres  m4:wann                     stage A (full precision)
+  m1:cmaes  m1:slres  m1:slres_paired  m4:wann    stage A (full precision)
   m2:cmawm  m3:cmaes  m4:hw                       stage B, once per --targets (odin, spinnaker2)
   m3:<engine> quantizes, for every (network, rep), the M1 result of the BEST trial of study m1:<engine>,
   so it must come after it.
 Tasks run in --tasks order; within a task, the studies run in the order above.
 
 Search spaces (space() below). Only knobs of each method; what DEFINES the method in the
-proposal stays fixed (M4: two shared weights, grouped by source neuron; M3: floor/ceil rounding):
-  m1    sigma0 (log-uniform), K = episodes per candidate, lambda multiplier; slres also q*
+proposal stays fixed (M4: three shared weights, grouped by source neuron; M3: floor/ceil rounding):
+  m1    sigma0 (log-uniform), K = episodes per candidate, lambda multiplier; slres and slres_paired also q*
   m2    sigma0 in levels, K, lambda multiplier, margin multiplier
   m3    calibration episodes                                     (grid: each value once)
   m4    random groupings tried, screening episodes, candidates confirmed; hw also "level 0 allowed"
 Trials per study: 10 x d (d = tuned hyper-parameters; Loeppky, Sacks & Welch 2009), sampled with TPE:
-  m1:cmaes 30, m1:slres 40, m2:cmawm 40, m4:wann 30, m4:hw 40; m3 runs its 5-value grid once.
+  m1:cmaes 30, m1:slres 40, m1:slres_paired 40, m2:cmawm 40, m4:wann 30, m4:hw 40; m3 runs its 5-value grid once.
+  slres_paired is SLR-ES with our paired success rule; its re-evaluations count towards the budget.
 Tuning budget per run: 10,000 episodes for every task (5 % of the definitive 200,000).
 The result of M1/M2 is the best-validation checkpoint (as in the proposal), so the objective uses it.
 
@@ -71,9 +72,12 @@ HERE = Path(__file__).resolve().parent
 FT_ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 from ftlib.evaluator import load_network_registry  # noqa: E402
+from ftlib.runs import run_complete  # noqa: E402
 
-TARGETS = {"odin": {"bits": 3, "l0": 4}, "spinnaker2": {"bits": 4, "l0": 8}}
-STAGE_A = ["m1:cmaes", "m1:slres", "m4:wann"]
+# m4_step: M4-HW keeps every m4_step-th level. SpiNNaker 2 uses the coarse grid of even levels {2..14}
+# (7^3 tuples, as for ODIN) instead of 15^3 (user decision 2026-12-03; the full grid may be run later).
+TARGETS = {"odin": {"bits": 3, "l0": 4, "m4_step": 1}, "spinnaker2": {"bits": 4, "l0": 8, "m4_step": 2}}
+STAGE_A = ["m1:cmaes", "m1:slres", "m1:slres_paired", "m4:wann"]
 STAGE_B = ["m2:cmawm", "m3:cmaes", "m4:hw"]
 
 # Small per-trial budgets ("small trials in terms of episodes"). Per run, per task.
@@ -134,6 +138,7 @@ def space(trial, method: str, variant: str, task: str, target: str | None) -> di
 
 
 M3_CALIB = [5, 10, 20, 40, 80]
+M4_K = 3                      # shared weights in M4 (fixed by the proposal)
 
 
 def grid(method: str, variant: str):
@@ -173,8 +178,9 @@ class Spec:
                              "--val-eps", str(c["val_eps"][t]), "--val-every", str(c["val_every"])]
         if self.method == "m3":
             return common + ["--bits", str(hw["bits"]), "--val-eps", str(c["m3_val_eps"]), "--moves", "adaround"]
-        g = ["--grid", self.variant] + (["--bits", str(hw["bits"]), "--l0", str(hw["l0"])] if self.variant == "hw" else [])
-        return common + g + ["--k", "2", "--grouping", "source", "--confirm-eps", str(c["m4_confirm"])]
+        g = ["--grid", self.variant] + (["--bits", str(hw["bits"]), "--l0", str(hw["l0"]),
+                                         "--level-step", str(hw["m4_step"])] if self.variant == "hw" else [])
+        return common + g + ["--k", str(M4_K), "--grouping", "source", "--confirm-eps", str(c["m4_confirm"])]
 
     def script(self) -> str:
         return {"m1": "m1_tune.py", "m2": "m2_tune.py", "m3": "m3_quantize.py", "m4": "m4_grid.py"}[self.method]
@@ -301,7 +307,23 @@ def run_study(spec: Spec, nets: list[int], n_trials: int, a, ctl: Control, root:
     def n_complete():
         return sum(t.state == TrialState.COMPLETE for t in study.get_trials(deepcopy=False))
 
+    def save_summary():
+        """trials.csv and best.json, rebuilt from the journal (the source of truth)."""
+        try:
+            study.trials_dataframe().to_csv(sdir / "trials.csv", index=False)
+            b = study.best_trial
+            (sdir / "best.json").write_text(json.dumps(
+                {"study": spec.name, "value": b.value, "params": b.params, "trial": b.number,
+                 "runs_dir": b.user_attrs.get("runs_dir"), "cli": to_cli(b.params),
+                 "fixed_args": spec.fixed_args(), "n_nets": len(nets), "reps": spec.reps,
+                 "per_net_mean_diff": b.user_attrs.get("per_net_mean_diff")}, indent=1))
+        except ValueError:
+            pass
+
     if n_complete() >= n_trials:
+        # Rewritten also here: a power cut right after the last trial can leave best.json empty,
+        # and the M3 study reads the M1 best.json.
+        save_summary()
         print(f"[{spec.name}] already has {n_complete()}/{n_trials} trials, skipping")
         return study
 
@@ -330,7 +352,7 @@ def run_study(spec: Spec, nets: list[int], n_trials: int, a, ctl: Control, root:
                 if spec.method == "m3":
                     cmd += ["--source", str(src_runs / f"net{ns:02d}_rep{rep}" / "weights_bestval.json")]
                 jobs.append((out, cmd))
-        todo = [(o, c) for o, c in jobs if not (o / "summary.json").exists()]
+        todo = [(o, c) for o, c in jobs if not run_complete(o, need_npz=True)]   # damaged runs are re-done
         t0 = time.time()
         print(f"[{spec.name}] trial {trial.number}: {params}  ({len(jobs)} runs, {len(jobs) - len(todo)} cached)",
               flush=True)
@@ -368,16 +390,7 @@ def run_study(spec: Spec, nets: list[int], n_trials: int, a, ctl: Control, root:
                 return
         elif ft.state == TrialState.COMPLETE:
             fails[0] = 0
-        try:
-            study.trials_dataframe().to_csv(sdir / "trials.csv", index=False)
-            b = study.best_trial
-            (sdir / "best.json").write_text(json.dumps(
-                {"study": spec.name, "value": b.value, "params": b.params, "trial": b.number,
-                 "runs_dir": b.user_attrs.get("runs_dir"), "cli": to_cli(b.params),
-                 "fixed_args": spec.fixed_args(), "n_nets": len(nets), "reps": spec.reps,
-                 "per_net_mean_diff": b.user_attrs.get("per_net_mean_diff")}, indent=1))
-        except ValueError:
-            pass
+        save_summary()
         if n_complete() >= n_trials:
             study.stop()
         if ctl.soft_stop():
@@ -405,10 +418,11 @@ def est_run_episodes(spec: Spec, n_conn: float) -> float:
         return b + val + extra + (3 if spec.method == "m1" else 4) * obj
     if spec.method == "m3":
         return 5 * obj + 2 * (20 + c["m3_val_eps"]) + 2000    # + behaviour replays (~ 2k episode-equivalents)
-    # m4 (k = 2): mean over the search space of candidates x screening episodes
-    nU = 6 if spec.variant == "wann" else (2 ** TARGETS[spec.target]["bits"] - 1)
+    # m4: mean over the search space of candidates x screening episodes
+    nU = 6 if spec.variant == "wann" else len(range(TARGETS[spec.target]["m4_step"], 2 ** TARGETS[spec.target]["bits"],
+                                                      TARGETS[spec.target]["m4_step"]))
     us = [nU] if spec.variant == "wann" else [nU, nU + 1]
-    cands = np.mean([u + s * (u * u - u) for u in us for s in (1, 3, 5)])
+    cands = np.mean([u + s * (u ** M4_K - u) for u in us for s in (1, 3, 5)])
     return cands * np.mean(M4_SCREEN[t]) + (6 + 3) * c["m4_confirm"] + 3 * obj
 
 
@@ -452,7 +466,7 @@ def parse_trials(s: str | None) -> dict:
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--studies", default="all", help="comma list of m1:cmaes, m1:slres, m4:wann, m2:cmawm, m3:cmaes, m4:hw; or all")
+    ap.add_argument("--studies", default="all", help="comma list of m1:cmaes, m1:slres, m1:slres_paired, m4:wann, m2:cmawm, m3:cmaes, m4:hw; or all")
     ap.add_argument("--tasks", default="disc_mc,acrobot,car")
     ap.add_argument("--targets", default="odin,spinnaker2")
     ap.add_argument("--trials", default=None,
@@ -517,11 +531,14 @@ def main():
     root.mkdir(parents=True, exist_ok=True)
     pidf = root / "driver.pid"
     if pidf.exists():
+        # After a power cut / reboot the pid file is stale and its number may now belong to another
+        # process (even another user's): only a live process running this script counts.
         try:
             old = int(pidf.read_text())
-            os.kill(old, 0)
-            sys.exit(f"another driver (pid {old}) is running on {root}; stop it first")
-        except (ProcessLookupError, ValueError):
+            cmdline = Path(f"/proc/{old}/cmdline").read_bytes()
+            if b"optuna_tune" in cmdline and old != os.getpid():
+                sys.exit(f"another driver (pid {old}) is running on {root}; stop it first")
+        except (OSError, ValueError):
             pass
     pidf.write_text(str(os.getpid()))
     for f in ("STOP", "STOP_NOW"):

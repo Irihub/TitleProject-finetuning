@@ -1,18 +1,18 @@
 {
  "task": "acrobot",
- "run_key": "acrobot_small_rate_argmax_discrete",
- "selected_rank": 0,
+ "run_key": "acrobot_small_first_spike_w8",
+ "selected_rank": 1,
  "eps_per_network": 200,
  "base_seed": 1400000000,
  "reward": "original",
- "date": "2026-11-29",
+ "date": "2026-12-02",
  "ranks": {
   "0": {
    "n_seeds": 11,
-   "mean_over_seeds": -80.09772727272728,
-   "se_over_seeds": 0.7500382910335498,
-   "min": -83.785,
-   "max": -75.12,
+   "mean_over_seeds": -78.83590909090907,
+   "se_over_seeds": 0.7705782416122849,
+   "min": -85.6,
+   "max": -76.735,
    "seeds": [
     0,
     1,
@@ -29,10 +29,10 @@
   },
   "1": {
    "n_seeds": 11,
-   "mean_over_seeds": -85.53727272727272,
-   "se_over_seeds": 1.2588949634205473,
-   "min": -90.665,
-   "max": -78.045,
+   "mean_over_seeds": -78.34590909090907,
+   "se_over_seeds": 0.65777856808207,
+   "min": -82.565,
+   "max": -74.875,
    "seeds": [
     0,
     1,
@@ -49,10 +49,10 @@
   },
   "2": {
    "n_seeds": 11,
-   "mean_over_seeds": -107.92272727272729,
-   "se_over_seeds": 11.926836210138509,
-   "min": -195.835,
-   "max": -77.59,
+   "mean_over_seeds": -79.68136363636364,
+   "se_over_seeds": 0.789934430797062,
+   "min": -83.53,
+   "max": -75.51,
    "seeds": [
     0,
     1,
@@ -68,5 +68,5 @@
    ]
   }
  },
- "episodes_per_s_per_thread": 130.0757417015119
+ "episodes_per_s_per_thread": 61.01705916148492
 }

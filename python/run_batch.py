@@ -20,10 +20,11 @@ checkpoint, results/m1/{task}/{engine}_rep{rep}/weights_bestval.json):
   python3 python/run_batch.py --method m2 --tasks car,disc_mc --engines cmawm,oneplus --reps 0-4       --parallel 4 --threads 16 --sigma0 car=1.0,disc_mc=0.3 -- --budget 200000 --gens 100000
 
 --method m4: the multi-weight grid, per (task, grid, rep); --engines is ignored:
-  python3 python/run_batch.py --method m4 --tasks car,disc_mc,acrobot --m4-grids wann,hw --m4-k 2       --reps 0-4 --parallel 4 --threads 8 -- --screen-eps 200 --confirm-eps 300 --hold-eps 500
+  python3 python/run_batch.py --method m4 --tasks car,disc_mc,acrobot --m4-grids wann,hw --m4-k 3       --reps 0-4 --parallel 4 --threads 8 -- --screen-eps 200 --confirm-eps 300 --hold-eps 500
 
 --target odin|spinnaker2 sets the hardware grid for m2/m3/m4 (odin: 3 bits, L0 = 4;
-spinnaker2: 4 bits, L0 = 8). Output folders carry the bits (e.g. cmawm_4b_rep0, hw4b_k2_...):
+spinnaker2: 4 bits, L0 = 8, M4-HW on the coarse grid of even levels). Output folders carry the bits
+(e.g. cmawm_4b_rep0, hw4bs2_k3_... where s2 = every 2nd level):
   python3 python/run_batch.py --method m2 --target spinnaker2 --tasks car --engines cmawm --reps 0-4 ...
 
 --net-seeds: run every configuration on several networks, the WANN seeds of the rank chosen by
@@ -49,6 +50,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ftlib.evaluator import load_network_registry  # noqa: E402
+from ftlib.runs import run_complete  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 FT_ROOT = HERE.parent
@@ -58,7 +60,9 @@ FT_ROOT = HERE.parent
 #   odin:       3-bit magnitude 0..7, sign per source (twins); L0 = 4 -> headroom 7/4 = 1.75 x w0.
 #   spinnaker2: py-spinnaker2 `izhikevich` synapse word = 4-bit magnitude 0..15 + 1 sign bit
 #               (SynapseWordSpec weight=4, synapse_type=1); L0 = 8 -> headroom 15/8 = 1.875 x w0.
-TARGETS = {"odin": {"bits": 3, "l0": 4}, "spinnaker2": {"bits": 4, "l0": 8}}
+# m4_step: M4-HW keeps every m4_step-th level; SpiNNaker 2 uses the coarse grid of even levels {2..14}
+# (7^3 tuples, as for ODIN) instead of 15^3 (user decision 2026-12-03; override with --m4-level-step 1).
+TARGETS = {"odin": {"bits": 3, "l0": 4, "m4_step": 1}, "spinnaker2": {"bits": 4, "l0": 8, "m4_step": 2}}
 
 
 def parse_reps(s: str) -> list[int]:
@@ -89,12 +93,14 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--method", default="m1", choices=["m1", "m2", "m3", "m4"])
     ap.add_argument("--m4-grids", default="wann,hw", help="m4 only: grids (used instead of --engines)")
-    ap.add_argument("--m4-k", type=int, default=2, help="m4 only: number of groups")
+    ap.add_argument("--m4-k", type=int, default=3, help="m4 only: number of groups (proposal: 3)")
     ap.add_argument("--m4-grouping", default="source", choices=["source", "edge"])
     ap.add_argument("--target", default=None, choices=sorted(TARGETS),
                     help="hardware preset for m2/m3/m4: sets the magnitude bits and L0 (overrides --m4-bits/--m3-bits/--l0)")
     ap.add_argument("--l0", type=int, default=4, help="m2 and m4 hw grid: level equal to the trained shared weight")
     ap.add_argument("--m4-bits", type=int, default=3, help="m2 and m4 hw grid: magnitude bits")
+    ap.add_argument("--m4-level-step", type=int, default=None,
+                    help="m4 hw grid: keep every s-th level (default: the --target preset, else 1)")
     ap.add_argument("--m3-source", default="{results}/m1/{task}/{netdir}{engine}_rep{rep}/weights_bestval.json",
                     help="m3 only: source weights template (relative to finetuning/)")
     ap.add_argument("--results", default="results",
@@ -113,6 +119,8 @@ def main():
     if a.target:
         a.m4_bits = a.m3_bits = TARGETS[a.target]["bits"]
         a.l0 = TARGETS[a.target]["l0"]
+    if a.m4_level_step is None:
+        a.m4_level_step = TARGETS[a.target]["m4_step"] if a.target else 1
 
     RES = FT_ROOT / a.results
     sig = parse_map(a.sigma0)
@@ -136,11 +144,12 @@ def main():
         def td(m, task=task, netdir=netdir):
             return RES / m / task / netdir
         if a.method == "m4":
-            gname = {"hw": f"hw{a.m4_bits}b"}.get(eng, eng)
+            step = a.m4_level_step if eng == "hw" else 1
+            gname = {"hw": f"hw{a.m4_bits}b" + (f"s{step}" if step > 1 else "")}.get(eng, eng)
             out = td("m4") / f"{gname}_k{a.m4_k}_{a.m4_grouping}_rep{rep}"
             cmd = [sys.executable, str(HERE / "m4_grid.py"), "--task", task, "--grid", eng, "--k", str(a.m4_k),
                    "--grouping", a.m4_grouping, "--bits", str(a.m4_bits), "--l0", str(a.l0), "--rep", str(rep),
-                   "--threads", str(a.threads), "--out", str(out)]
+                   "--level-step", str(step), "--threads", str(a.threads), "--out", str(out)]
         elif a.method in ("m1", "m2"):
             if a.method == "m1":
                 out = td("m1") / f"{eng}_rep{rep}"
@@ -160,7 +169,7 @@ def main():
                    "--rep", str(rep), "--bits", str(a.m3_bits), "--threads", str(a.threads), "--out", str(out)]
         if ns is not None:
             cmd += ["--net-seed", str(ns)]
-        if (out / "summary.json").exists():
+        if run_complete(out):                     # a run damaged by a power cut is re-done
             print(f"skip (done): {out}")
             continue
         jobs.append((out, cmd + extra))
