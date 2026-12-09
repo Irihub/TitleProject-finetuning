@@ -242,10 +242,13 @@ def main():
             val_c = val_m = ""
             last = gen == args.gens - 1 or bool(args.budget and tune_eps >= args.budget)   # also validate the last generation
             if (gen + 1) % args.val_every == 0 or last:
-                Rv = srv.per_synapse(np.vstack([quant.to_mags(center, delta), m0]), args.val_eps,
-                                     seeds.valid_seed())[col]
-                val_c, val_m = float(Rv[0].mean()), float(Rv[1].mean())
-                val_m0 = val_m
+                if val_m0 is None:
+                    # M0 on the validation seeds, computed once: the same network on the same seeds gives the same
+                    # episodes, so re-evaluating it at every checkpoint (as before 2026-12-08) only cost time.
+                    val_m0 = float(srv.per_synapse(np.atleast_2d(m0), args.val_eps, seeds.valid_seed())[col][0].mean())
+                val_c = float(srv.per_synapse(np.atleast_2d(quant.to_mags(center, delta)), args.val_eps,
+                                              seeds.valid_seed())[col][0].mean())
+                val_m = val_m0
                 if val_c > best_val:
                     best_val, best_val_lv, best_val_gen = val_c, center.copy(), gen
             gen_s = time.perf_counter() - t_gen

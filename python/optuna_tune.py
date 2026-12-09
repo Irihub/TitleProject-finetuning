@@ -8,22 +8,32 @@ Trial objective = mean over those runs of mean(method - M0) on the trial's evalu
 (OPT_EVAL seeds, ftlib/seeds.py). Trials never touch the definitive tuning or hold-out seeds.
 
 Studies (--studies, comma-separated; 'all' = every one, in this order):
-  m1:cmaes  m1:slres  m1:slres_paired  m4:wann    stage A (full precision)
-  m2:cmawm  m3:cmaes  m4:hw                       stage B, once per --targets (odin, spinnaker2)
+  m1:cmaes  m1:slres  m1:slres_paired  m4:wann               stage A (full precision)
+  m2:cmawm  m3:cmaes  m4:hw  m4:catcma_hw                    stage B, once per --targets (odin, spinnaker2)
+  m4:catcma_hw = M4-CatCMA (m4_catcma.py), hardware stage only (user decision 2026-12-08): grouping and
+  the k level values searched together on the full level grid; k itself is tuned (2 .. 2^bits).
   m3:<engine> quantizes, for every (network, rep), the M1 result of the BEST trial of study m1:<engine>,
   so it must come after it.
 Tasks run in --tasks order; within a task, the studies run in the order above.
 
 Search spaces (space() below). Only knobs of each method; what DEFINES the method in the
-proposal stays fixed (M4: three shared weights, grouped by source neuron; M3: floor/ceil rounding):
-  m1    sigma0 (log-uniform), K = episodes per candidate, lambda multiplier; slres and slres_paired also q*
+proposal stays fixed (M4-grid: three shared weights, grouped by source neuron; M3: floor/ceil rounding):
+  m1    sigma0 (log-uniform), K = episodes per candidate, lambda multiplier {0.5, 1, 1.5, 2};
+        slres and slres_paired also q*
   m2    sigma0 in levels, K, lambda multiplier, margin multiplier
   m3    calibration episodes                                     (grid: each value once)
-  m4    random groupings tried, screening episodes, candidates confirmed; hw also "level 0 allowed"
+  m4    random groupings tried, candidates confirmed; hw also "level 0 allowed". M4 has the same episode
+        budget as M1/M2 (screening + confirmation); the screening episodes per candidate follow from it.
+  m4 catcma_hw  sigma0 (M2's range, levels), K, lambda multiplier, k = number of distinct levels
+                (integer 2 .. 2^bits: 8 on ODIN, 16 on SpiNNaker 2; source grouping fixed)
 Trials per study: 10 x d (d = tuned hyper-parameters; Loeppky, Sacks & Welch 2009), sampled with TPE:
-  m1:cmaes 30, m1:slres 40, m1:slres_paired 40, m2:cmawm 40, m4:wann 30, m4:hw 40; m3 runs its 5-value grid once.
+  m1:cmaes 30, m1:slres 40, m1:slres_paired 40, m2:cmawm 40, m4:wann 20, m4:hw 30, m4:catcma_hw 40;
+  m3 runs its 5-value grid once.
   slres_paired is SLR-ES with our paired success rule; its re-evaluations count towards the budget.
-Tuning budget per run: 10,000 episodes for every task (5 % of the definitive 200,000).
+Tuning budget per run: 10,000 episodes for every task and for M1, M2 and M4 (5 % of the definitive 200,000);
+--budget B changes it. A study folder keeps the setup it was started with: the driver stops if best.json shows other fixed
+arguments or another search space (e.g. other lambda multipliers), so another budget or space needs
+another --results folder.
 The result of M1/M2 is the best-validation checkpoint (as in the proposal), so the objective uses it.
 
 THREADS. Every run is one method process with its own C++ evaluation server using --threads T
@@ -78,21 +88,21 @@ from ftlib.runs import run_complete  # noqa: E402
 # (7^3 tuples, as for ODIN) instead of 15^3 (user decision 2026-12-03; the full grid may be run later).
 TARGETS = {"odin": {"bits": 3, "l0": 4, "m4_step": 1}, "spinnaker2": {"bits": 4, "l0": 8, "m4_step": 2}}
 STAGE_A = ["m1:cmaes", "m1:slres", "m1:slres_paired", "m4:wann"]
-STAGE_B = ["m2:cmawm", "m3:cmaes", "m4:hw"]
+STAGE_B = ["m2:cmawm", "m3:cmaes", "m4:hw", "m4:catcma_hw"]
 
 # Small per-trial budgets ("small trials in terms of episodes"). Per run, per task.
+# --budget overrides the M1/M2/M4 budget of every task (e.g. 20000).
 TRIAL = {
-    "budget":      {"car": 10_000, "disc_mc": 10_000, "acrobot": 10_000},  # M1/M2 tuning episodes (5 % of 200k)
+    "budget":      {"car": 10_000, "disc_mc": 10_000, "acrobot": 10_000},  # M1/M2/M4 episodes (5 % of 200k)
     "val_eps":     {"car": 50, "disc_mc": 30, "acrobot": 30},              # M1/M2 checkpoint validation
     "val_every":   5,
     "obj_eps":     100,                       # objective episodes per candidate (M0 and the method)
-    "screen_eps":  {"car": 20, "disc_mc": 50, "acrobot": 50},              # M4
-    "m4_confirm":  100,
+    "m4_confirm":  100,                       # M4 confirmation episodes per candidate (inside the budget)
     "m3_val_eps":  30,
 }
+# Smoke: M4's budget must cover its confirmation (up to 13 x 3) and >= 1 episode per candidate (<= 2,528).
 SMOKE = {"budget": {"car": 300, "disc_mc": 300, "acrobot": 300}, "val_eps": {"car": 3, "disc_mc": 3, "acrobot": 3},
-         "val_every": 2, "obj_eps": 5, "screen_eps": {"car": 2, "disc_mc": 2, "acrobot": 2}, "m4_confirm": 3,
-         "m3_val_eps": 3}
+         "val_every": 2, "obj_eps": 5, "m4_confirm": 3, "m4_budget": 3_000, "m3_val_eps": 3}
 # Trials per study = 10 x d, d = number of tuned hyper-parameters: the n = 10d rule for the size of an
 # initial computer experiment fitted with a surrogate model (Loeppky, Sacks & Welch 2009, Technometrics
 # 51(4):366-376). TPE also models the objective as a function of the hyper-parameters. The M3 space has
@@ -101,9 +111,10 @@ TRIALS_PER_HP = 10
 
 
 def n_hparams(method: str, variant: str) -> int:
+    if method == "m4" and variant == "catcma_hw":
+        return 4                                   # sigma0, K, lambda multiplier, k
     return {"m1": 4 if variant.startswith("slres") else 3, "m2": 4, "m3": 1,
-            "m4": 4 if variant == "hw" else 3}[method]
-M4_SCREEN = {"car": [20, 50, 100], "disc_mc": [50, 100, 200], "acrobot": [50, 100, 200]}
+            "m4": 3 if variant == "hw" else 2}[method]
 
 # Episodes/s per OpenMP thread, measured in the pilot on the user PC (16 threads, WSL, 2026-11-24).
 # select_networks.py measures them on the selected networks; those values are used when present.
@@ -115,7 +126,7 @@ def space(trial, method: str, variant: str, task: str, target: str | None) -> di
     if method == "m1":
         p = {"sigma0": trial.suggest_float("sigma0", 0.02, 1.0, log=True),
              "eps": trial.suggest_categorical("eps", [5, 10, 20]),
-             "popsize_mult": trial.suggest_categorical("popsize_mult", [1, 2])}
+             "popsize_mult": trial.suggest_categorical("popsize_mult", LAMBDA_MULTS)}
         if variant.startswith("slres"):
             p["slres_qstar"] = trial.suggest_float("slres_qstar", 0.05, 0.5)
         return p
@@ -123,13 +134,21 @@ def space(trial, method: str, variant: str, task: str, target: str | None) -> di
         s = TARGETS[target]["l0"] / 4.0          # SpiNNaker 2 levels are half as wide as ODIN's
         return {"sigma0": trial.suggest_float("sigma0", 0.1 * s, 2.0 * s, log=True),
                 "eps": trial.suggest_categorical("eps", [5, 10, 20]),
-                "popsize_mult": trial.suggest_categorical("popsize_mult", [1, 2]),
+                "popsize_mult": trial.suggest_categorical("popsize_mult", LAMBDA_MULTS),
                 "margin_mult": trial.suggest_float("margin_mult", 0.1, 10.0, log=True)}
     if method == "m3":
         return {"calib_eps": trial.suggest_categorical("calib_eps", M3_CALIB)}
+    if method == "m4" and variant == "catcma_hw":       # values in levels: M2's sigma0 range
+        s = TARGETS[target]["l0"] / 4.0
+        return {"sigma0": trial.suggest_float("sigma0", 0.1 * s, 2.0 * s, log=True),
+                "eps": trial.suggest_categorical("eps", [5, 10, 20]),
+                "popsize_mult": trial.suggest_categorical("popsize_mult", LAMBDA_MULTS),
+                # number of distinct levels: from 2 up to every level of the hardware (no k fixed a priori)
+                "k": trial.suggest_int("k", 2, 2 ** TARGETS[target]["bits"])}
     if method == "m4":
+        # With a fixed budget, more groupings or more confirmed candidates leave fewer screening episodes
+        # per candidate, so both are real trade-offs (the screening episodes are no longer a free knob).
         p = {"samples": trial.suggest_categorical("samples", [1, 3, 5]),
-             "screen_eps": trial.suggest_categorical("screen_eps", M4_SCREEN[task]),
              "top": trial.suggest_categorical("top", [3, 5, 10])}
         if variant == "hw":
             p["include_zero"] = trial.suggest_categorical("include_zero", [False, True])
@@ -138,7 +157,10 @@ def space(trial, method: str, variant: str, task: str, target: str | None) -> di
 
 
 M3_CALIB = [5, 10, 20, 40, 80]
-M4_K = 3                      # shared weights in M4 (fixed by the proposal)
+# lambda multipliers (x the library default 4 + floor(3 ln n)); widened from {1, 2} on 2026-12-08 (user):
+# 0.5 gives about twice the generations at the small tuning budget, 1.5 fills the gap.
+LAMBDA_MULTS = [0.5, 1.0, 1.5, 2.0]
+M4_K = 3                      # shared weights in M4-grid (fixed by the proposal); M4-CatCMA tunes k
 
 
 def grid(method: str, variant: str):
@@ -178,15 +200,25 @@ class Spec:
                              "--val-eps", str(c["val_eps"][t]), "--val-every", str(c["val_every"])]
         if self.method == "m3":
             return common + ["--bits", str(hw["bits"]), "--val-eps", str(c["m3_val_eps"]), "--moves", "adaround"]
+        if self.variant == "catcma_hw":       # M4-CatCMA: full level grid on every target; k is a tuned knob
+            g = ["--grid", "hw", "--bits", str(hw["bits"]), "--l0", str(hw["l0"])]
+            return common + g + ["--grouping", "source", "--budget", str(c["budget"][t]),
+                                 "--gens", "10000", "--val-eps", str(c["val_eps"][t]), "--val-every", str(c["val_every"])]
         g = ["--grid", self.variant] + (["--bits", str(hw["bits"]), "--l0", str(hw["l0"]),
                                          "--level-step", str(hw["m4_step"])] if self.variant == "hw" else [])
-        return common + g + ["--k", str(M4_K), "--grouping", "source", "--confirm-eps", str(c["m4_confirm"])]
+        budget = c.get("m4_budget", c["budget"][t])     # the same budget as M1/M2 (smoke: larger, see SMOKE)
+        return common + g + ["--k", str(M4_K), "--grouping", "source", "--confirm-eps", str(c["m4_confirm"]),
+                             "--budget", str(budget)]
 
     def script(self) -> str:
+        if self.variant.startswith("catcma"):
+            return "m4_catcma.py"
         return {"m1": "m1_tune.py", "m2": "m2_tune.py", "m3": "m3_quantize.py", "m4": "m4_grid.py"}[self.method]
 
     def rows(self) -> tuple[str, str]:
         """(method row, M0 row) of holdout_returns.npz."""
+        if self.variant.startswith("catcma"):
+            return ("M4_bestval", "M0")
         return {"m1": ("M1_bestval", "M0_shared"), "m2": ("M2_bestval", "M0"),
                 "m3": ("M3", "M0"), "m4": ("M4", "M0")}[self.method]
 
@@ -269,11 +301,81 @@ def make_storage(optuna, path: Path):
     return optuna.storages.JournalStorage(backend)
 
 
+def _no_threads(args: list[str]) -> list[str]:
+    out, skip = [], False
+    for x in args:
+        if skip:
+            skip = False
+        elif x == "--threads":
+            skip = True
+        else:
+            out.append(x)
+    return out
+
+
+def m1_source_of(spec: Spec, root: Path) -> Path | None:
+    """M3 only: the runs folder of the best trial of the M1 study it quantizes (None if missing)."""
+    try:
+        return Path(json.loads((root / f"m1_{spec.variant}_{spec.task}" / "best.json").read_text())["runs_dir"])
+    except (OSError, ValueError, KeyError):
+        return None
+
+
+class _SpaceProbe:
+    """Stands in for an Optuna trial and records every suggest_* call: the search space, as data."""
+
+    def __init__(self):
+        self.space = {}
+
+    def suggest_float(self, name, low, high, log=False):
+        self.space[name] = ["float", low, high, bool(log)]
+        return low
+
+    def suggest_int(self, name, low, high):
+        self.space[name] = ["int", low, high]
+        return low
+
+    def suggest_categorical(self, name, choices):
+        self.space[name] = ["categorical", list(choices)]
+        return choices[0]
+
+
+def space_signature(spec: Spec) -> dict:
+    probe = _SpaceProbe()
+    space(probe, spec.method, spec.variant, spec.task, spec.target)
+    return json.loads(json.dumps(probe.space))       # JSON round trip, as stored in best.json
+
+
+def check_same_setup(spec: Spec, sdir: Path, root: Path):
+    """A study folder must not mix setups: e.g. a 10k-episode study resumed with --budget 20000 would
+    otherwise count as finished (or mix trials of both budgets). Compares best.json with the current setup."""
+    try:
+        old = json.loads((sdir / "best.json").read_text())
+    except (OSError, ValueError):
+        return
+    stored = old.get("fixed_args")
+    stored_space = old.get("space")
+    if stored_space != space_signature(spec):
+        was = json.dumps(stored_space) if stored_space is not None else "not recorded (study made before 2026-12-08)"
+        raise SystemExit(f"{spec.name} in {sdir} was run with the search space\n  {was}\nbut the current one is\n  "
+                         f"{json.dumps(space_signature(spec))}\nUse another --results folder, or move that study folder away.")
+    if stored is not None and _no_threads(stored) != spec.fixed_args(threads=False):
+        raise SystemExit(f"{spec.name} in {sdir} was run with\n  {' '.join(_no_threads(stored))}\nbut the current "
+                         f"setup is\n  {' '.join(spec.fixed_args(threads=False))}\n(e.g. another --budget). Use "
+                         f"another --results folder, or move that study folder away.")
+    if spec.method == "m3" and old.get("m1_source"):
+        cur = m1_source_of(spec, root)
+        if cur is not None and cur.name != Path(old["m1_source"]).name:
+            raise SystemExit(f"{spec.name} quantized M1 trial {Path(old['m1_source']).name}, but the best M1 trial "
+                             f"is now {cur.name}. Move {sdir} away so M3 is re-run on the new M1 result.")
+
+
 def run_study(spec: Spec, nets: list[int], n_trials: int, a, ctl: Control, root: Path):
     import optuna
     from optuna.trial import TrialState
 
     sdir = root / spec.name
+    check_same_setup(spec, sdir, root)
     sdir.mkdir(parents=True, exist_ok=True)
     storage = make_storage(optuna, sdir / "journal.log")
     g = grid(spec.method, spec.variant)
@@ -307,6 +409,8 @@ def run_study(spec: Spec, nets: list[int], n_trials: int, a, ctl: Control, root:
     def n_complete():
         return sum(t.state == TrialState.COMPLETE for t in study.get_trials(deepcopy=False))
 
+    src_runs = m1_source_of(spec, root) if spec.method == "m3" else None   # recorded in best.json
+
     def save_summary():
         """trials.csv and best.json, rebuilt from the journal (the source of truth)."""
         try:
@@ -315,8 +419,9 @@ def run_study(spec: Spec, nets: list[int], n_trials: int, a, ctl: Control, root:
             (sdir / "best.json").write_text(json.dumps(
                 {"study": spec.name, "value": b.value, "params": b.params, "trial": b.number,
                  "runs_dir": b.user_attrs.get("runs_dir"), "cli": to_cli(b.params),
-                 "fixed_args": spec.fixed_args(), "n_nets": len(nets), "reps": spec.reps,
-                 "per_net_mean_diff": b.user_attrs.get("per_net_mean_diff")}, indent=1))
+                 "fixed_args": spec.fixed_args(), "space": space_signature(spec), "n_nets": len(nets), "reps": spec.reps,
+                 "per_net_mean_diff": b.user_attrs.get("per_net_mean_diff"),
+                 **({"m1_source": str(src_runs)} if src_runs is not None else {})}, indent=1))
         except ValueError:
             pass
 
@@ -327,12 +432,9 @@ def run_study(spec: Spec, nets: list[int], n_trials: int, a, ctl: Control, root:
         print(f"[{spec.name}] already has {n_complete()}/{n_trials} trials, skipping")
         return study
 
-    src_runs = None
-    if spec.method == "m3":
-        m1 = root / f"m1_{spec.variant}_{spec.task}" / "best.json"
-        if not m1.exists():
-            raise SystemExit(f"{spec.name} needs the M1 study first ({m1} missing)")
-        src_runs = Path(json.loads(m1.read_text())["runs_dir"])
+    if spec.method == "m3" and src_runs is None:
+        raise SystemExit(f"{spec.name} needs the M1 study first "
+                         f"({root / f'm1_{spec.variant}_{spec.task}' / 'best.json'} missing)")
 
     rows = spec.rows()
     walls = []
@@ -408,22 +510,26 @@ def est_run_episodes(spec: Spec, n_conn: float) -> float:
     c, t = spec.cfg, spec.task
     lam = 4 + math.floor(3 * math.log(n_conn))
     obj = c["obj_eps"]
+    if spec.variant.startswith("catcma"):
+        # budget + validation (center and M0) + best uniform network + hold-out of 4 networks.
+        # lambda from k + #source neurons (~ half the connections in the selected networks); k = mid-range
+        lam = 4 + math.floor(3 * math.log((2 + 2 ** TARGETS[spec.target]["bits"]) / 2 + n_conn / 2))
+        b = c["budget"][t]
+        gens = b / ((lam + 1) * 10)
+        n_uni = 2 ** TARGETS[spec.target]["bits"] - 1 if spec.target else 6
+        return b + c["val_eps"][t] * (gens / c["val_every"] + 1) + n_uni * c["val_eps"][t] + 4 * obj
     if spec.method in ("m1", "m2"):
         b = c["budget"][t]
         gens = b / ((lam + 1) * 10)
-        val = 2 * c["val_eps"][t] * gens / c["val_every"]
+        val = c["val_eps"][t] * (gens / c["val_every"] + 1)        # center per checkpoint + M0 once
         extra = 0
         if spec.method == "m2":
             extra = (2 ** TARGETS[spec.target]["bits"] - 1) * c["val_eps"][t]   # best uniform level
         return b + val + extra + (3 if spec.method == "m1" else 4) * obj
     if spec.method == "m3":
         return 5 * obj + 2 * (20 + c["m3_val_eps"]) + 2000    # + behaviour replays (~ 2k episode-equivalents)
-    # m4: mean over the search space of candidates x screening episodes
-    nU = 6 if spec.variant == "wann" else len(range(TARGETS[spec.target]["m4_step"], 2 ** TARGETS[spec.target]["bits"],
-                                                      TARGETS[spec.target]["m4_step"]))
-    us = [nU] if spec.variant == "wann" else [nU, nU + 1]
-    cands = np.mean([u + s * (u ** M4_K - u) for u in us for s in (1, 3, 5)])
-    return cands * np.mean(M4_SCREEN[t]) + (6 + 3) * c["m4_confirm"] + 3 * obj
+    # m4: the budget (screening + confirmation) plus the hold-out of M0, M4 and the best diagonal
+    return c.get("m4_budget", c["budget"][t]) + 3 * obj
 
 
 def estimate(specs, a, reg):
@@ -466,7 +572,7 @@ def parse_trials(s: str | None) -> dict:
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--studies", default="all", help="comma list of m1:cmaes, m1:slres, m1:slres_paired, m4:wann, m2:cmawm, m3:cmaes, m4:hw; or all")
+    ap.add_argument("--studies", default="all", help="comma list of m1:cmaes, m1:slres, m1:slres_paired, m4:wann, m2:cmawm, m3:cmaes, m4:hw, m4:catcma_hw; or all")
     ap.add_argument("--tasks", default="disc_mc,acrobot,car")
     ap.add_argument("--targets", default="odin,spinnaker2")
     ap.add_argument("--trials", default=None,
@@ -479,9 +585,15 @@ def main():
     ap.add_argument("--estimate", action="store_true", help="print the expected duration of every study and exit")
     ap.add_argument("--best", action="store_true", help="print the best parameters of every study and exit")
     ap.add_argument("--smoke", action="store_true", help="tiny budgets, 2 trials, 2 reps, results_optuna_smoke/")
+    ap.add_argument("--budget", type=int, default=None,
+                    help="M1/M2/M4 episode budget per run for every task (default 10000). A study folder keeps "
+                         "the budget it was started with: use a new --results folder for another budget")
     a = ap.parse_args()
 
     cfg = SMOKE if a.smoke else TRIAL
+    if a.budget is not None:
+        cfg = {**cfg, "budget": {t: a.budget for t in cfg["budget"]}}
+        cfg.pop("m4_budget", None)
     if a.smoke:
         a.results = "results_optuna_smoke" if a.results == "results_optuna" else a.results
         a.reps = min(a.reps, 2)

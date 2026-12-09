@@ -92,6 +92,26 @@ def check_shared_weight(task: str, reg: dict, srv) -> None:
             return
 
 
+def merged_override(override: str | None, weight_vals) -> str:
+    """A copy of `override` (relative to og-wann-cpp) with alg_weight_vals = weight_vals added, written
+    under finetuning/configs/overrides/<run_key>/. Used for networks evolved with a shared-weight list
+    that is no longer the task's compiled WEIGHT_VALS (acrobot *_discrete: {0.5,1,1.5,2,2.5,3}, changed in
+    og-wann-cpp on 2026-11-23). og-wann-cpp honours alg_weight_vals at run time, so nothing there changes.
+    Returns the absolute path of the copy."""
+    d = json.loads((WANN_ROOT / override).read_text()) if override else {}
+    d["alg_weight_vals"] = [float(x) for x in weight_vals]
+    rel = Path(override) if override else Path("none") / "none.json"
+    run_key = rel.parent.parent.name if rel.parent.name == "p3_configs" else rel.parent.name
+    out = FT_ROOT / "configs" / "overrides" / run_key / rel.name
+    text = json.dumps(d, indent=2) + "\n"
+    if not out.exists() or out.read_text() != text:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        tmp = out.with_suffix(f".tmp{os.getpid()}")       # many runs start at once: write atomically
+        tmp.write_text(text)
+        os.replace(tmp, out)
+    return str(out)
+
+
 DEFAULT_THREADS = 8
 
 
@@ -121,10 +141,12 @@ class EvalServer:
 
     def __init__(self, task: str, net: str, base: str, override: str | None = None,
                  wi: int | None = None, threads: int | None = None,
-                 binary: Path | None = None):
+                 binary: Path | None = None, weight_vals=None):
         binary = Path(binary) if binary else BUILD_DIR / f"ft_eval_server_{task}"
         if not binary.exists():
             raise FileNotFoundError(f"{binary} not found. Build first: cmake -B build && cmake --build build")
+        if weight_vals:                                   # registry "weight_vals": the family's own list
+            override = merged_override(override, weight_vals)
         cmd = [str(binary), "-f", net, "-d", base]
         if override:
             cmd += ["-p", override]
@@ -143,13 +165,18 @@ class EvalServer:
         self.weight_vals = np.array(self.info["weight_vals"], dtype=float)
         self.shared_weight = self.info["shared_weight"]
         self.threads = self.info["threads"]
+        if weight_vals and not np.allclose(self.weight_vals, np.asarray(weight_vals, dtype=float)):
+            self.close()
+            raise RuntimeError(f"server ignored alg_weight_vals: it reports {self.weight_vals.tolist()}, "
+                               f"expected {list(weight_vals)} (rebuild against og-wann-cpp >= 2026-11-26)")
         self.stats = EvalStats()
 
     @classmethod
     def from_registry(cls, task: str, threads: int | None = None, registry: dict | None = None,
                       net_seed: int | None = None):
         reg = resolve_network(task, net_seed, registry)
-        srv = cls(task, reg["net"], reg["base"], reg.get("override"), reg.get("wi"), threads)
+        srv = cls(task, reg["net"], reg["base"], reg.get("override"), reg.get("wi"), threads,
+                  weight_vals=reg.get("weight_vals"))
         if net_seed is not None:
             try:
                 check_shared_weight(task, reg, srv)

@@ -25,7 +25,7 @@ the best uniform level) and the primary methods. Then:
      Recommended = among the methods that beat every baseline and are equivalent to the best of them
      (or are that best), the one with the lowest cost in episodes to converge.
 Cost in episodes to converge: M1/M2 = tuning episodes when the best-validation checkpoint was found;
-M4 = screening + confirmation episodes; RTN = cost of its M1 source; M3 = that + its calibration and
+M4 grid = screening + confirmation episodes; M4-CatCMA = as M1/M2; RTN = cost of its M1 source; M3 = that + its calibration and
 validation episodes; best uniform level = levels x validation episodes; M0 = 0.
 Secondary checkpoints (M1/M2 final, RTN with max scale, best shared weight of the M4 grid) are described
 but not tested. With a single network the tests need >= 2 networks and only descriptions are given.
@@ -168,13 +168,15 @@ def load_runs(dirs: list[Path]) -> list[dict]:
             r.update(block=BITS_TARGET.get(args["bits"], f"{args['bits']}b"), variant=m3_source_engine(s, d.name))
         else:
             hw = args.get("grid") == "hw"
-            r.update(block=BITS_TARGET.get(args["bits"], f"{args['bits']}b") if hw else "A", variant=args.get("grid"))
+            cat = s.get("engine") == "catcma"                  # M4-CatCMA (m4_catcma.py)
+            r.update(block=BITS_TARGET.get(args["bits"], f"{args['bits']}b") if hw else "A",
+                     variant=("catcma_hw" if hw else "catcma") if cat else args.get("grid"))
         runs.append(r)
     # cost in episodes to converge (see the module docstring)
     m1cost = {}
     for r in runs:
         s, args = r["s"], r["s"].get("args", {})
-        if r["method"] in ("m1", "m2"):
+        if r["method"] in ("m1", "m2") or str(r.get("variant", "")).startswith("catcma"):
             r["cost"] = converge_episodes(r)
             if r["method"] == "m1":
                 m1cost[(r["task"], r["net"], r["rep"], r["variant"])] = r["cost"]
@@ -225,6 +227,12 @@ def holdout_entries(runs):
             add(f"RTN of M1 {v}", "RTN", "RTN", cost=r.get("cost_rtn"))
             add(f"M3 of M1 {v}", "M3", "M3", cost=r["cost"])
             add(f"RTN (max scale) of M1 {v}", "RTN", "RTN_max", SEC, r.get("cost_rtn"))
+        elif r["variant"] in ("catcma", "catcma_hw"):
+            nm = "M4-HW CatCMA" if r["variant"] == "catcma_hw" else "M4 CatCMA"
+            add(f"{nm} (best-val)", "M4", "M4_bestval", cost=r["cost"])
+            add(f"{nm} (final)", "M4", "M4_final", SEC, r["s"].get("tune_episodes"))
+            add("Best uniform level (M4 CatCMA)" if r["variant"] == "catcma_hw" else "Best shared weight (M4 CatCMA)",
+                "Baseline", "best_uniform", SEC, r.get("cost_uniform"))
         elif r["variant"] == "hw":
             step = r["s"].get("args", {}).get("level_step", 1)
             add("M4-HW" + (f" (every {step}nd level)" if step == 2 else f" (every {step}th level)" if step > 2 else ""),
@@ -371,7 +379,8 @@ def conclude(blk, tested):
 def run_label(r):
     tg = "" if r["block"] == "A" else f" [{r['block']}]"
     name = {"m1": f"M1 {r['variant']}", "m2": f"M2 {r['variant']}", "m3": f"M3 (src {r['variant']})",
-            "m4": "M4 wann" if r["block"] == "A" else "M4-HW"}[r["method"]]
+            "m4": ("M4 CatCMA" if r["block"] == "A" else "M4-HW CatCMA")
+                  if str(r["variant"]).startswith("catcma") else ("M4 wann" if r["block"] == "A" else "M4-HW")}[r["method"]]
     return name + tg
 
 
@@ -386,7 +395,7 @@ def timing_table(runs, res: Path, full_budget: int):
     for r in runs:
         s = r["s"]
         wt = float(s.get("wall_seconds_total", np.nan))
-        if r["method"] in ("m1", "m2"):
+        if r["method"] in ("m1", "m2") or "tune_episodes" in s:       # also M4-CatCMA
             te, wtun = s["tune_episodes"], s["wall_seconds_tuning"]
             est = wtun * full_budget / max(te, 1) + (wt - wtun)
             eps = s.get("total_episodes_incl_val_hold")
@@ -749,7 +758,7 @@ def main():
     # 3. timing
     L += ["## 3. Time", "",
           f"Means per configuration. *Full run* extrapolates M1/M2 linearly to {a.full_budget:,} tuning episodes "
-          f"(the validation cost scales with it; the hold-out does not); M3 and M4 have no budget. *Full protocol* "
+          f"(the validation cost scales with it; the hold-out does not); M4 runs with its --budget as given and M3 has no budget. *Full protocol* "
           f"= full run × {a.full_nets} networks × {a.full_reps} repetitions, one after another.", "",
           "| Task | Configuration | Runs | Nets | Tuning eps | Eps to converge | Threads | Episodes/s | Measured | "
           "Full run | Full protocol |", "|---|---|---|---|---|---|---|---|---|---|---|"]
@@ -805,12 +814,29 @@ def main():
                  f"{s[0]['n_conn']} | {lv[0]} ({lv[1]}/{len(s)}) |")
     L += ["", "**M4 selections**", "", "| Task | Grid | Runs | diagonal (no grouping gain) | most frequent tuple | "
           "candidates |", "|---|---|---|---|---|---|"]
+    cat_rows = []
     for (t, b, v), rs in grp("m4"):
+        if str(v).startswith("catcma"):
+            cat_rows.append((t, b, v, rs))
+            continue
         sel = [r["s"]["selected_m4"] for r in rs]
         tup = Counter(str([round(u, 4) for u in x["tuple"]]) for x in sel).most_common(1)[0]
         L.append(f"| {TASK_LABEL.get(t, t)} | {v} {'' if b == 'A' else b} | {len(rs)} | "
                  f"{sum(bool(x['diagonal']) for x in sel)}/{len(sel)} | {tup[0]} ({tup[1]}/{len(sel)}) | "
                  f"{np.mean([r['s']['n_candidates'] for r in rs]):.0f} |")
+    if cat_rows:
+        L += ["", "**M4-CatCMA best-validation networks**", "",
+              "| Task | Variant | k | Runs | distinct values used (mean) | runs with 1 value (no grouping gain) | "
+              "units per group (mean, sorted) | source neurons |", "|---|---|---|---|---|---|---|---|"]
+        for t, b, v, rs in cat_rows:
+            bv = [r["s"]["bestval"] for r in rs]
+            ks = sorted({len(x["group_sizes_units"]) for x in bv})
+            gs = (np.mean([sorted(x["group_sizes_units"], reverse=True) for x in bv], axis=0)
+                  if len(ks) == 1 else [])                    # mixed k: sizes are not comparable
+            L.append(f"| {TASK_LABEL.get(t, t)} | {v} {'' if b == 'A' else b} | {'/'.join(map(str, ks))} | {len(rs)} | "
+                     f"{np.mean([x['n_distinct_used'] for x in bv]):.2f} | "
+                     f"{sum(x['n_distinct_used'] == 1 for x in bv)}/{len(bv)} | "
+                     f"{', '.join(f'{g:.1f}' for g in gs) or 'mixed k'} | {np.mean([r['s']['n_units'] for r in rs]):.0f} |")
     L += ["", "![sigma](fig_sigma.png)", ""]
 
     (out / "report.md").write_text("\n".join(L), encoding="utf-8")

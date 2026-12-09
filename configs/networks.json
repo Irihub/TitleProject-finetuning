@@ -45,12 +45,12 @@
     "selection": "configs/selection/disc_mc.json"
   },
   "acrobot": {
-    "run_key": "acrobot_small_first_spike_w8",
-    "net": "log/full_p3_acrobot_small_first_spike_w8/rank01_seed07_best.out",
+    "run_key": "acrobot_small_rate_argmax_discrete",
+    "net": "log/full_p3_acrobot_small_rate_argmax_discrete/rank00_seed03_best.out",
     "base": "p/acrobot_snn.json",
-    "override": "screening_full/acrobot_small_first_spike_w8/p3_configs/rank01_seed07.json",
-    "wi": 1,
-    "rank": 1,
+    "override": "screening_full/acrobot_small_rate_argmax_discrete/p3_configs/rank00_seed03.json",
+    "wi": 5,
+    "rank": 0,
     "seeds": [
       0,
       1,
@@ -64,6 +64,14 @@
       9,
       10
     ],
-    "selection": "configs/selection/acrobot.json"
+    "selection": "configs/selection/acrobot.json",
+    "weight_vals": [
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0
+    ]
   }
 }

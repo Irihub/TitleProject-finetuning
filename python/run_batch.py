@@ -20,7 +20,13 @@ checkpoint, results/m1/{task}/{engine}_rep{rep}/weights_bestval.json):
   python3 python/run_batch.py --method m2 --tasks car,disc_mc --engines cmawm,oneplus --reps 0-4       --parallel 4 --threads 16 --sigma0 car=1.0,disc_mc=0.3 -- --budget 200000 --gens 100000
 
 --method m4: the multi-weight grid, per (task, grid, rep); --engines is ignored:
-  python3 python/run_batch.py --method m4 --tasks car,disc_mc,acrobot --m4-grids wann,hw --m4-k 3       --reps 0-4 --parallel 4 --threads 8 -- --screen-eps 200 --confirm-eps 300 --hold-eps 500
+  python3 python/run_batch.py --method m4 --tasks car,disc_mc,acrobot --m4-grids wann,hw --m4-k 3       --reps 0-4 --parallel 4 --threads 8 -- --budget 200000 --confirm-eps 100 --hold-eps 500
+  (M4 has the same episode budget as M1/M2: screening + confirmation; the screening episodes per candidate follow from it)
+  M4-CatCMA (m4_catcma.py, learned grouping), hardware stage only: grid catcma_hw (full level grid).
+  k comes from the Optuna study m4:catcma_hw of each task and target (--catcma-k, per task); --sigma0
+  in levels (grid catcma, stage A, still works but is not part of the proposal):
+  python3 python/run_batch.py --method m4 --tasks car,disc_mc --m4-grids catcma_hw --target odin \
+      --catcma-k car=5,disc_mc=4 --net-seeds all --reps 0-9 --parallel 8 --threads 8 -- --budget 200000 --gens 10000
 
 --target odin|spinnaker2 sets the hardware grid for m2/m3/m4 (odin: 3 bits, L0 = 4;
 spinnaker2: 4 bits, L0 = 8, M4-HW on the coarse grid of even levels). Output folders carry the bits
@@ -92,8 +98,12 @@ def main():
         argv, extra = argv[:i], argv[i + 1:]
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--method", default="m1", choices=["m1", "m2", "m3", "m4"])
-    ap.add_argument("--m4-grids", default="wann,hw", help="m4 only: grids (used instead of --engines)")
+    ap.add_argument("--m4-grids", default="wann,hw",
+                    help="m4 only: wann, hw (m4_grid.py), catcma, catcma_hw (m4_catcma.py); used instead of --engines")
     ap.add_argument("--m4-k", type=int, default=3, help="m4 only: number of groups (proposal: 3)")
+    ap.add_argument("--catcma-k", default=None,
+                    help="catcma grids only: number of groups, one value or per task (car=5,disc_mc=4), from the "
+                         "Optuna study m4:catcma_hw; default --m4-k")
     ap.add_argument("--m4-grouping", default="source", choices=["source", "edge"])
     ap.add_argument("--target", default=None, choices=sorted(TARGETS),
                     help="hardware preset for m2/m3/m4: sets the magnitude bits and L0 (overrides --m4-bits/--m3-bits/--l0)")
@@ -124,6 +134,7 @@ def main():
 
     RES = FT_ROOT / a.results
     sig = parse_map(a.sigma0)
+    ck = parse_map(a.catcma_k)
     jobs = []
     variants = (a.m4_grids if a.method == "m4" else a.engines).split(",")
     reg = load_network_registry()
@@ -143,7 +154,18 @@ def main():
         netdir = f"net{ns:02d}/" if ns is not None else ""
         def td(m, task=task, netdir=netdir):
             return RES / m / task / netdir
-        if a.method == "m4":
+        if a.method == "m4" and eng.startswith("catcma"):
+            # M4-CatCMA (m4_catcma.py): learned grouping + values; full level grid on every target
+            hwc = eng == "catcma_hw"
+            kc = int(ck.get(task, ck.get("*", a.m4_k)))
+            out = td("m4") / f"{f'catcmahw{a.m4_bits}b' if hwc else 'catcma'}_k{kc}_{a.m4_grouping}_rep{rep}"
+            cmd = [sys.executable, str(HERE / "m4_catcma.py"), "--task", task, "--grid", "hw" if hwc else "wann",
+                   "--k", str(kc), "--grouping", a.m4_grouping, "--bits", str(a.m4_bits), "--l0", str(a.l0),
+                   "--rep", str(rep), "--threads", str(a.threads), "--out", str(out)]
+            s = sig.get(task, sig.get("*"))
+            if s:
+                cmd += ["--sigma0", s]
+        elif a.method == "m4":
             step = a.m4_level_step if eng == "hw" else 1
             gname = {"hw": f"hw{a.m4_bits}b" + (f"s{step}" if step > 1 else "")}.get(eng, eng)
             out = td("m4") / f"{gname}_k{a.m4_k}_{a.m4_grouping}_rep{rep}"

@@ -8,8 +8,9 @@ evaluated.
 
 Per generation: lambda offspring plus the current mean ("center") are evaluated
 on the SAME K fresh episode seeds (common random numbers). Fitness is the mean
-episode reward. Every --val-every generations, the center and M0 are evaluated
-on a FIXED validation seed set, which is used only to pick a checkpoint. At the
+episode reward. Every --val-every generations, the center is evaluated on a
+FIXED validation seed set, which is used only to pick a checkpoint (M0 is
+evaluated on it once per run: same network, same seeds, same episodes). At the
 end, M0, the final center and the best-validation center are evaluated on
 held-out seeds that tuning never used.
 
@@ -142,9 +143,12 @@ def main():
             val_m = ""
             last = gen == args.gens - 1 or bool(args.budget and tune_eps >= args.budget)   # also validate the last generation
             if (gen + 1) % args.val_every == 0 or last:
-                Rv = evaluate(np.vstack([eng.mean, x0]), args.val_eps, seeds.valid_seed())
-                val_c, val_m = float(Rv[0].mean()), float(Rv[1].mean())
-                val_m0 = val_m
+                if val_m0 is None:
+                    # M0 on the validation seeds, computed once: the same network on the same seeds gives the same
+                    # episodes, so re-evaluating it at every checkpoint (as before 2026-12-08) only cost time.
+                    val_m0 = float(evaluate(x0[None], args.val_eps, seeds.valid_seed())[0].mean())
+                val_c = float(evaluate(eng.mean[None], args.val_eps, seeds.valid_seed())[0].mean())
+                val_m = val_m0
                 if val_c > best_val:
                     best_val, best_val_x, best_val_gen = val_c, eng.mean.copy(), gen
             m = to_mags(eng.mean)

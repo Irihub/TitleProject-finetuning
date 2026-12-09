@@ -15,6 +15,8 @@ Evaluation only: it trains nothing. Cost: (#ranks x #seeds) x --eps episodes per
   python3 python/tools/select_networks.py                       # print the table, write configs/selection/
   python3 python/tools/select_networks.py --write               # ... and store rank + seeds in configs/networks.json
   python3 python/tools/select_networks.py --tasks disc_mc --run-key <new_run_key> --write   # a new network family
+  python3 python/tools/select_networks.py --tasks acrobot --run-key acrobot_small_rate_argmax_discrete \
+          --weight-vals 0.5,1,1.5,2,2.5,3 --write        # a family evolved with another shared-weight list
 
 Outputs: configs/selection/<task>.csv (one row per network) and <task>.json (rank summary).
 """
@@ -44,6 +46,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--tasks", default="car,disc_mc,acrobot")
     ap.add_argument("--run-key", default=None, help="override the registry's run_key (one task only)")
+    ap.add_argument("--weight-vals", default=None,
+                    help="the shared-weight list the family was evolved with, if it is not the task's compiled "
+                         "WEIGHT_VALS (acrobot *_discrete: 0.5,1,1.5,2,2.5,3). With --run-key and without this "
+                         "option the compiled list is used.")
     ap.add_argument("--eps", type=int, default=200, help="episodes per network")
     ap.add_argument("--reward", default="original", choices=["original", "shaped"])
     ap.add_argument("--threads", type=int, default=16)
@@ -61,16 +67,21 @@ def main():
         entry = dict(raw[task])
         if a.run_key:
             entry["run_key"] = a.run_key
+            entry.pop("weight_vals", None)                 # a weight list belongs to its family
+        if a.weight_vals:
+            entry["weight_vals"] = [float(x) for x in a.weight_vals.split(",")]
+        wv = entry.get("weight_vals")
         rk = entry["run_key"]
         nets = list_phase3_networks(rk, entry)
         if not nets:
             sys.exit(f"{task}: no phase-3 networks found for run_key {rk}")
-        print(f"\n== {task} ({rk}): {len(nets)} networks, {a.eps} episodes each, {a.reward} reward", flush=True)
+        print(f"\n== {task} ({rk}): {len(nets)} networks, {a.eps} episodes each, {a.reward} reward"
+              + (f", weight list {wv}" if wv else ""), flush=True)
         rows = []
         for r, s in nets:
             p = network_paths(rk, r, s, entry)
             t0 = time.perf_counter()
-            with EvalServer(task, p["net"], entry["base"], p["override"], p["wi"], a.threads) as srv:
+            with EvalServer(task, p["net"], entry["base"], p["override"], p["wi"], a.threads, weight_vals=wv) as srv:
                 R = srv.shared([srv.shared_weight], a.eps, seeds.select_seed())[col][0]
                 eps_s = srv.episodes_per_second()
                 rows.append({"task": task, "run_key": rk, "rank": r, "seed": s, "wi": p["wi"],
@@ -97,7 +108,7 @@ def main():
         for r, d in ranks.items():
             print(f"  {r:6d} {d['n_seeds']:5d} {d['mean_over_seeds']:16.2f} {d['se_over_seeds']:8.2f} "
                   f"{d['min']:9.2f} {d['max']:9.2f}{'   <- selected' if r == best else ''}")
-        summary = {"task": task, "run_key": rk, "selected_rank": best, "eps_per_network": a.eps,
+        summary = {"task": task, "run_key": rk, "weight_vals": wv, "selected_rank": best, "eps_per_network": a.eps,
                    "base_seed": seeds.select_seed(), "reward": a.reward, "date": time.strftime("%Y-%m-%d"),
                    "ranks": {str(r): d for r, d in ranks.items()},
                    "episodes_per_s_per_thread": float(np.mean([x["episodes_per_s"] / x["threads"]
@@ -105,6 +116,10 @@ def main():
         (sel_dir / f"{task}.json").write_text(json.dumps(summary, indent=1))
         if a.write:
             raw[task]["run_key"] = rk
+            if wv:
+                raw[task]["weight_vals"] = wv
+            else:
+                raw[task].pop("weight_vals", None)
             raw[task]["rank"] = best
             raw[task]["seeds"] = ranks[best]["seeds"]
             raw[task]["selection"] = f"configs/selection/{task}.json"

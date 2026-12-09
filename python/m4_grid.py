@@ -25,8 +25,10 @@ Grouping (--grouping):
 --samples groupings are drawn (Gadikar: 2-5, best kept), seeded by --rep.
 
 Selection protocol:
-  1. Screen. Every (grouping, tuple) is evaluated on --screen-eps common
-     episodes. Diagonal tuples (u,...,u) are the plain shared-weight networks;
+  1. Screen. Every (grouping, tuple) is evaluated on the same common episodes:
+     --screen-eps of them, or, with --budget B (the definitive runs and Optuna; the
+     same episode budget as M1/M2), (B - confirmation episodes) // candidates.
+     Diagonal tuples (u,...,u) are the plain shared-weight networks;
      they are the same for every grouping, so they are evaluated once.
   2. Confirm. The --top best non-diagonal candidates, the 2 best diagonals and
      M0 are re-evaluated on --confirm-eps FRESH episodes. This avoids picking a
@@ -103,7 +105,11 @@ def main():
     ap.add_argument("--include-zero", action="store_true", help="hw grid: allow level 0 (group off)")
     ap.add_argument("--level-step", type=int, default=1,
                     help="hw grid: keep every s-th level (coarse grid; SpiNNaker 2 uses 2). L0 must be a multiple of s")
-    ap.add_argument("--screen-eps", type=int, default=20)
+    ap.add_argument("--budget", type=int, default=None,
+                    help="episode budget for screening + confirmation (as M1/M2's tuning budget). The screening "
+                         "episodes per candidate are then (budget - confirmation) // candidates, and --screen-eps "
+                         "is ignored. The hold-out is outside the budget, as for every method.")
+    ap.add_argument("--screen-eps", type=int, default=20, help="screening episodes per candidate (without --budget)")
     ap.add_argument("--top", type=int, default=5, help="non-diagonal candidates sent to confirmation")
     ap.add_argument("--confirm-eps", type=int, default=100)
     ap.add_argument("--pilot", action="store_true", help="use the pilot tuning and hold-out seed ranges")
@@ -157,8 +163,18 @@ def main():
             return U[np.array(t)][groupings[s] if s >= 0 else g0]
 
         M = np.vstack([mags_of(s, t) for s, t in cands])
+        n_confirm = min(2, len(diag)) + min(args.top, len(offdiag)) + 1          # 2 diagonals + top + M0
+        if args.budget is not None:
+            # Same episode budget as M1/M2: screening + confirmation must fit in it. The screening
+            # episodes per candidate are what is left after confirmation, split evenly (rounded down).
+            left = args.budget - n_confirm * args.confirm_eps
+            args.screen_eps = left // len(cands)
+            if args.screen_eps < 1:
+                ap.error(f"--budget {args.budget} is too small: confirmation takes {n_confirm} x "
+                         f"{args.confirm_eps} episodes and {len(cands)} candidates need >= 1 screening episode each")
         print(f"[M4] task={args.task} grid={args.grid} U={np.round(U, 4).tolist()} k={args.k} "
               f"grouping={args.grouping} samples={args.samples} candidates={len(cands)} "
+              f"screen_eps={args.screen_eps}" + (f" (budget {args.budget})" if args.budget is not None else "") + " "
               f"group sizes={[np.bincount(g, minlength=args.k).tolist() for g in groupings]} "
               f"threads={srv.threads}", flush=True)
 
@@ -222,7 +238,7 @@ def main():
             "n_candidates": len(cands), "selected_m4": label(i_m4), "selected_best_diag": label(i_d),
             "confirm": confirm_rows, "confirm_m0": conf_m0, "holdout": hold,
             "episodes": {"screen": len(cands) * args.screen_eps, "confirm": len(Mc) * args.confirm_eps,
-                         "hold": 3 * args.hold_eps},
+                         "hold": 3 * args.hold_eps, "budget": args.budget},
             "wall_seconds_screen": screen_s, "wall_seconds_total": time.perf_counter() - t_start,
             "server_threads": srv.threads, "server_episodes_per_second": srv.episodes_per_second(),
         }

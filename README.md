@@ -19,6 +19,7 @@ All new code for the title project lives here. `../og-wann-cpp` and `../snn-simu
 | `python/ftlib/ttest.py` | One-sided paired t-test, ported from `main_car_odin_finetune.cpp` (no scipy) |
 | `python/m3_quantize.py` | **M3**: behaviour-matching quantization of an M1 result, compared against round-to-nearest (RTN) |
 | `python/m4_grid.py` | **M4 / M4-HW**: post-hoc multi-weight WANN (k weight groups, exhaustive tuple grid) |
+| `python/m4_catcma.py` | **M4-CatCMA** (hardware stage only): grouping and k level values searched together by CatCMA; k tuned by Optuna |
 | `python/ftlib/quant.py` | Emulated hardware grids (b-bit levels × Δ, RTN, floor/ceil); shared with M2 / M4-HW |
 | `python/ftlib/stats.py` | Statistics without scipy: exact Wilcoxon (two- and one-sided), Friedman (permutation p), Holm, hierarchical bootstrap, TOST equivalence |
 | `python/report.py` | Tables, figures and the network-level statistics of the proposal for one results root |
@@ -125,10 +126,12 @@ Recorder check: each `record_<task>.inc` is a copy of that task's `runEpisode()`
 
 ```bash
 python3 python/m4_grid.py --task car --grid hw --bits 3 --l0 4 --k 3 --rep 0 \
-    --screen-eps 200 --confirm-eps 300 --hold-eps 500
+    --budget 200000 --confirm-eps 100 --hold-eps 500
 python3 python/run_batch.py --method m4 --tasks car,disc_mc,acrobot --m4-grids wann,hw --m4-k 3 \
-    --reps 0-4 --parallel 4 --threads 8 -- --screen-eps 200 --confirm-eps 300 --hold-eps 500
+    --reps 0-4 --parallel 4 --threads 8 -- --budget 200000 --confirm-eps 100 --hold-eps 500
 ```
+
+**Budget (2026-12-08, user decision).** M4 gets the same episode budget as M1/M2 (`--budget`, 200k in the definitive runs, 10k in Optuna). Screening + confirmation must fit in it: the confirmation takes (2 + `--top` + 1) × `--confirm-eps`, and the screening episodes per candidate are what is left divided by the number of candidates (rounded down). `--screen-eps` is only used without `--budget` (pilots). With a fixed budget, more groupings (`--samples`) or a larger `--top` mean fewer screening episodes per candidate, so Optuna tunes those two (and `--include-zero` for hw), not the screening episodes.
 
 The topology stays frozen. The connections are split into k groups, and synapse e gets u_{g(e)}, so there is still one weight per synapse. Every k-tuple of U^k is evaluated.
 
@@ -143,7 +146,7 @@ The topology stays frozen. The connections are split into k groups, and synapse 
 - `--samples` groupings are drawn per rep.
 
 **Selection:**
-1. Screen every candidate on `--screen-eps` common episodes. Diagonal tuples are the plain shared-weight nets and are evaluated once.
+1. Screen every candidate on the same common episodes (from `--budget`, or `--screen-eps`). Diagonal tuples are the plain shared-weight nets and are evaluated once.
 2. Re-evaluate `--top` off-diagonal candidates, the 2 best diagonals and M0 on fresh seeds.
 3. M4 = the best confirmed candidate (it may be a diagonal, which would mean grouping did not help); best_diag = the best re-selected shared weight.
 4. Paired hold-out of M0, M4 and best_diag.
@@ -151,6 +154,26 @@ The topology stays frozen. The connections are split into k groups, and synapse 
 **Cost:**
 - Candidates = |U| + samples × (|U|^k − |U|). For k = 3 (the proposal, since 2026-11-30) that is 6 + samples × 210 (wann), 7 + samples × 336 (ODIN hw) or 15 + samples × 3360 (SpiNNaker2 hw); k = 2 gave 96 (wann) or 133 (ODIN hw) with 3 samples.
 - For k = 3 with the hw grid: 1,015 candidates. On car with a 200-episode screen that is ≈ 203k episodes, ≈ 30 min.
+
+## Run M4-CatCMA (second M4 engine: learned grouping, hardware stage only; added 2026-12-08)
+
+`python/m4_catcma.py`. Same network model as `m4_grid.py` (k shared values, one weight per synapse, signs fixed, source grouping), but the grouping is **searched** instead of drawn at random: one CatCMA run (Hamano et al., GECCO 2024; class `cmaes.CatCMA`, which keeps a minimum probability on every group) optimises the group of every source neuron (categorical, k options each) together with the k values.
+
+**Hardware stage only, k not fixed (user decision 2026-12-08).** M1 already covers full precision, so M4-CatCMA runs only on the hardware levels. No k is fixed in advance: the Optuna study `m4:catcma_hw` tunes k from 2 up to the number of levels (8 on ODIN, 16 on SpiNNaker 2), per task and target, and the definitive runs use that k (`run_batch.py --catcma-k car=…,disc_mc=…`). M4-grid stays at k = 3. `--grid wann` still works but is not part of the proposal.
+
+```bash
+python3 python/m4_catcma.py --task car --grid hw --bits 3 --l0 4 --k 5 --rep 0 --budget 200000 --gens 10000
+python3 python/run_batch.py --method m4 --tasks car --m4-grids catcma_hw --target odin --catcma-k car=5 \
+    --net-seeds all --reps 0-9 --parallel 8 --threads 8 -- --budget 200000 --gens 10000 --eps 10
+```
+
+- **Values.** `--grid wann`: continuous, in log-weight space with M1's bounds; `--sigma0` in log units (default 0.35). `--grid hw`: levels 0..2^b−1 (level 0 = group off, as M2), searched as bounded continuous level coordinates and rounded (as CMAwM does); `--sigma0` in levels (default 1.0). SpiNNaker 2 uses the **full** 4-bit grid (no coarse grid: nothing is enumerated).
+- **Why CatCMA and not CatCMAwM (2026-12-08):** without integer variables the two classes use the same updates; they differ only in how they keep values in bounds. CatCMAwM's integer variables have no bound: on a toy problem the mean drifted past the top level without limit (step size → 1e32), and bounding them made it crash. With rounded bounded values, CatCMA solved 5/10 toy seeds, CatCMAwM 3/10, neither crashed.
+- **Start = M0:** the k values start at the trained weight (level L0) and the group probabilities at 1/k, so the first center is the original network.
+- **Loop, budget, checkpoints, hold-out:** as M1/M2. Each generation evaluates λ candidates + the center on K common episodes, and the budget counts (λ+1)·K. λ = 4 + ⌊3 ln(k + #source neurons)⌋ × `--popsize-mult`. Validation is outside the budget. The best uniform network (WANN values or levels) is chosen on validation. Hold-out rows are `M0`, `best_uniform`, `M4_final` and `M4_bestval`.
+- **Outputs:** `results/m4/<task>/netSS/catcmahw<b>b_k<k>_source_rep<r>/`. `weights_*.json` holds the k values, the group of every source neuron and every connection's group and magnitude. `trace.csv` logs the center's values, the group sizes, the mean max group probability (convergence of the grouping) and the effective step size σ·√mean(diag C).
+- **Optuna:** study `m4:catcma_hw` (per target), 40 trials (σ0, K, λ multiplier, k ∈ 2..2^bits). There is no stage-A CatCMA study.
+- **Sizes of the selected networks** (source neurons = categorical variables): car 13–41, Mountain Car 8–34, acrobot 39–103.
 
 **M0** needs no code of its own. It is the `M0_shared` row of every hold-out table, i.e. the network with its shared weight, evaluated on the same seeds. An optional "M0+" (re-tuning the single scalar continuously) is a 1-D sweep over `SW`.
 
@@ -161,7 +184,11 @@ The topology stays frozen. The connections are split into k groups, and synapse 
 ```bash
 python3 python/tools/select_networks.py --write            # all tasks; evaluation only (~5 min, 16 threads)
 python3 python/tools/select_networks.py --tasks disc_mc --run-key <new_run_key> --write   # a new network family
+python3 python/tools/select_networks.py --tasks acrobot --run-key acrobot_small_rate_argmax_discrete \
+    --weight-vals 0.5,1,1.5,2,2.5,3 --write                 # the acrobot family in use (see below)
 ```
+
+**Only the `_discrete` families are used (Cristóbal, 2026-12-08):** `car_ttfs_first_spike_discrete`, `disc_mc_small_rate_argmax_discrete`, `acrobot_small_rate_argmax_discrete`. The acrobot `_discrete` nets were evolved with the shared-weight list {0.5, 1, 1.5, 2, 2.5, 3}; og-wann-cpp changed acrobot's compiled list to {0.5, 1, 2, 3, 5, 8} on 2026-11-23 (only the list changed in `SnnAcrobotTask` since those nets were trained). So the registry entry has `"weight_vals"`, and `EvalServer` gives the server a copy of each network's override with `alg_weight_vals` added (written to `configs/overrides/<run_key>/`; og-wann-cpp honours it at run time and is not modified). The server must report that list back, or the run stops. The earlier `acrobot_small_first_spike_w8` selection is kept in `configs/selection/superseded/`.
 
 - Every (rank, seed) network is evaluated at its own `.wi` shared weight (M0) on 200 fresh episodes. These come from the SELECT seed range, which is disjoint from every other range.
 - Outputs: `configs/selection/<task>.{csv,json}`. With `--write` it also stores `run_key`, `rank` and `seeds` in `configs/networks.json`. The old `net`/`override`/`wi` keys stay as the single default network.
@@ -173,9 +200,10 @@ python3 python/tools/select_networks.py --tasks disc_mc --run-key <new_run_key> 
 
 **Optuna** (`python/optuna_tune.py`; install with `pip install --user optuna`).
 - A study is one method variant on one task (and one target for stage B).
-- A trial is one hyper-parameter set, run on every network of the selected rank × 10 repetitions with small budgets. For car that is 5k tuning episodes; for Mountain Car and Acrobot, 20k.
+- A trial is one hyper-parameter set, run on every network of the selected rank × 10 repetitions with small budgets: 10k tuning episodes per run for M1, M2 and M4 by default, or `--budget B`. A study folder keeps the setup it was started with: the driver stops if a study's `best.json` shows other fixed arguments (e.g. another budget). Use a new `--results` folder for another budget.
 - The objective is mean(method − M0) over those runs, on 100 objective episodes per candidate.
-- Only each method's knobs are searched; see the file header. What defines the method in the proposal stays fixed (M4: k = 3, source grouping; M3: floor/ceil).
+- λ multiplier ∈ {0.5, 1, 1.5, 2} (× the library default) for M1, M2 and M4-CatCMA (widened 2026-12-08). The guard also compares the search space stored in best.json, so a study made with another space (or before 2026-12-08) stops the driver.
+- Only each method's knobs are searched; see the file header. What defines the method in the proposal stays fixed (M4-grid: k = 3, source grouping; M3: floor/ceil; M4-CatCMA tunes k).
 
 ```bash
 python3 python/optuna_tune.py --estimate                                    # hours per study for P x T threads
