@@ -172,9 +172,17 @@ def main():
             if args.screen_eps < 1:
                 ap.error(f"--budget {args.budget} is too small: confirmation takes {n_confirm} x "
                          f"{args.confirm_eps} episodes and {len(cands)} candidates need >= 1 screening episode each")
+            # What the rounding leaves over goes to the confirmation (2026-12-08): every confirmed network
+            # gets the same extra episodes, so the run uses its budget to within n_confirm - 1 episodes
+            # (before: up to 18 % of a 10k budget was left unused). --confirm-eps is the minimum.
+            args.confirm_eps += (left - args.screen_eps * len(cands)) // n_confirm
+            if max(args.screen_eps, args.confirm_eps) >= seeds.GEN_STRIDE:   # screening = block 0, confirmation = block 1
+                ap.error(f"screening ({args.screen_eps}) and confirmation ({args.confirm_eps}) episodes per "
+                         f"network must stay below {seeds.GEN_STRIDE} (seed block layout)")
         print(f"[M4] task={args.task} grid={args.grid} U={np.round(U, 4).tolist()} k={args.k} "
               f"grouping={args.grouping} samples={args.samples} candidates={len(cands)} "
-              f"screen_eps={args.screen_eps}" + (f" (budget {args.budget})" if args.budget is not None else "") + " "
+              f"screen_eps={args.screen_eps} confirm_eps={args.confirm_eps}"
+              + (f" (budget {args.budget})" if args.budget is not None else "") + " "
               f"group sizes={[np.bincount(g, minlength=args.k).tolist() for g in groupings]} "
               f"threads={srv.threads}", flush=True)
 
@@ -238,7 +246,9 @@ def main():
             "n_candidates": len(cands), "selected_m4": label(i_m4), "selected_best_diag": label(i_d),
             "confirm": confirm_rows, "confirm_m0": conf_m0, "holdout": hold,
             "episodes": {"screen": len(cands) * args.screen_eps, "confirm": len(Mc) * args.confirm_eps,
-                         "hold": 3 * args.hold_eps, "budget": args.budget},
+                         "tune": len(cands) * args.screen_eps + len(Mc) * args.confirm_eps,
+                         "confirm_eps_per_network": args.confirm_eps, "hold": 3 * args.hold_eps,
+                         "budget": args.budget},
             "wall_seconds_screen": screen_s, "wall_seconds_total": time.perf_counter() - t_start,
             "server_threads": srv.threads, "server_episodes_per_second": srv.episodes_per_second(),
         }

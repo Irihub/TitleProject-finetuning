@@ -42,6 +42,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ftlib import seeds                                     # noqa: E402
+from ftlib.budget import budget_exhausted, episodes_this_gen  # noqa: E402
 from ftlib.engines import default_popsize, make_engine                       # noqa: E402
 from ftlib.evaluator import FT_ROOT, EvalServer, resolve_network  # noqa: E402
 from ftlib.stats import paired_summary                      # noqa: E402
@@ -121,7 +122,20 @@ def main():
         best_val, best_val_x, best_val_gen = -np.inf, x0.copy(), -1
         val_m0 = None
         tune_eps = 0
-        gen = 0
+        gens_done, val_gen, last_k = 0, -1, args.eps
+
+        def validate(gen):
+            nonlocal val_m0, best_val, best_val_x, best_val_gen, val_gen
+            if val_m0 is None:
+                # M0 on the validation seeds, computed once: the same network on the same seeds gives the same
+                # episodes, so re-evaluating it at every checkpoint (as before 2026-12-08) only cost time.
+                val_m0 = float(evaluate(x0[None], args.val_eps, seeds.valid_seed())[0].mean())
+            val_c = float(evaluate(eng.mean[None], args.val_eps, seeds.valid_seed())[0].mean())
+            val_gen = gen
+            if val_c > best_val:
+                best_val, best_val_x, best_val_gen = val_c, eng.mean.copy(), gen
+            return val_c, val_m0
+
         for gen in range(args.gens):
             t_gen = time.perf_counter()
             X = eng.ask()
@@ -130,9 +144,13 @@ def main():
             Xp = eng.paired_ask() if hasattr(eng, "paired_ask") else None
             rows = [X] + ([Xp] if Xp is not None else []) + [eng.mean[None, :]]
             batch = np.vstack(rows)                            # offspring | prev top-mu | center
-            R = evaluate(batch, args.eps, seeds.tune_seed(args.rep, gen, args.seed_set))
+            k_gen = episodes_this_gen(args.budget, tune_eps, batch.shape[0], args.eps)   # fewer only at the end
+            if k_gen < 1:
+                break                                          # not even 1 episode each: budget used up
+            R = evaluate(batch, k_gen, seeds.tune_seed(args.rep, gen, args.seed_set))
             fit_all = R.mean(axis=1)
-            tune_eps += batch.shape[0] * args.eps
+            tune_eps += batch.shape[0] * k_gen
+            gens_done, last_k = gen + 1, k_gen
             fit = np.concatenate([fit_all[:lam], fit_all[-1:]])   # offspring + center (for the trace)
             if Xp is not None:
                 eng.tell(X, -fit_all[:lam], loss_center=-fit_all[-1], loss_prev_now=-fit_all[lam:-1])
@@ -141,16 +159,10 @@ def main():
 
             val_c = ""
             val_m = ""
-            last = gen == args.gens - 1 or bool(args.budget and tune_eps >= args.budget)   # also validate the last generation
+            # also validate the last generation (the next one would not fit, or this one was shortened)
+            last = gen == args.gens - 1 or budget_exhausted(args.budget, tune_eps, batch.shape[0])
             if (gen + 1) % args.val_every == 0 or last:
-                if val_m0 is None:
-                    # M0 on the validation seeds, computed once: the same network on the same seeds gives the same
-                    # episodes, so re-evaluating it at every checkpoint (as before 2026-12-08) only cost time.
-                    val_m0 = float(evaluate(x0[None], args.val_eps, seeds.valid_seed())[0].mean())
-                val_c = float(evaluate(eng.mean[None], args.val_eps, seeds.valid_seed())[0].mean())
-                val_m = val_m0
-                if val_c > best_val:
-                    best_val, best_val_x, best_val_gen = val_c, eng.mean.copy(), gen
+                val_c, val_m = validate(gen)
             m = to_mags(eng.mean)
             gen_s = time.perf_counter() - t_gen
             trace.writerow([gen, tune_eps, round(time.perf_counter() - t_start, 3), round(gen_s, 3),
@@ -158,10 +170,13 @@ def main():
                             m.min(), np.median(m), m.max(), int(np.sum(m <= args.w_min * 1.0001))])
             trace_f.flush()
             vs = f"  val center={val_c:.2f} m0={val_m:.2f}" if val_c != "" else ""
+            ks = f"  K={k_gen}" if k_gen != args.eps else ""
             print(f"gen {gen:4d}  center={fit[-1]:9.2f}  pop mean={fit[:-1].mean():9.2f} "
-                  f"best={fit[:-1].max():9.2f}  sigma={eng.sigma:.3f}  {gen_s:6.2f}s{vs}", flush=True)
-            if args.budget and tune_eps >= args.budget:
+                  f"best={fit[:-1].max():9.2f}  sigma={eng.sigma:.3f}{ks}  {gen_s:6.2f}s{vs}", flush=True)
+            if last:
                 break
+        if gens_done and val_gen != gens_done - 1:            # e.g. the next generation's batch was larger
+            validate(gens_done - 1)
         trace_f.close()
         tune_wall = time.perf_counter() - t_start
 
@@ -182,7 +197,7 @@ def main():
         eps_s = srv.episodes_per_second()
         summary = {
             **meta, "args": vars(args), "n_conn": n, "lambda": eng.lam, "w_max": w_max,
-            "generations_run": gen + 1, "tune_episodes": tune_eps,
+            "generations_run": gens_done, "tune_episodes": tune_eps, "last_gen_eps": last_k,
             "total_episodes_incl_val_hold": srv.stats.episodes,
             "wall_seconds_total": time.perf_counter() - t_start, "wall_seconds_tuning": tune_wall,
             "server_threads": srv.threads, "server_episodes_per_second": eps_s,
