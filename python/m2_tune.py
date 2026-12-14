@@ -14,6 +14,14 @@ Engines:
            margin = 1/(n*lambda), sigma0 = --sigma0 levels (default 1).
            Each generation evaluates lambda offspring plus the rounded mean
            ("center") on the same K fresh seeds.
+  cat      Categorical search over the same levels (added 2026-12-14): CatCMA with Margin (Hamano et al.,
+           GECCO 2025; `cmaes` >= 0.12, class CatCMAwM) with categorical variables only. Every connection is
+           one categorical variable whose 2^b categories are the hardware levels, so, unlike cmawm, the
+           search assumes NO order between levels (a level's neighbours are not treated as similar).
+           Start = M0: each connection's distribution puts 1 - --p-change on level l0 and spreads
+           --p-change evenly over the other levels (level 0 included). The center is each connection's
+           most probable level. lambda = library default 4+3ln n (x --popsize-mult); the categorical
+           margin is the library's fixed formula. Same loop, budget and checkpoints as cmawm.
   oneplus  (1+lambda), a Python port of og-wann-cpp's wann_car_odin_finetune
            with the same defaults:
              - lambda 16; each child changes 1 + Geometric(0.5) synapses, up
@@ -99,6 +107,47 @@ class CMAwMEngine:
                 "mean": self.opt._cma._mean.tolist()}
 
 
+class CatEngine:
+    """Every connection = one categorical variable over the levels 0..top (CatCMAwM, categorical part only)."""
+
+    def __init__(self, lv0, top, p_change, popsize, seed):
+        from cmaes import CatCMAwM
+        n, K = len(lv0), top + 1
+        if not 0.0 < p_change < 1.0 - 1.0 / K:
+            raise ValueError(f"--p-change must be in (0, {1 - 1 / K:.3f}) so that level l0 stays the most probable")
+        q0 = np.full((n, K), p_change / (K - 1))
+        q0[np.arange(n), np.asarray(lv0, dtype=int)] = 1.0 - p_change
+        self.top = top
+        self.opt = CatCMAwM(c_space=[K] * n, population_size=popsize, cat_param=q0, seed=seed)
+        self.lam = self.opt.population_size
+        self._sols = None
+
+    def ask(self) -> np.ndarray:
+        self._sols = [self.opt.ask() for _ in range(self.lam)]
+        return np.array([np.argmax(s.c, axis=1) for s in self._sols], dtype=int)   # one-hot -> level
+
+    def tell(self, loss: np.ndarray):
+        self.opt.tell([(s, float(v)) for s, v in zip(self._sols, loss)])
+
+    @property
+    def q(self) -> np.ndarray:
+        return self.opt._q[:, :self.top + 1]
+
+    @property
+    def center(self) -> np.ndarray:
+        return np.argmax(self.q, axis=1).astype(int)
+
+    @property
+    def sigma(self) -> float:
+        """Spread: mean probability that a sample takes another level than the connection's most probable one
+        (logged in the 'sigma' column; starts at --p-change, shrinks as the distribution concentrates)."""
+        return float(np.mean(1.0 - self.q.max(axis=1)))
+
+    def state(self) -> dict:
+        return {"spread": self.sigma, "lambda": self.lam, "generation": int(self.opt.generation),
+                "margin": float(np.min(self.opt._qmin)), "max_prob": np.round(self.q.max(axis=1), 4).tolist()}
+
+
 def mutate(rng, lv: np.ndarray, top: int, max_mut: int) -> np.ndarray:
     """Same mutation as wann_car_odin_finetune (levels = top+1)."""
     lv = lv.copy()
@@ -126,7 +175,7 @@ def mutate(rng, lv: np.ndarray, top: int, max_mut: int) -> np.ndarray:
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--task", required=True, choices=["car", "disc_mc", "acrobot"])
-    ap.add_argument("--engine", default="cmawm", choices=["cmawm", "oneplus"])
+    ap.add_argument("--engine", default="cmawm", choices=["cmawm", "cat", "oneplus"])
     ap.add_argument("--rep", type=int, default=0)
     ap.add_argument("--bits", type=int, default=3)
     ap.add_argument("--l0", type=int, default=4, help="level equal to the trained shared weight")
@@ -139,7 +188,10 @@ def main():
     ap.add_argument("--margin", type=float, default=None, help="cmawm: margin (default 1/(n*lambda))")
     ap.add_argument("--margin-mult", type=float, default=1.0, help="cmawm: margin = mult/(n*lambda) if --margin is not given")
     ap.add_argument("--popsize-mult", type=float, default=1.0,
-                    help="cmawm: lambda = round(mult x (4+3ln n)) when --popsize is not given")
+                    help="cmawm, cat: lambda = round(mult x (4+3ln n)) when --popsize is not given")
+    ap.add_argument("--p-change", type=float, default=0.1,
+                    help="cat: initial probability that a connection samples a level other than l0 (spread "
+                         "evenly over the other levels); the role sigma0 has in cmawm")
     ap.add_argument("--max-mut", type=int, default=3, help="oneplus")
     ap.add_argument("--confirm-eps", type=int, default=10, help="oneplus")
     ap.add_argument("--confirm-top", type=int, default=2, help="oneplus")
@@ -192,6 +244,10 @@ def main():
             lam_c = args.popsize or (max(2, round(args.popsize_mult * default_popsize(n))) if args.popsize_mult != 1 else default_popsize(n))
             margin = args.margin if args.margin is not None else (args.margin_mult / (n * lam_c) if args.margin_mult != 1 else None)
             eng = CMAwMEngine(lv0.astype(float), args.sigma0, top, lam_c, args.rep, margin)
+            lam = eng.lam
+        elif args.engine == "cat":
+            lam_c = args.popsize or (max(2, round(args.popsize_mult * default_popsize(n))) if args.popsize_mult != 1 else None)
+            eng = CatEngine(lv0, top, args.p_change, lam_c, args.rep)
             lam = eng.lam
         else:
             eng = None

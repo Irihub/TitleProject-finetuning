@@ -84,7 +84,7 @@ INK, INK2, MUTED, GRID, SURF = "#0b0b0b", "#52514e", "#8a8984", "#e6e5e1", "#fcf
 FAMILY_COLOR = {"Baseline": "#8a8984", "M1": "#2a78d6", "RTN": "#eb6834", "M3": "#1baf7a",
                 "M2": "#6250d6", "M4": "#e87ba4"}
 ENGINE_COLOR = {"cmaes": "#2a78d6", "slres": "#eb6834", "slres_paired": "#1baf7a",
-                "cmawm": "#6250d6", "oneplus": "#e87ba4"}
+                "cmawm": "#6250d6", "oneplus": "#e87ba4", "cat": "#eb6834"}
 
 plt.rcParams.update({
     "figure.facecolor": SURF, "axes.facecolor": SURF, "savefig.facecolor": SURF,

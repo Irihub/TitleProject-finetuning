@@ -16,7 +16,7 @@ calibration seeds of block r. The source is --m3-source (default: the best-valid
 checkpoint, results/m1/{task}/{engine}_rep{rep}/weights_bestval.json):
   python3 python/run_batch.py --method m3 --tasks car,disc_mc --engines cmaes --reps 0-4       --parallel 4 --threads 8 -- --bits 3 --calib-eps 20 --hold-eps 500
 
---method m2: hardware-precision search; --engines cmawm,oneplus; --sigma0 is in LEVELS (cmawm):
+--method m2: hardware-precision search; --engines cmawm,cat,oneplus; --sigma0 is in LEVELS (cmawm; cat takes -- --p-change):
   python3 python/run_batch.py --method m2 --tasks car,disc_mc --engines cmawm,oneplus --reps 0-4       --parallel 4 --threads 16 --sigma0 car=1.0,disc_mc=0.3 -- --budget 200000 --gens 100000
 
 --method m4: the multi-weight grid, per (task, grid, rep); --engines is ignored:
@@ -90,8 +90,9 @@ def parse_map(s: str | None) -> dict:
     return dict(kv.split("=") for kv in s.split(","))
 
 
-def main():
-    argv = sys.argv[1:]
+def build_jobs(argv: list[str], quiet: bool = False):
+    """Parse a run_batch command line (without the program name) and return (args, results root,
+    [(out_dir, cmd)]) for the runs not yet complete. Used by main() and tools/final_runs.py."""
     extra = []
     if "--" in argv:
         i = argv.index("--")
@@ -192,10 +193,15 @@ def main():
         if ns is not None:
             cmd += ["--net-seed", str(ns)]
         if run_complete(out):                     # a run damaged by a power cut is re-done
-            print(f"skip (done): {out}")
+            if not quiet:
+                print(f"skip (done): {out}")
             continue
         jobs.append((out, cmd + extra))
+    return a, RES, jobs
 
+
+def main():
+    a, RES, jobs = build_jobs(sys.argv[1:])
     print(f"{len(jobs)} runs, {a.parallel} in parallel x {a.threads} threads "
           f"= ~{a.parallel * a.threads} hardware threads")
     if a.dry_run:

@@ -15,7 +15,7 @@ All new code for the title project lives here. `../og-wann-cpp` and `../snn-simu
 | `python/run_batch.py` | Runs many M1 runs (tasks × engines × reps), P at a time with T threads each; resumable |
 | `python/ftlib/seeds.py` | Disjoint episode-seed ranges: tune, validation, hold-out, pilot |
 | `python/m1_tune.py` | **M1**: per-synapse continuous tuning in log-weight space |
-| `python/m2_tune.py` | **M2**: per-synapse search directly on hardware levels: CMA-ES with Margin (`cmawm`), or the (1+λ) port of `wann_car_odin_finetune` (`oneplus`) |
+| `python/m2_tune.py` | **M2**: per-synapse search directly on hardware levels: CMA-ES with Margin (`cmawm`), the categorical search CatCMAwM (`cat`, added 2026-12-14), or the (1+λ) port of `wann_car_odin_finetune` (`oneplus`) |
 | `python/ftlib/ttest.py` | One-sided paired t-test, ported from `main_car_odin_finetune.cpp` (no scipy) |
 | `python/m3_quantize.py` | **M3**: behaviour-matching quantization of an M1 result, compared against round-to-nearest (RTN) |
 | `python/m4_grid.py` | **M4 / M4-HW**: post-hoc multi-weight WANN (k weight groups, exhaustive tuple grid) |
@@ -24,6 +24,7 @@ All new code for the title project lives here. `../og-wann-cpp` and `../snn-simu
 | `python/ftlib/stats.py` | Statistics without scipy: exact Wilcoxon (two- and one-sided), Friedman (permutation p), Holm, hierarchical bootstrap, TOST equivalence |
 | `python/report.py` | Tables, figures and the network-level statistics of the proposal for one results root |
 | `python/tools/power_analysis.py` | Simulated power of the per-network Wilcoxon test: repetitions per network needed |
+| `python/tools/final_runs.py` | Definitive runs (200k) with the best Optuna parameters of every study, in one stoppable pool; `--dry-run` prints the plan and an estimate |
 | `python/tools/plateau_probe.py` | Measures how often perturbed networks give bit-identical episodes (used to choose σ0) |
 | `results/` | Run outputs (`results/m1/<task>/<engine>_rep<r>/`, `results/m3/<task>/<source>_<bits>b_rep<r>/`) |
 
@@ -83,12 +84,16 @@ This emulates the **weight grid only**. The other differences between each chip 
 ```bash
 python3 python/m2_tune.py --task car --engine cmawm --sigma0 1.0 --rep 0 --budget 200000 --gens 100000 --hold-eps 500
 python3 python/m2_tune.py --task car --engine oneplus --confirm-eps 100 --rep 0 --budget 200000 --gens 100000 --hold-eps 500
-python3 python/run_batch.py --method m2 --tasks car,disc_mc,acrobot --engines cmawm,oneplus --reps 0-4 \
+python3 python/run_batch.py --method m2 --tasks car,disc_mc,acrobot --engines cmawm,cat,oneplus --reps 0-4 \
     --parallel 4 --threads 16 --sigma0 car=1.0,disc_mc=0.3,acrobot=1.0 -- --budget 200000 --gens 100000
 ```
 
 - **Search space:** one level 0..2^b−1 per synapse (ODIN 0..7; 0 = off), magnitude = level·Δ with Δ = w0/`--l0` (default 4). The start, every synapse at level 4, is exactly M0.
 - **`cmawm` engine:** CMA-ES with Margin (`cmaes.CMAwM`), with λ = 4+⌊3 ln n⌋ and margin = 1/(nλ). `--sigma0` is in levels. Each generation evaluates λ offspring plus the rounded mean on K common fresh seeds.
+- **`cat` engine (2026-12-14):** CatCMA with Margin (`cmaes.CatCMAwM`, Hamano et al. GECCO 2025; `cmaes` ≥ 0.12) with categorical variables only: each synapse is one categorical variable whose categories are the hardware levels, so the search assumes **no order** between levels, unlike `cmawm`. Same search space, loop, budget and checkpoints as `cmawm`.
+  - Start = M0: each synapse puts 1 − `--p-change` on level L0 and spreads `--p-change` evenly over the other levels (level 0 included). `--p-change` plays σ0's role (default 0.1; Optuna 0.01–0.5, log scale).
+  - λ = 4+⌊3 ln n⌋ × `--popsize-mult`; the categorical margin is the library's fixed formula. The center is each synapse's most probable level. The trace's `sigma` column holds the spread (mean probability of sampling another level than the most probable one).
+  - Why: it is the proposal's hardware-stage counterpart of `cmawm` on exactly the same space, so the pair tests whether using the order of the levels helps (spiking thresholds can make neighbouring levels behave very differently).
 - **`oneplus` engine:** the (1+λ) of `wann_car_odin_finetune` with the same defaults.
   - λ = 16 and 1–3 mutations per child.
   - The top-2 screened children are confirmed with a one-sided paired t-test at p < α/k, plus a minimum effect.
@@ -235,6 +240,13 @@ python3 python/report.py --results results_pilot                     # rebuild t
 python3 python/report.py --results results --full-nets 11 --full-reps 10
 python3 python/report.py --results results_optuna --optuna --out results_optuna/report   # best Optuna trials
 python3 python/tools/power_analysis.py --results results_optuna --optuna  # repetitions per network
+```
+
+Definitive runs with the best Optuna parameters, for exactly the studies of the Optuna root (M3 starts after M1):
+```bash
+python3 python/tools/final_runs.py --optuna results_optuna_10k --dry-run              # plan + estimate
+nohup python3 python/tools/final_runs.py --optuna results_optuna_10k --reps 0-5 --parallel 55 --threads 6 > final_runs.log 2>&1 &
+python3 python/tools/power_analysis.py --results results                             # re-estimate r after 6 reps
 ```
 
 `report.py` writes `<results>/report/` (or `--out`):

@@ -9,7 +9,10 @@ Trial objective = mean over those runs of mean(method - M0) on the trial's evalu
 
 Studies (--studies, comma-separated; 'all' = every one, in this order):
   m1:cmaes  m1:slres  m1:slres_paired  m4:wann               stage A (full precision)
-  m2:cmawm  m3:cmaes  m4:hw  m4:catcma_hw                    stage B, once per --targets (odin, spinnaker2)
+  m2:cmawm  m2:cat  m3:cmaes  m4:hw  m4:catcma_hw            stage B, once per --targets (odin, spinnaker2)
+  m2:cat = categorical search over the hardware levels (CatCMAwM, one categorical variable per connection,
+  no order between levels; added 2026-12-14, the hardware-stage method of the proposal next to m2:cmawm).
+  m4:wann, m4:hw and m4:catcma_hw are kept as extra studies (not in the proposal; user decision 2026-12-14).
   m4:catcma_hw = M4-CatCMA (m4_catcma.py), hardware stage only (user decision 2026-12-08): grouping and
   the k level values searched together on the full level grid; k itself is tuned (2 .. 2^bits).
   m3:<engine> quantizes, for every (network, rep), the M1 result of the BEST trial of study m1:<engine>,
@@ -21,13 +24,15 @@ proposal stays fixed (M4-grid: three shared weights, grouped by source neuron; M
   m1    sigma0 (log-uniform), K = episodes per candidate, lambda multiplier {0.5, 1, 1.5, 2};
         slres and slres_paired also q*
   m2    sigma0 in levels, K, lambda multiplier, margin multiplier
+  m2 cat  p_change (log-uniform 0.01-0.5: initial probability of leaving the trained level), K,
+          lambda multiplier (the categorical margin is the library's fixed formula)
   m3    calibration episodes                                     (grid: each value once)
   m4    random groupings tried, candidates confirmed; hw also "level 0 allowed". M4 has the same episode
         budget as M1/M2 (screening + confirmation); the screening episodes per candidate follow from it.
   m4 catcma_hw  sigma0 (M2's range, levels), K, lambda multiplier, k = number of distinct levels
                 (integer 2 .. 2^bits: 8 on ODIN, 16 on SpiNNaker 2; source grouping fixed)
 Trials per study: 10 x d (d = tuned hyper-parameters; Loeppky, Sacks & Welch 2009), sampled with TPE:
-  m1:cmaes 30, m1:slres 40, m1:slres_paired 40, m2:cmawm 40, m4:wann 20, m4:hw 30, m4:catcma_hw 40;
+  m1:cmaes 30, m1:slres 40, m1:slres_paired 40, m2:cmawm 40, m2:cat 30, m4:wann 20, m4:hw 30, m4:catcma_hw 40;
   m3 runs its 5-value grid once.
   slres_paired is SLR-ES with our paired success rule; its re-evaluations count towards the budget.
 Tuning budget per run: 10,000 episodes for every task and for M1, M2 and M4 (5 % of the definitive 200,000);
@@ -88,7 +93,7 @@ from ftlib.runs import run_complete  # noqa: E402
 # (7^3 tuples, as for ODIN) instead of 15^3 (user decision 2026-12-03; the full grid may be run later).
 TARGETS = {"odin": {"bits": 3, "l0": 4, "m4_step": 1}, "spinnaker2": {"bits": 4, "l0": 8, "m4_step": 2}}
 STAGE_A = ["m1:cmaes", "m1:slres", "m1:slres_paired", "m4:wann"]
-STAGE_B = ["m2:cmawm", "m3:cmaes", "m4:hw", "m4:catcma_hw"]
+STAGE_B = ["m2:cmawm", "m2:cat", "m3:cmaes", "m4:hw", "m4:catcma_hw"]
 
 # Small per-trial budgets ("small trials in terms of episodes"). Per run, per task.
 # --budget overrides the M1/M2/M4 budget of every task (e.g. 20000).
@@ -113,6 +118,8 @@ TRIALS_PER_HP = 10
 def n_hparams(method: str, variant: str) -> int:
     if method == "m4" and variant == "catcma_hw":
         return 4                                   # sigma0, K, lambda multiplier, k
+    if method == "m2" and variant == "cat":
+        return 3                                   # p_change, K, lambda multiplier
     return {"m1": 4 if variant.startswith("slres") else 3, "m2": 4, "m3": 1,
             "m4": 3 if variant == "hw" else 2}[method]
 
@@ -130,6 +137,12 @@ def space(trial, method: str, variant: str, task: str, target: str | None) -> di
         if variant.startswith("slres"):
             p["slres_qstar"] = trial.suggest_float("slres_qstar", 0.05, 0.5)
         return p
+    if method == "m2" and variant == "cat":
+        # p_change plays sigma0's role: how far from M0 the search starts. 0.01 is about the library's margin
+        # floor (about 1 % of the mass off the mode for ~40 connections); 0.5 = half the connections leave M0.
+        return {"p_change": trial.suggest_float("p_change", 0.01, 0.5, log=True),
+                "eps": trial.suggest_categorical("eps", [5, 10, 20]),
+                "popsize_mult": trial.suggest_categorical("popsize_mult", LAMBDA_MULTS)}
     if method == "m2":
         s = TARGETS[target]["l0"] / 4.0          # SpiNNaker 2 levels are half as wide as ODIN's
         return {"sigma0": trial.suggest_float("sigma0", 0.1 * s, 2.0 * s, log=True),
@@ -572,7 +585,7 @@ def parse_trials(s: str | None) -> dict:
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--studies", default="all", help="comma list of m1:cmaes, m1:slres, m1:slres_paired, m4:wann, m2:cmawm, m3:cmaes, m4:hw, m4:catcma_hw; or all")
+    ap.add_argument("--studies", default="all", help="comma list of m1:cmaes, m1:slres, m1:slres_paired, m4:wann, m2:cmawm, m2:cat, m3:cmaes, m4:hw, m4:catcma_hw; or all")
     ap.add_argument("--tasks", default="disc_mc,acrobot,car")
     ap.add_argument("--targets", default="odin,spinnaker2")
     ap.add_argument("--trials", default=None,
