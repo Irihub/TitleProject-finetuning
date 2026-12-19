@@ -23,6 +23,7 @@
 *.dll
 *.so.*
 
+__pycache__*
 
 # Fortran module files
 *.mod

@@ -25,6 +25,9 @@ All new code for the title project lives here. `../og-wann-cpp` and `../snn-simu
 | `python/report.py` | Tables, figures and the network-level statistics of the proposal for one results root |
 | `python/tools/power_analysis.py` | Simulated power of the per-network Wilcoxon test: repetitions per network needed |
 | `python/tools/final_runs.py` | Definitive runs (200k) with the best Optuna parameters of every study, in one stoppable pool; `--dry-run` prints the plan and an estimate |
+| `python/tools/optuna_dashboard.py` | HTML dashboard of the Optuna studies: history, slice plots, importance, per-network heatmap, trials table |
+| `python/tools/results_dashboard.py` | HTML dashboard of the definitive results (reads report.py's CSVs and the runs' traces): gain matrix, forest plots, per-network heatmaps, convergence, run health |
+| `python/tools/train_new_seeds.py` | Trains extra WANN seeds (default 11–29) of each task's selected rank exactly as Torres's phase 3 did (same config, binary and seed formula; acrobot with its original weight list); `--repro-test` first checks that the current build reproduces the original training; `--dry-run` prints plan, estimate and commands. TRAINING: only the user launches it |
 | `python/tools/plateau_probe.py` | Measures how often perturbed networks give bit-identical episodes (used to choose σ0) |
 | `results/` | Run outputs (`results/m1/<task>/<engine>_rep<r>/`, `results/m3/<task>/<source>_<bits>b_rep<r>/`) |
 
@@ -191,11 +194,16 @@ python3 python/run_batch.py --method m4 --tasks car --m4-grids catcma_hw --targe
 ```bash
 python3 python/tools/select_networks.py --write            # all tasks; evaluation only (~5 min, 16 threads)
 python3 python/tools/select_networks.py --tasks disc_mc --run-key <new_run_key> --write   # a new network family
-python3 python/tools/select_networks.py --tasks acrobot --run-key acrobot_small_rate_argmax_discrete \
-    --weight-vals 0.5,1,1.5,2,2.5,3 --write                 # the acrobot family in use (see below)
+python3 python/tools/select_networks.py --tasks acrobot --run-key acrobot_small_first_spike_w8 --write   # the acrobot family in use (see below)
 ```
 
-**Only the `_discrete` families are used (Cristóbal, 2026-12-08):** `car_ttfs_first_spike_discrete`, `disc_mc_small_rate_argmax_discrete`, `acrobot_small_rate_argmax_discrete`. The acrobot `_discrete` nets were evolved with the shared-weight list {0.5, 1, 1.5, 2, 2.5, 3}; og-wann-cpp changed acrobot's compiled list to {0.5, 1, 2, 3, 5, 8} on 2026-11-23 (only the list changed in `SnnAcrobotTask` since those nets were trained). So the registry entry has `"weight_vals"`, and `EvalServer` gives the server a copy of each network's override with `alg_weight_vals` added (written to `configs/overrides/<run_key>/`; og-wann-cpp honours it at run time and is not modified). The server must report that list back, or the run stops. The earlier `acrobot_small_first_spike_w8` selection is kept in `configs/selection/superseded/`.
+**30 networks per task (teacher, 2026-12-18).** Phase 3 left 11 seeds per rank, so seeds 11–29 of the selected rank are trained with `tools/train_new_seeds.py` (`--repro-test` first), then registered without re-choosing the rank:
+
+```bash
+python3 python/tools/select_networks.py --keep-rank --write  # evaluates only the new seeds, appends them to configs/selection/<task>.csv
+```
+
+**Families in use (Cristóbal; acrobot changed 2026-12-18):** `car_ttfs_first_spike_discrete`, `disc_mc_small_rate_argmax_discrete` and, for acrobot, `acrobot_small_first_spike_w8` (rank 1 selected, same result as the 2026-12-02 selection). The `_w8` nets were evolved with the current compiled acrobot list {0.5, 1, 2, 3, 5, 8}, so the registry entry has no `"weight_vals"`. The registry `"weight_vals"` mechanism (`EvalServer` adds `alg_weight_vals` to a copy of the override, `configs/overrides/<run_key>/`) remains for families evolved with another list, such as `acrobot_small_rate_argmax_discrete` ({0.5, 1, 1.5, 2, 2.5, 3}), used from 2026-12-08 to 2026-12-18; its selection and the registry before the switch are kept in `configs/selection/superseded/`.
 
 - Every (rank, seed) network is evaluated at its own `.wi` shared weight (M0) on 200 fresh episodes. These come from the SELECT seed range, which is disjoint from every other range.
 - Outputs: `configs/selection/<task>.{csv,json}`. With `--write` it also stores `run_key`, `rank` and `seeds` in `configs/networks.json`. The old `net`/`override`/`wi` keys stay as the single default network.
@@ -247,6 +255,7 @@ Definitive runs with the best Optuna parameters, for exactly the studies of the 
 python3 python/tools/final_runs.py --optuna results_optuna_10k --dry-run              # plan + estimate
 nohup python3 python/tools/final_runs.py --optuna results_optuna_10k --reps 0-5 --parallel 55 --threads 6 > final_runs.log 2>&1 &
 python3 python/tools/power_analysis.py --results results                             # re-estimate r after 6 reps
+python3 python/report.py --results results && python3 python/tools/results_dashboard.py --results results   # tables + charts
 ```
 
 `report.py` writes `<results>/report/` (or `--out`):

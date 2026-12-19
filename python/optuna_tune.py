@@ -9,14 +9,15 @@ Trial objective = mean over those runs of mean(method - M0) on the trial's evalu
 
 Studies (--studies, comma-separated; 'all' = every one, in this order):
   m1:cmaes  m1:slres  m1:slres_paired  m4:wann               stage A (full precision)
-  m2:cmawm  m2:cat  m3:cmaes  m4:hw  m4:catcma_hw            stage B, once per --targets (odin, spinnaker2)
+  m2:cmawm  m2:cat  m4:hw  m4:catcma_hw                      stage B, once per --targets (odin, spinnaker2)
   m2:cat = categorical search over the hardware levels (CatCMAwM, one categorical variable per connection,
   no order between levels; added 2026-12-14, the hardware-stage method of the proposal next to m2:cmawm).
   m4:wann, m4:hw and m4:catcma_hw are kept as extra studies (not in the proposal; user decision 2026-12-14).
   m4:catcma_hw = M4-CatCMA (m4_catcma.py), hardware stage only (user decision 2026-12-08): grouping and
   the k level values searched together on the full level grid; k itself is tuned (2 .. 2^bits).
-  m3:<engine> quantizes, for every (network, rep), the M1 result of the BEST trial of study m1:<engine>,
-  so it must come after it.
+  M3 has no study any more (user decision 2026-12-17): its only knob, the calibration episodes, made no
+  difference beyond noise in the 10k campaign, so tools/final_runs.py runs it with fixed settings
+  (--m3-calib-eps 20) on every M1 engine. The m3 code paths below are kept only to read old roots.
 Tasks run in --tasks order; within a task, the studies run in the order above.
 
 Search spaces (space() below). Only knobs of each method; what DEFINES the method in the
@@ -26,14 +27,12 @@ proposal stays fixed (M4-grid: three shared weights, grouped by source neuron; M
   m2    sigma0 in levels, K, lambda multiplier, margin multiplier
   m2 cat  p_change (log-uniform 0.01-0.5: initial probability of leaving the trained level), K,
           lambda multiplier (the categorical margin is the library's fixed formula)
-  m3    calibration episodes                                     (grid: each value once)
   m4    random groupings tried, candidates confirmed; hw also "level 0 allowed". M4 has the same episode
         budget as M1/M2 (screening + confirmation); the screening episodes per candidate follow from it.
   m4 catcma_hw  sigma0 (M2's range, levels), K, lambda multiplier, k = number of distinct levels
                 (integer 2 .. 2^bits: 8 on ODIN, 16 on SpiNNaker 2; source grouping fixed)
 Trials per study: 10 x d (d = tuned hyper-parameters; Loeppky, Sacks & Welch 2009), sampled with TPE:
-  m1:cmaes 30, m1:slres 40, m1:slres_paired 40, m2:cmawm 40, m2:cat 30, m4:wann 20, m4:hw 30, m4:catcma_hw 40;
-  m3 runs its 5-value grid once.
+  m1:cmaes 30, m1:slres 40, m1:slres_paired 40, m2:cmawm 40, m2:cat 30, m4:wann 20, m4:hw 30, m4:catcma_hw 40.
   slres_paired is SLR-ES with our paired success rule; its re-evaluations count towards the budget.
 Tuning budget per run: 10,000 episodes for every task and for M1, M2 and M4 (5 % of the definitive 200,000);
 --budget B changes it. A study folder keeps the setup it was started with: the driver stops if best.json shows other fixed
@@ -93,7 +92,7 @@ from ftlib.runs import run_complete  # noqa: E402
 # (7^3 tuples, as for ODIN) instead of 15^3 (user decision 2026-12-03; the full grid may be run later).
 TARGETS = {"odin": {"bits": 3, "l0": 4, "m4_step": 1}, "spinnaker2": {"bits": 4, "l0": 8, "m4_step": 2}}
 STAGE_A = ["m1:cmaes", "m1:slres", "m1:slres_paired", "m4:wann"]
-STAGE_B = ["m2:cmawm", "m2:cat", "m3:cmaes", "m4:hw", "m4:catcma_hw"]
+STAGE_B = ["m2:cmawm", "m2:cat", "m4:hw", "m4:catcma_hw"]     # no m3 study (fixed settings, final_runs.py)
 
 # Small per-trial budgets ("small trials in terms of episodes"). Per run, per task.
 # --budget overrides the M1/M2/M4 budget of every task (e.g. 20000).
@@ -585,7 +584,7 @@ def parse_trials(s: str | None) -> dict:
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--studies", default="all", help="comma list of m1:cmaes, m1:slres, m1:slres_paired, m4:wann, m2:cmawm, m2:cat, m3:cmaes, m4:hw, m4:catcma_hw; or all")
+    ap.add_argument("--studies", default="all", help="comma list of m1:cmaes, m1:slres, m1:slres_paired, m4:wann, m2:cmawm, m2:cat, m4:hw, m4:catcma_hw; or all")
     ap.add_argument("--tasks", default="disc_mc,acrobot,car")
     ap.add_argument("--targets", default="odin,spinnaker2")
     ap.add_argument("--trials", default=None,
@@ -625,7 +624,7 @@ def main():
             nets = [int(s) for s in a.net_seeds.split(",")]
         if a.smoke:
             nets = nets[:2]
-        for nm in (STAGE_A + STAGE_B):           # fixed order: M1 before the M3 that quantizes it
+        for nm in (STAGE_A + STAGE_B):           # fixed order (stage A, then stage B)
             if nm not in names:
                 continue
             method, variant = nm.split(":")

@@ -11,11 +11,18 @@ For every study folder of an Optuna root (best.json), it builds the same runs `r
       --seed-set optuna -> dropped (definitive runs use the "final" seed ranges)
       --threads -> --threads
 and runs them all in ONE pool of --parallel P runs x --threads T (longest runs first, so the
-machine stays full). M3 quantizes the M1 CMA-ES run of the same network and repetition, so the M3
-runs start after every other run has finished.
+machine stays full).
 
-Studies: exactly the studies of the Optuna root (every folder with a best.json), and only them;
---tasks / --targets / --methods narrow the set. A method without a study in the root does not run.
+M3 is NOT tuned with Optuna (user decision 2026-12-17: its only knob, the calibration episodes, made no
+difference beyond noise in the 10k campaign). For every M1 study of the root (CMA-ES, SLR-ES, paired
+SLR-ES) and every --targets hardware, M3 quantizes the M1 run of the same network and repetition with
+--m3-calib-eps (default 20) and --m3-val-eps (default 30) calibration/validation episodes; each M3 run
+also evaluates RTN, so RTN comes with it. M3 runs start after every other run has finished. M3 study
+folders in an old Optuna root are ignored.
+
+Studies: exactly the studies of the Optuna root (every folder with a best.json), and only them, plus
+the M3 runs derived from its M1 studies; --tasks / --targets / --methods narrow the set. A method
+without a study in the root does not run.
 Before anything runs it checks that the networks of the current configs/networks.json are the ones
 the Optuna runs used (same net and override files for every network seed).
 
@@ -126,8 +133,23 @@ def study_plan(d: Path, a) -> dict:
             "argv": rb + ["--"] + extra, "dir": d}
 
 
+def m3_plan(m1: dict, target: str, a) -> dict:
+    """M3 (and RTN) of the M1 runs of study `m1` on one hardware target: fixed settings, no Optuna."""
+    rb = ["--method", "m3", "--tasks", m1["task"], "--net-seeds", "all", "--reps", a.reps,
+          "--parallel", str(a.parallel), "--threads", str(a.threads), "--results", a.results,
+          "--target", target, "--engines", m1["variant"]]
+    extra = ["--calib-eps", str(a.m3_calib_eps), "--val-eps", str(a.m3_val_eps), "--moves", "adaround",
+             "--hold-eps", str(a.hold_eps)]
+    params = {"calib_eps": a.m3_calib_eps}
+    return {"study": f"m3_{m1['variant']}_{m1['task']}_{target} (fixed)", "method": "m3", "variant": m1["variant"],
+            "task": m1["task"], "target": target, "value": None, "trial": None, "params": params,
+            "optuna_budget": None, "runs_dir": None, "argv": rb + ["--"] + extra, "dir": None}
+
+
 def best_trial_runs(p: dict) -> list[dict]:
     """summary.json of the best trial's runs (stored under <study>/runs/<id>/netSS_repR/)."""
+    if p["dir"] is None:                         # M3: no Optuna study
+        return []
     rid = Path(p["runs_dir"] or "").name
     root = p["dir"] / "runs" / rid
     return [json.loads(s.read_text()) for s in sorted(root.glob("net*_rep*/summary.json"))] if rid else []
@@ -160,6 +182,8 @@ def main():
     ap.add_argument("--results", default="results", help="results root of the definitive runs (relative to finetuning/)")
     ap.add_argument("--budget", type=int, default=200_000, help="tuning episodes per run (M1, M2, M4)")
     ap.add_argument("--hold-eps", type=int, default=500)
+    ap.add_argument("--m3-calib-eps", type=int, default=20, help="M3 calibration episodes (fixed, not tuned)")
+    ap.add_argument("--m3-val-eps", type=int, default=30, help="M3 behaviour-validation episodes")
     ap.add_argument("--reps", default="0-5", help="repetitions per network, e.g. 0-5, then 6-9")
     ap.add_argument("--parallel", type=int, default=55)
     ap.add_argument("--threads", type=int, default=6)
@@ -174,19 +198,26 @@ def main():
     oroot = Path(a.optuna) if Path(a.optuna).is_absolute() else FT_ROOT / a.optuna
     tasks, targets, methods = a.tasks.split(","), a.targets.split(","), a.methods.split(",")
     reg = load_network_registry()
-    plans = []
+    plans, m1_plans = [], []
     for d in sorted(x for x in oroot.iterdir() if (x / "best.json").exists()):
+        if d.name.startswith("m3_"):             # M3 is not tuned any more (old roots): see m3_plan
+            continue
         p = study_plan(d, a)
+        if p["method"] == "m1" and p["task"] in tasks:
+            m1_plans.append(p)                   # M3's sources, even when --methods leaves M1 out
         if p["task"] not in tasks or p["method"] not in methods or (p["target"] and p["target"] not in targets):
             continue
         plans.append(p)
-    print(f"{len(plans)} studies from {oroot}\n")
+    n_studies = len(plans)
+    if "m3" in methods:
+        plans += [m3_plan(m1, t, a) for m1 in m1_plans for t in targets]
+    print(f"{n_studies} studies from {oroot} + {len(plans) - n_studies} fixed M3 sets\n")
 
     jobs, total_ts, problems = [], 0.0, []
     print(f"{'study':34s} {'trial':>5s} {'value':>10s} {'runs':>5s} {'h/run':>6s}  parameters")
     for p in plans:
         runs = best_trial_runs(p)
-        if not a.skip_net_check:
+        if not a.skip_net_check and p["dir"] is not None:     # M3 uses the networks of its M1 runs
             if not runs:
                 problems.append(f"{p['study']}: no runs of the best trial found to check the networks "
                                 f"(--skip-net-check to go on)")
@@ -199,8 +230,10 @@ def main():
         total_ts += (c or 0.0) * len(js)
         jobs += [(p, out, cmd) for out, cmd in js]
         prm = " ".join(f"{k}={v:.4g}" if isinstance(v, float) else f"{k}={v}" for k, v in p["params"].items())
-        print(f"{p['study']:34s} {p['trial']:5d} {p['value']:10.4g} {len(js):5d} "
-              f"{(c or 0) / a.threads / 3600:6.2f}  {prm}")
+        trial = f"{p['trial']:5d}" if p["trial"] is not None else "    -"
+        value = f"{p['value']:10.4g}" if p["value"] is not None else "         -"
+        hrun = f"{c / a.threads / 3600:6.2f}" if c is not None else "     -"
+        print(f"{p['study']:34s} {trial} {value} {len(js):5d} {hrun}  {prm}")
     if problems:
         sys.exit("network check failed:\n  " + "\n  ".join(problems))
 
@@ -208,7 +241,8 @@ def main():
     longest = max((p["cost"] or 0) / T for p in plans if p["jobs"]) if any(p["jobs"] for p in plans) else 0
     print(f"\n{len(jobs)} runs to do, {P} in parallel x {T} threads = {P * T} hardware threads. "
           f"Estimate (best-trial wall time x budget ratio, same P x T as the Optuna runs): "
-          f"{total_ts / (P * T) / 3600:.1f} h of full machine, longest single run {longest / 3600:.1f} h.")
+          f"{total_ts / (P * T) / 3600:.1f} h of full machine, longest single run {longest / 3600:.1f} h "
+          f"(M3 not included: no Optuna trial to time it; minutes per run).")
     if a.dry_run:
         for p in plans:
             print(f"\n# {p['study']}\npython3 python/run_batch.py " + " ".join(p["argv"]))
@@ -271,7 +305,7 @@ def main():
                 w.writerow([out.relative_to(res).as_posix(), p["method"], rc, round(wall, 2), P, T,
                             time.strftime("%Y-%m-%d %H:%M:%S")])
 
-    # longest first (LPT); M3 needs the M1 CMA-ES runs, so it goes in a second phase
+    # longest first (LPT); M3 needs the M1 runs it quantizes, so it goes in a second phase
     def key(j):
         p = j[0]
         return (-(p["cost"] or 0), TASK_ORDER.get(p["task"], 9), p["study"], str(j[1]))
